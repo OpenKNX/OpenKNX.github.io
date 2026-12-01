@@ -32,7 +32,7 @@ import urllib.error
 import urllib.request
 
 IP_NETWORKS = {"lan", "wlan", "spe"}
-ORDER = ["name", "vendor", "kind", "category", "platform", "formFactor", "mcu", "network", "ip", "power",
+ORDER = ["name", "nr", "vendor", "kind", "category", "platform", "formFactor", "mcu", "network", "ip", "power",
          "status", "availability", "description", "translations", "links", "image"]
 
 

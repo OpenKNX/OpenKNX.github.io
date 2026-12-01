@@ -134,6 +134,44 @@
             <details class="latest_releases">
                 <summary>
                     
+                    <a href="https://github.com/OpenKNX/OAM-WeatherWN90LP/releases/tag/v0.5.0">v0.5.0-Beta (v0.5.0)</a>
+                </summary>
+                <p style="white-space:pre-line;">**Achtung KO-Verschiebung:** Beim Update der ETS-Applikation wandern die GA-Zuordnungen mit. Direkte KO-Verknüpfungen im Logikmodul (absolute KO-Nummer) müssen angepasst werden:
+- Binäreingänge: KO 200–203 → KO 400–403
+- VirtualButton: KO 205–252 → KO 405–452
+- Sensormodul: KO 260–305 → KO 460–505
+
+**Neu / geändert**
+- Logikmodul: 99 statt 30 Kanäle
+- Update auf OpenKNX Common 1.9.1, Logikmodul 4.4.3, Binäreingänge 0.4.0, VirtualButton 0.7.0, Sensormodul 4.11.4
+- "Senden bei Änderung" und "Alarme senden" werden jetzt ausgewertet. Bisher wurde bei Änderung auch dann gesendet, wenn "Nein" eingestellt war → ggf. Parameter prüfen!
+- "Timeout Regenerkennung" steuert jetzt auch das KO "Regen" (bisher fest 10 min); "nicht senden" deaktiviert die Regenerkennung
+- ETS: Parameter "I2C-Adresse" heißt jetzt "Modbus-Adresse"; sinnvolle Standardwerte für Luftdruck- und abs. Feuchte-Alarme
+
+**Fixes**
+- Windrichtung über 255° wurde falsch gesendet (#1)
+- Alarm-KOs wurden bei deaktiviertem zyklischen Senden dauerhaft wiederholt gesendet (Busflut)
+- Regenrate wurde bei "Timeout Regenerkennung = nicht senden" dauerhaft gesendet (Busflut); Berechnung bei Leerlauf korrigiert
+- Bei Änderungsschwelle unterhalb der DPT-Auflösung (z. B. Luftdruck 5 Pa) wurden Telegramme mit unverändertem Wert gesendet
+- Auswahl "Luftfeuchte als DPT 5.001" hatte keine Wirkung
+- UV-Index: "Senden bei Änderung" war in der ETS nicht einstellbar; UV-Index wird jetzt gerundet statt abgeschnitten
+- Ungültige Messwerte (0xFFFF) für Temperatur, Luftfeuchte und Luftdruck wurden als Messwert gesendet
+- Min/Max-Werte wurden ohne Kalibrierung gespeichert
+- Min/Max-Reset für Helligkeit, UV-Index, Wind und Böen ohne Funktion; Min/Max-Reset reagierte auch auf 0 (jetzt nur auf 1)
+- Regenmenge konnte nach Neustart des KNX-Geräts doppelt gezählt werden
+- Überlauf des Regenzählers wurde nicht erkannt, wenn zwischen zwei Abfragen (z. B. Ausfall, Neustart) 1 mm oder mehr fiel; Station-Reset bei Zählerstand unter 1 mm wurde nicht erkannt
+- Regenrate wurde bei Überlauf/Station-Reset negativ gesendet; Station-Reset meldete "Regen"
+- Regenzählerstand 655,35 mm wurde als ungültig verworfen
+- Regenmenge setzen/zurücksetzen war um 0,01 mm ungenau
+
+**Bekannt**
+- Ein Station-Reset, während das KNX-Gerät aus ist, wird nicht erkannt, wenn bis zur ersten Abfrage 1 mm oder mehr Regen fällt
+</p>
+            </details>
+        
+            <details class="">
+                <summary>
+                    
                     <a href="https://github.com/OpenKNX/OAM-WeatherWN90LP/releases/tag/v0.4.0">v0.4.0-Beta (v0.4.0)</a>
                 </summary>
                 <p style="white-space:pre-line;">- Fix 100fach zu hohe Regenleistung

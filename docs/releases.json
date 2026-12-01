@@ -1179,6 +1179,23 @@
             "description": null,
             "releases": [
                 {
+                    "prerelease": true,
+                    "tag_name": "v0.13.0",
+                    "name": "v0.13.0",
+                    "published_at": "2026-12-01T16:04:55Z",
+                    "html_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/tag/v0.13.0",
+                    "body": "New features:\r\n - KNX Data Secure\r\n - New webinterface pages for commissioning",
+                    "assets": [
+                        {
+                            "name": "DaliGateway-Beta-0.13.0.zip",
+                            "size": 3446990,
+                            "digest": "sha256:1ead690771eadc20b46d3f182b656c5898c0db5693e90c93cc2930ddd76d28df",
+                            "updated_at": "2026-12-01T16:02:37Z",
+                            "browser_download_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/download/v0.13.0/DaliGateway-Beta-0.13.0.zip"
+                        }
+                    ]
+                },
+                {
                     "prerelease": false,
                     "tag_name": "v0.12",
                     "name": "v0.12",
@@ -1226,74 +1243,6 @@
                             "digest": "sha256:bde3732a84f3ebe9f7d6f7e159626478d8774f3901e308122ba8ae864fdfc31e",
                             "updated_at": "2026-05-13T12:11:42Z",
                             "browser_download_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/download/v0.10.0/DaliGateway-Beta-0.10.0.zip"
-                        }
-                    ]
-                },
-                {
-                    "prerelease": true,
-                    "tag_name": "v0.9.6",
-                    "name": "v0.9.6",
-                    "published_at": "2026-02-15T10:31:52Z",
-                    "html_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/tag/v0.9.6",
-                    "body": "**Only for ESP!**\r\nFor rp2040 use v0.9.5\r\n\r\n- added: support for new hardware\r\n- fix: websocket handling",
-                    "assets": [
-                        {
-                            "name": "GW-REG1-Dali-Release-0.9.6.zip",
-                            "size": 2783210,
-                            "digest": "sha256:399d980c3927b98907bc0cff81fd847fa3860e815595441702ea83c6cd20966a",
-                            "updated_at": "2026-02-15T10:31:46Z",
-                            "browser_download_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/download/v0.9.6/GW-REG1-Dali-Release-0.9.6.zip"
-                        }
-                    ]
-                },
-                {
-                    "prerelease": true,
-                    "tag_name": "v0.9.5",
-                    "name": "v0.9.5",
-                    "published_at": "2025-08-18T18:47:03Z",
-                    "html_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/tag/v0.9.5",
-                    "body": "- fix: ignore temp or bri if it is not activated in hcl curve",
-                    "assets": [
-                        {
-                            "name": "GW-REG1-Dali-Release-0.9.5.zip",
-                            "size": 2818380,
-                            "digest": "sha256:64f14b647e1987e463b94505e88df5b9aa2ac9c51b0f6bbd88f242d1febe840c",
-                            "updated_at": "2025-08-18T18:46:25Z",
-                            "browser_download_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/download/v0.9.5/GW-REG1-Dali-Release-0.9.5.zip"
-                        }
-                    ]
-                },
-                {
-                    "prerelease": true,
-                    "tag_name": "v0.9.4",
-                    "name": "v0.9.4",
-                    "published_at": "2025-08-16T11:59:42Z",
-                    "html_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/tag/v0.9.4",
-                    "body": "- fix: issue #7 \r\n- added: status for xy control",
-                    "assets": [
-                        {
-                            "name": "GW-REG1-Dali-Release-0.9.4.zip",
-                            "size": 2817916,
-                            "digest": "sha256:7f422a355c7b7dd578595e0e2df08b141d80145cd5e4b99b65cd50e3e8d8dc6e",
-                            "updated_at": "2025-08-16T12:11:03Z",
-                            "browser_download_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/download/v0.9.4/GW-REG1-Dali-Release-0.9.4.zip"
-                        }
-                    ]
-                },
-                {
-                    "prerelease": true,
-                    "tag_name": "v0.9.1",
-                    "name": "v0.9.1",
-                    "published_at": "2025-06-15T12:47:03Z",
-                    "html_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/tag/v0.9.1",
-                    "body": "- fix: turning evg off when dimming relative up\r\n- fix: turning evg not off when dimmin relative down",
-                    "assets": [
-                        {
-                            "name": "GW-REG1-Dali-Release-0.9.1.zip",
-                            "size": 2125511,
-                            "digest": "sha256:4d0e525a0823a9dd4295491fdc63e660fe1042b7642b8abbad98d7ce68b4ea25",
-                            "updated_at": "2025-06-15T12:45:10Z",
-                            "browser_download_url": "https://github.com/OpenKNX/GW-REG1-Dali/releases/download/v0.9.1/GW-REG1-Dali-Release-0.9.1.zip"
                         }
                     ]
                 }
@@ -2886,6 +2835,23 @@
             "archived": false,
             "description": "OpenKNX Applikation Wetterstation WN90LP",
             "releases": [
+                {
+                    "prerelease": false,
+                    "tag_name": "v0.5.0",
+                    "name": "v0.5.0-Beta",
+                    "published_at": "2026-11-30T18:44:33Z",
+                    "html_url": "https://github.com/OpenKNX/OAM-WeatherWN90LP/releases/tag/v0.5.0",
+                    "body": "**Achtung KO-Verschiebung:** Beim Update der ETS-Applikation wandern die GA-Zuordnungen mit. Direkte KO-Verkn\u00fcpfungen im Logikmodul (absolute KO-Nummer) m\u00fcssen angepasst werden:\n- Bin\u00e4reing\u00e4nge: KO 200\u2013203 \u2192 KO 400\u2013403\n- VirtualButton: KO 205\u2013252 \u2192 KO 405\u2013452\n- Sensormodul: KO 260\u2013305 \u2192 KO 460\u2013505\n\n**Neu / ge\u00e4ndert**\n- Logikmodul: 99 statt 30 Kan\u00e4le\n- Update auf OpenKNX Common 1.9.1, Logikmodul 4.4.3, Bin\u00e4reing\u00e4nge 0.4.0, VirtualButton 0.7.0, Sensormodul 4.11.4\n- \"Senden bei \u00c4nderung\" und \"Alarme senden\" werden jetzt ausgewertet. Bisher wurde bei \u00c4nderung auch dann gesendet, wenn \"Nein\" eingestellt war \u2192 ggf. Parameter pr\u00fcfen!\n- \"Timeout Regenerkennung\" steuert jetzt auch das KO \"Regen\" (bisher fest 10 min); \"nicht senden\" deaktiviert die Regenerkennung\n- ETS: Parameter \"I2C-Adresse\" hei\u00dft jetzt \"Modbus-Adresse\"; sinnvolle Standardwerte f\u00fcr Luftdruck- und abs. Feuchte-Alarme\n\n**Fixes**\n- Windrichtung \u00fcber 255\u00b0 wurde falsch gesendet (#1)\n- Alarm-KOs wurden bei deaktiviertem zyklischen Senden dauerhaft wiederholt gesendet (Busflut)\n- Regenrate wurde bei \"Timeout Regenerkennung = nicht senden\" dauerhaft gesendet (Busflut); Berechnung bei Leerlauf korrigiert\n- Bei \u00c4nderungsschwelle unterhalb der DPT-Aufl\u00f6sung (z. B. Luftdruck 5 Pa) wurden Telegramme mit unver\u00e4ndertem Wert gesendet\n- Auswahl \"Luftfeuchte als DPT 5.001\" hatte keine Wirkung\n- UV-Index: \"Senden bei \u00c4nderung\" war in der ETS nicht einstellbar; UV-Index wird jetzt gerundet statt abgeschnitten\n- Ung\u00fcltige Messwerte (0xFFFF) f\u00fcr Temperatur, Luftfeuchte und Luftdruck wurden als Messwert gesendet\n- Min/Max-Werte wurden ohne Kalibrierung gespeichert\n- Min/Max-Reset f\u00fcr Helligkeit, UV-Index, Wind und B\u00f6en ohne Funktion; Min/Max-Reset reagierte auch auf 0 (jetzt nur auf 1)\n- Regenmenge konnte nach Neustart des KNX-Ger\u00e4ts doppelt gez\u00e4hlt werden\n- \u00dcberlauf des Regenz\u00e4hlers wurde nicht erkannt, wenn zwischen zwei Abfragen (z. B. Ausfall, Neustart) 1 mm oder mehr fiel; Station-Reset bei Z\u00e4hlerstand unter 1 mm wurde nicht erkannt\n- Regenrate wurde bei \u00dcberlauf/Station-Reset negativ gesendet; Station-Reset meldete \"Regen\"\n- Regenz\u00e4hlerstand 655,35 mm wurde als ung\u00fcltig verworfen\n- Regenmenge setzen/zur\u00fccksetzen war um 0,01 mm ungenau\n\n**Bekannt**\n- Ein Station-Reset, w\u00e4hrend das KNX-Ger\u00e4t aus ist, wird nicht erkannt, wenn bis zur ersten Abfrage 1 mm oder mehr Regen f\u00e4llt\n",
+                    "assets": [
+                        {
+                            "name": "WeatherWN90LP-Release-0.5.0.zip",
+                            "size": 4454611,
+                            "digest": "sha256:b4f5a82bee01d1c2a71a949e45603a9b7a7ab97bd5e6c505786fecb816401f88",
+                            "updated_at": "2026-11-30T18:44:27Z",
+                            "browser_download_url": "https://github.com/OpenKNX/OAM-WeatherWN90LP/releases/download/v0.5.0/WeatherWN90LP-Release-0.5.0.zip"
+                        }
+                    ]
+                },
                 {
                     "prerelease": false,
                     "tag_name": "v0.4.0",

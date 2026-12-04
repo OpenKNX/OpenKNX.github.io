@@ -15,7 +15,9 @@ Regeln:
     und derselben AppId, gehört der Eintrag zu dessen application.name, sonst bleibt der Schlüssel der Legacy-Datei.
   - applications.json: je Applikation aus releases.json ein Eintrag; Stammdaten aus application des neuesten
     Release (relatives links.docs wird zur URL auf dessen Tag), repo und archived aus GitHub, variants je AppId
-    label und variant aus dem neuesten Release. Ohne application nur repo, archived und variants.
+    label und variant aus dem neuesten Release. Ohne application nur repo, archived, variants und productName aus
+    dem neuesten Release, das ihn trägt (openknx-release.json ohne application oder Eintrag der Legacy-Datei);
+    productName der Legacy-Einträge kommt nicht in releases.json.
   - Applikationen je Gerät: { since, last } über alle Releases mit Label release, die ein Binary mit dieser
     deviceId enthalten.
 """
@@ -132,7 +134,7 @@ def build(github, legacy, read_zip=read_release_json):
     read_zip(url) -> openknx-release.json oder None (None für alle: Zips nicht lesen)."""
     hinweise = []
     legacy_urls = {e["url"] for a in legacy.values() for e in a["releases"]}
-    neu = []  # (schlüssel, eintrag, repo, tag, application)
+    neu = []  # (schlüssel, eintrag, repo, tag, application, productName)
     for repo, info in github.items():
         for rel in info.get("releases", []):
             for asset in rel.get("assets", []):
@@ -149,22 +151,27 @@ def build(github, legacy, read_zip=read_release_json):
                 app = rj.get("application")
                 key = app["name"] if app and app.get("name") else repo_key(repo)
                 e = _entry(rj, url, asset.get("digest"), rel.get("html_url"), rel.get("published_at"))
-                neu.append((key, e, repo, rel.get("tag_name"), app))
+                neu.append((key, e, repo, rel.get("tag_name"), app, None if app else rj.get("productName")))
 
     # Zuordnung der Legacy-Einträge über die AppId
     app_of_id = {}
-    for key, e, _, _, app in sorted(neu, key=lambda x: x[1]["published"] or ""):
+    for key, e, _, _, app, _ in sorted(neu, key=lambda x: x[1]["published"] or ""):
         if app and "appId" in e:
             app_of_id[e["appId"]] = key
-    alle = [(key, e, repo, tag, app) for key, e, repo, tag, app in neu]
+    alle = list(neu)
     for lkey, a in legacy.items():
-        for e in a["releases"]:
-            m = REPO_IN_URL.match(e["url"])
-            alle.append((app_of_id.get(e.get("appId"), lkey), e, m.group(1) if m else None, None, None))
+        for le in a["releases"]:
+            m = REPO_IN_URL.match(le["url"])
+            e = {k: v for k, v in le.items() if k != "productName"}
+            alle.append((app_of_id.get(le.get("appId"), lkey), e, m.group(1) if m else None, None, None,
+                         le.get("productName")))
 
     nach_app = {}
-    for key, e, repo, tag, app in alle:
+    namen = {}  # id(Eintrag) -> productName aus openknx-release.json ohne application oder aus der Legacy-Datei
+    for key, e, repo, tag, app, pn in alle:
         nach_app.setdefault(key, []).append((e, repo, tag, app))
+        if pn:
+            namen[id(e)] = pn
     releases = {}
     applications = {}
     for key in sorted(nach_app, key=str.lower):
@@ -177,6 +184,10 @@ def build(github, legacy, read_zip=read_release_json):
         eintrag = {}
         if app:
             eintrag.update({k: v for k, v in app.items() if k not in ("name", "links")})
+        else:
+            pn = next((namen[id(e)] for e, _, _, _ in liste if id(e) in namen), None)
+            if pn:
+                eintrag["productName"] = pn
         eintrag["repo"] = repo_url
         if "archived" in gh:
             eintrag["archived"] = gh["archived"]

@@ -15,7 +15,7 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
     Header set Access-Control-Allow-Origin "*"
 </IfModule>
 
-# devices.json kurz cachen; Bilder lange, ihre URL ändert sich mit dem Inhalt (?v=)
+# JSON-Dateien kurz cachen; Bilder lange, ihre URL ändert sich mit dem Inhalt (?v=)
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType application/json "access plus 10 minutes"

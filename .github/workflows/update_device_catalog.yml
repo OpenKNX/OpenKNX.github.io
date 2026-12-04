@@ -1,14 +1,17 @@
-# Device-Registry: Gerätebilder prüfen und docs/catalog/ (devices.json, Bilder) erzeugen
+# Katalog: Gerätebilder prüfen und docs/catalog/ (devices.json, applications.json, releases.json, Bilder) erzeugen
 # Gerätedateien: OpenKNX/OGM-HardwareConfig (Branch v1, devices/*.json); Bilder: data/devices/img/
+# Releases: GitHub-Daten aus https://openknx.github.io/releases.json (update_releases.py), data/openknx-release.json
+# in den Release-Zips, data/legacy-releases.json für Zips ohne diese Datei
 # catalog.openknx.de holt docs/catalog/ selbst (scripts/catalog/webspace/update.php, Cronjob); nach einer Änderung
 # stößt diese Action den Abgleich an. Keine Zugangsdaten nötig.
 
-name: Update Device Catalog
+name: Update Catalog
 
 on:
   pull_request:
     paths:
       - "data/devices/**"
+      - "data/legacy-releases.json"
       - "scripts/catalog/**"
       - ".github/workflows/update_device_catalog.yml"
   push:
@@ -17,6 +20,7 @@ on:
       - v1-registry
     paths:
       - "data/devices/**"
+      - "data/legacy-releases.json"
       - "scripts/catalog/**"
       - ".github/workflows/update_device_catalog.yml"
   repository_dispatch:
@@ -54,6 +58,10 @@ jobs:
       - name: Bilder prüfen
         run: python scripts/catalog/check_images.py --registry _registry
 
+      - name: Katalog probeweise erzeugen
+        if: github.event_name == 'pull_request'
+        run: python scripts/catalog/build_catalog.py --registry _registry --out "$RUNNER_TEMP/catalog"
+
       - name: Katalog erzeugen
         if: github.event_name != 'pull_request'
         run: python scripts/catalog/build_catalog.py --registry _registry
@@ -70,7 +78,7 @@ jobs:
             echo "No changes to commit"
           else
             histlen=$(git rev-list --count HEAD)
-            git commit -m "Update ~ $histlen: Device Catalog"
+            git commit -m "Update ~ $histlen: Catalog"
             git pull --rebase
             git push
             echo "pushed=true" >> "$GITHUB_OUTPUT"

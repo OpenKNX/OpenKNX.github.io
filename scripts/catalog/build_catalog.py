@@ -1,9 +1,10 @@
-"""Aggregator der Device-Registry: erzeugt devices.json und die Bilder für catalog.openknx.de.
+"""Aggregator: erzeugt devices.json, applications.json, releases.json und die Bilder für catalog.openknx.de.
 
 Liest die Gerätedateien aus OGM-HardwareConfig (devices/*.json, dort geprüft) und die Bilder aus
 data/devices/img/ (mit check_images.py geprüft) und schreibt
   <out>/devices.json
   <out>/devices/img/<DEVICE_ID>.jpg      (unverändert kopiert; nicht mehr vorhandene werden entfernt)
+  <out>/applications.json, <out>/releases.json   (Release-Teil, siehe releases.py)
 
 Ergänzt gegenüber den Gerätedateien:
   - Dateikopf OpenKnxContentType, OpenKnxFormatVersion, generated, source
@@ -14,26 +15,35 @@ Ergänzt gegenüber den Gerätedateien:
     ist (dort ist eine Weiterleitung eingetragen); explizite wiki-Links werden ebenfalls geprüft, aber nur gemeldet
   - image: URL des Bildes, wenn data/devices/img/<id>.jpg existiert, mit ?v=<8 Zeichen SHA-256 des Bildes>; so ändert
     ein neues Bild devices.json, und catalog.openknx.de (update.php) sowie Clients erkennen es
+  - applications: je Applikation { since, last } aus releases.json (Releases mit Label release, die ein Binary für
+    das Gerät enthalten)
 
-devices.json wird nur neu geschrieben, wenn sich der Inhalt (data) geändert hat; sonst bleiben generated und
-source stehen, damit der zeitgesteuerte Lauf keine leeren Commits erzeugt.
+Jede Datei wird nur neu geschrieben, wenn sich ihr Inhalt (data) geändert hat; sonst bleiben generated und source
+stehen, damit der zeitgesteuerte Lauf keine leeren Commits erzeugt. Unbekannte deviceIds in Releases sind Warnungen
+(Ausgabe und Job-Summary), kein Abbruch.
 
 Aufruf: python scripts/catalog/build_catalog.py --registry <OGM-HardwareConfig> [--images data/devices/img]
         [--out docs/catalog] [--base-url https://catalog.openknx.de] [--no-link-check]
+        [--legacy data/legacy-releases.json] [--github-releases https://openknx.github.io/releases.json] [--no-zips]
 """
 import argparse
 import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import urllib.error
+import sys
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import releases as rel  # noqa: E402
 
 IP_NETWORKS = {"lan", "wlan", "spe"}
 ORDER = ["name", "nr", "vendor", "maintainer", "kind", "category", "platform", "formFactor", "mcu", "network",
-         "ip", "power", "status", "availability", "description", "translations", "links", "image"]
+         "ip", "power", "status", "availability", "description", "translations", "links", "image", "applications"]
 
 
 def link_ok(url):
@@ -63,6 +73,10 @@ def main():
     ap.add_argument("--out", default=os.path.join("docs", "catalog"))
     ap.add_argument("--base-url", default="https://catalog.openknx.de")
     ap.add_argument("--no-link-check", action="store_true", help="wiki-Links nicht prüfen (offline)")
+    ap.add_argument("--legacy", default=os.path.join("data", "legacy-releases.json"))
+    ap.add_argument("--github-releases", default="https://openknx.github.io/releases.json",
+                    help="releases.json von update_releases.py (Datei oder URL)")
+    ap.add_argument("--no-zips", action="store_true", help="Release-Zips nicht lesen (offline, nur Legacy)")
     args = ap.parse_args()
 
     devdir = os.path.join(args.registry, "devices")
@@ -107,27 +121,59 @@ def main():
         if os.path.splitext(f)[0] not in data or "image" not in data[os.path.splitext(f)[0]]:
             os.remove(os.path.join(outimg, f))
 
-    out_json = os.path.join(args.out, "devices.json")
-    try:
-        with open(out_json, encoding="utf-8") as fh:
-            unchanged = json.load(fh).get("data") == data
-    except (OSError, ValueError):
-        unchanged = False
-    if unchanged:
-        print(f"{len(data)} Geräte, devices.json unverändert")
-        return
+    # Release-Teil
+    github = rel.load_json(args.github_releases)["data"]
+    legacy = rel.load_json(args.legacy)["data"] if os.path.isfile(args.legacy) else {}
+    read_zip = (lambda url: None) if args.no_zips else rel.read_release_json
+    rels, apps, hinweise = rel.build(github, legacy, read_zip)
+    per_device, unbekannt = rel.device_applications(rels, set(data))
+    for dev_id, a in per_device.items():
+        data[dev_id]["applications"] = a
 
-    catalog = {
-        "OpenKnxContentType": "OpenKNX/Devices",
-        "OpenKnxFormatVersion": "v1.0.0",
+    warnungen = [f"deviceId {d} nicht in der Registry ({n} Binaries)" for d, n in unbekannt.items()]
+    for w in warnungen:
+        print(f"Warnung: {w}")
+    for h in hinweise:
+        print(f"Hinweis: {h}")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary and (warnungen or hinweise):
+        with open(summary, "a", encoding="utf-8") as fh:
+            fh.write("### Katalog\n\n" + "".join(f"- Warnung: {w}\n" for w in warnungen)
+                     + "".join(f"- Hinweis: {h}\n" for h in hinweise))
+
+    src = f"https://github.com/OpenKNX/OGM-HardwareConfig/tree/{registry_sha(args.registry)}/devices"
+    write_if_changed(os.path.join(args.out, "devices.json"), "OpenKNX/Devices", "v1.0.0", data, source=src)
+    write_if_changed(os.path.join(args.out, "applications.json"), "OpenKNX/Applications", "v0.1.0", apps)
+    write_if_changed(os.path.join(args.out, "releases.json"), "OpenKNX/Releases", "v0.1.0", rels)
+    print(f"{len(data)} Geräte ({sum(1 for d in data.values() if 'image' in d)} mit Bild, "
+          f"{len(per_device)} mit Applikationen), {len(apps)} Applikationen, "
+          f"{sum(len(a['releases']) for a in rels.values())} Releases, Ausgabe in {args.out}")
+
+
+def write_if_changed(path, content_type, version, data, source=None):
+    """Schreibt die Datei nur, wenn sich data geändert hat; sonst bleiben generated und source stehen."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            if json.load(fh).get("data") == data:
+                print(f"{os.path.basename(path)} unverändert")
+                return
+    except (OSError, ValueError):
+        pass
+    doc = {
+        "OpenKnxContentType": content_type,
+        "OpenKnxFormatVersion": version,
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "source": f"https://github.com/OpenKNX/OGM-HardwareConfig/tree/{registry_sha(args.registry)}/devices",
-        "data": data,
     }
-    with open(out_json, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(catalog, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
-    print(f"{len(data)} Geräte, {sum(1 for d in data.values() if 'image' in d)} mit Bild, Ausgabe in {args.out}")
+    if source:
+        doc["source"] = source
+    doc["data"] = data
+    text = json.dumps(doc, indent=2, ensure_ascii=False)
+    # upload in einer Zeile: "upload": ["usb", "knx"]
+    text = re.sub(r'"upload": \[([^\]]*)\]',
+                  lambda m: '"upload": [' + ", ".join(re.findall(r'"[^"]*"', m.group(1))) + "]", text)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text + "\n")
+    print(f"{os.path.basename(path)} geschrieben")
 
 
 if __name__ == "__main__":

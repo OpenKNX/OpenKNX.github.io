@@ -1,12 +1,14 @@
 {
   "OpenKnxContentType": "OpenKNX/Devices",
   "OpenKnxFormatVersion": "v1.0.0",
-  "generated": "2026-11-12T07:27:38Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/31af680fc89206caf5787e7c34f4e74b06dbd9a3/devices",
+  "generated": "2026-12-04T18:40:30Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/aa2918317a8bcaf1d598b8b9a926fbd384827c98/devices",
   "data": {
     "PiPico-BCU-Connector": {
       "name": "OpenKNX PiPico BCU Connector",
+      "nr": "0x0005",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "other",
       "formFactor": {
@@ -18,7 +20,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "stable",
       "availability": [
@@ -32,11 +34,55 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX/tree/main/Hardware/OpenKNX/PiPico_BCU_Connector",
         "wiki": "https://device.openknx.de/PiPico-BCU-Connector"
       },
-      "image": "https://catalog.openknx.de/devices/img/PiPico-BCU-Connector.jpg?v=f9df4e11"
+      "image": "https://catalog.openknx.de/devices/img/PiPico-BCU-Connector.jpg?v=f9df4e11",
+      "applications": {
+        "ClimateControl": {
+          "since": "0.7.0",
+          "last": "0.7.0"
+        },
+        "LogicModule": {
+          "since": "1.0.3",
+          "last": "3.5.2"
+        },
+        "Meter": {
+          "since": "0.3.0",
+          "last": "1.0.1"
+        },
+        "NeoPixel": {
+          "since": "0.3.0",
+          "last": "0.3.0"
+        },
+        "PresenceModule": {
+          "since": "1.4.0",
+          "last": "3.6.2"
+        },
+        "RaumController": {
+          "since": "5.1.0",
+          "last": "5.5.1"
+        },
+        "SensorModule": {
+          "since": "4.0.2",
+          "last": "4.2.5"
+        },
+        "ShutterController": {
+          "since": "0.1.1",
+          "last": "1.4.0"
+        },
+        "StateEngine": {
+          "since": "0.1.0",
+          "last": "0.8.2"
+        },
+        "VirtualButton": {
+          "since": "0.1.0",
+          "last": "0.2.0"
+        }
+      }
     },
     "REG1-Base-IP": {
       "name": "OpenKNX REG1 Basismodul IP",
+      "nr": "0x0420",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "universal",
       "platform": "REG1",
@@ -60,11 +106,27 @@
       "links": {
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-Base-IP.jpg?v=8e6e3252"
+      "image": "https://catalog.openknx.de/devices/img/REG1-Base-IP.jpg?v=8e6e3252",
+      "applications": {
+        "LogicModule": {
+          "since": "3.1.4",
+          "last": "3.3.1"
+        },
+        "Meter": {
+          "since": "0.5.0",
+          "last": "1.0.1"
+        },
+        "PresenceModule": {
+          "since": "3.1.0",
+          "last": "3.2.0"
+        }
+      }
     },
     "REG1-Base-V0": {
       "name": "OpenKNX REG1 Basismodul V0",
+      "nr": "0x0408",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "universal",
       "platform": "REG1",
@@ -78,7 +140,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "deprecated",
       "availability": [
@@ -89,11 +151,47 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Base-V0"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-Base-V0.jpg?v=a180a55a"
+      "image": "https://catalog.openknx.de/devices/img/REG1-Base-V0.jpg?v=a180a55a",
+      "applications": {
+        "ClimateControl": {
+          "since": "0.7.0",
+          "last": "0.7.0"
+        },
+        "LogicModule": {
+          "since": "3.1.4",
+          "last": "3.5.2"
+        },
+        "Meter": {
+          "since": "0.3.0",
+          "last": "1.0.1"
+        },
+        "PresenceModule": {
+          "since": "3.1.0",
+          "last": "3.6.2"
+        },
+        "RaumController": {
+          "since": "5.1.0",
+          "last": "5.5.1"
+        },
+        "SensorModule": {
+          "since": "4.0.2",
+          "last": "4.2.5"
+        },
+        "ShutterController": {
+          "since": "0.1.1",
+          "last": "1.8.1"
+        },
+        "StateEngine": {
+          "since": "0.1.0",
+          "last": "0.8.2"
+        }
+      }
     },
     "REG1-Base": {
       "name": "OpenKNX REG1 Basismodul",
+      "nr": "0x0400",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "universal",
       "platform": "REG1",
@@ -107,7 +205,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "stable",
       "availability": [
@@ -122,11 +220,51 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Base"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-Base.jpg?v=b567a921"
+      "image": "https://catalog.openknx.de/devices/img/REG1-Base.jpg?v=b567a921",
+      "applications": {
+        "ClimateControl": {
+          "since": "0.7.0",
+          "last": "0.7.0"
+        },
+        "LogicModule": {
+          "since": "1.0.3",
+          "last": "3.5.2"
+        },
+        "Meter": {
+          "since": "0.3.0",
+          "last": "1.0.1"
+        },
+        "PresenceModule": {
+          "since": "1.4.0",
+          "last": "3.6.2"
+        },
+        "RaumController": {
+          "since": "5.1.0",
+          "last": "5.5.1"
+        },
+        "SensorModule": {
+          "since": "4.0.2",
+          "last": "4.2.5"
+        },
+        "ShutterController": {
+          "since": "0.1.1",
+          "last": "1.8.1"
+        },
+        "StateEngine": {
+          "since": "0.1.0",
+          "last": "0.8.2"
+        },
+        "VirtualButton": {
+          "since": "0.1.0",
+          "last": "0.2.0"
+        }
+      }
     },
     "REG1-Dali": {
       "name": "OpenKNX REG1 Dali Gateway",
+      "nr": "0x0440",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "gateway",
       "platform": "REG1",
@@ -140,7 +278,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "stable",
       "availability": [
@@ -155,11 +293,19 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Dali"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-Dali.jpg?v=20a9a742"
+      "image": "https://catalog.openknx.de/devices/img/REG1-Dali.jpg?v=20a9a742",
+      "applications": {
+        "GW-REG1-Dali": {
+          "since": "0.10.0",
+          "last": "0.13.0"
+        }
+      }
     },
     "REG1-Eth": {
       "name": "OpenKNX REG1 LAN Gateway",
+      "nr": "0x0430",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "gateway",
       "platform": "REG1",
@@ -174,7 +320,7 @@
       ],
       "ip": true,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "stable",
       "availability": [
@@ -188,11 +334,27 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Eth"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-Eth.jpg?v=47a7bf2d"
+      "image": "https://catalog.openknx.de/devices/img/REG1-Eth.jpg?v=47a7bf2d",
+      "applications": {
+        "Homematic": {
+          "since": "0.3.0",
+          "last": "0.3.0"
+        },
+        "InternetServices": {
+          "since": "1.1.0",
+          "last": "1.6.0"
+        },
+        "IP-Router": {
+          "since": "0.1.0",
+          "last": "5.2.2"
+        }
+      }
     },
     "REG1-GW-RF868M": {
       "name": "OpenKNX REG1 868MHz-Gateway",
+      "nr": "0x0409",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "gateway",
       "platform": "REG1",
@@ -206,7 +368,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "alpha",
       "availability": [
@@ -218,11 +380,19 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-GW-RF868M"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-GW-RF868M.jpg?v=2d619249"
+      "image": "https://catalog.openknx.de/devices/img/REG1-GW-RF868M.jpg?v=2d619249",
+      "applications": {
+        "Meter": {
+          "since": "1.0.0",
+          "last": "1.0.1"
+        }
+      }
     },
     "REG1-GW-RS485": {
       "name": "OpenKNX REG1 RS485 Gateway",
+      "nr": "0x0480",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "gateway",
       "platform": "REG1",
@@ -236,7 +406,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "beta",
       "availability": [
@@ -251,11 +421,19 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-GW-RS485"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-GW-RS485.jpg?v=0d1d0e10"
+      "image": "https://catalog.openknx.de/devices/img/REG1-GW-RS485.jpg?v=0d1d0e10",
+      "applications": {
+        "WeatherWN90LP": {
+          "since": "0.2.0",
+          "last": "0.5.0"
+        }
+      }
     },
     "REG1-LAN-Base": {
       "name": "OpenKNX REG1 Basismodul LAN",
+      "nr": "0x0421",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "universal",
       "platform": "REG1",
@@ -284,11 +462,35 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-LAN-Base"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-Base.jpg?v=48d83035"
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-Base.jpg?v=48d83035",
+      "applications": {
+        "InternetServices": {
+          "since": "1.2.0",
+          "last": "1.2.1"
+        },
+        "RaumController": {
+          "since": "5.1.0",
+          "last": "5.5.1"
+        },
+        "ShutterController": {
+          "since": "1.8.1",
+          "last": "1.8.1"
+        },
+        "SmartHomeBridge": {
+          "since": "2.1.0",
+          "last": "2.4.0"
+        },
+        "Sonos": {
+          "since": "0.7.0",
+          "last": "0.9.1"
+        }
+      }
     },
     "REG1-LAN-SEN-Multi": {
       "name": "OpenKNX REG1 Multisensor LAN",
+      "nr": "0x0455",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "sensor",
       "platform": "REG1",
@@ -317,11 +519,19 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-LAN-SEN-Multi"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-SEN-Multi.jpg?v=50af0c7b"
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-SEN-Multi.jpg?v=50af0c7b",
+      "applications": {
+        "Meter": {
+          "since": "1.0.0",
+          "last": "1.0.1"
+        }
+      }
     },
     "REG1-LAN-TP-Base": {
       "name": "OpenKNX REG1 Basismodul LAN+TP",
+      "nr": "0x0431",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "gateway",
       "platform": "REG1",
@@ -336,7 +546,7 @@
       ],
       "ip": true,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "beta",
       "availability": [
@@ -351,11 +561,47 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-LAN-TP-Base"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-TP-Base.jpg?v=2c2a7662"
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-TP-Base.jpg?v=2c2a7662",
+      "applications": {
+        "Homematic": {
+          "since": "0.3.0",
+          "last": "0.3.0"
+        },
+        "HueGateway": {
+          "since": "1.0.0",
+          "last": "1.0.0"
+        },
+        "InternetServices": {
+          "since": "1.1.0",
+          "last": "1.6.0"
+        },
+        "IP-Router": {
+          "since": "0.3.0",
+          "last": "5.2.2"
+        },
+        "RaumController": {
+          "since": "5.1.0",
+          "last": "5.5.1"
+        },
+        "ShutterController": {
+          "since": "1.8.1",
+          "last": "1.8.1"
+        },
+        "SmartHomeBridge": {
+          "since": "0.14.2",
+          "last": "2.4.0"
+        },
+        "Sonos": {
+          "since": "0.6.0",
+          "last": "0.9.1"
+        }
+      }
     },
     "REG1-LAN-TP-Dali": {
       "name": "OpenKNX REG1 Dali Gateway LAN+TP",
+      "nr": "0x0470",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "gateway",
       "platform": "REG1",
@@ -370,7 +616,7 @@
       ],
       "ip": true,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "beta",
       "availability": [
@@ -385,11 +631,19 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-LAN-TP-Dali"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-TP-Dali.jpg?v=651d61f6"
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-TP-Dali.jpg?v=651d61f6",
+      "applications": {
+        "GW-REG1-Dali": {
+          "since": "0.10.0",
+          "last": "0.13.0"
+        }
+      }
     },
     "REG1-SA-4xSELV": {
       "name": "OpenKNX REG1 Schaltaktor 4xSELV",
+      "nr": "0x0460",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "actuator",
       "platform": "REG1",
@@ -403,7 +657,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "beta",
       "availability": [
@@ -418,11 +672,19 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-SA-4xSELV"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-SA-4xSELV.jpg?v=3905decb"
+      "image": "https://catalog.openknx.de/devices/img/REG1-SA-4xSELV.jpg?v=3905decb",
+      "applications": {
+        "REG1-Schaltaktor-4x": {
+          "since": "0.2.0",
+          "last": "0.4.1"
+        }
+      }
     },
     "REG1-SEN-Multi": {
       "name": "OpenKNX REG1 Multisensor",
+      "nr": "0x0450",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "sensor",
       "platform": "REG1",
@@ -436,7 +698,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "stable",
       "availability": [
@@ -451,11 +713,19 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-SEN-Multi"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-SEN-Multi.jpg?v=f5db924f"
+      "image": "https://catalog.openknx.de/devices/img/REG1-SEN-Multi.jpg?v=f5db924f",
+      "applications": {
+        "Meter": {
+          "since": "0.3.0",
+          "last": "1.0.1"
+        }
+      }
     },
     "UP1-GW-IR": {
       "name": "OpenKNX UP1 Infrarot Gateway",
+      "nr": "0x0307",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "gateway",
       "platform": "UP1",
@@ -469,7 +739,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "beta",
       "availability": [
@@ -480,11 +750,19 @@
         "hardware": "https://github.com/OpenKNX/OAM-InfraredGateway/tree/v1/doc/Hardware",
         "wiki": "https://device.openknx.de/UP1-GW-IR"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-GW-IR.jpg?v=295f34de"
+      "image": "https://catalog.openknx.de/devices/img/UP1-GW-IR.jpg?v=295f34de",
+      "applications": {
+        "InfraredGateway": {
+          "since": "0.2.1",
+          "last": "0.3.2"
+        }
+      }
     },
     "UP1-GW-RS485": {
       "name": "OpenKNX UP1 RS485 Gateway",
+      "nr": "0x0340",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "gateway",
       "platform": "UP1",
@@ -498,7 +776,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "beta",
       "availability": [
@@ -513,11 +791,19 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-GW-RS485"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-GW-RS485.jpg?v=7ff2594a"
+      "image": "https://catalog.openknx.de/devices/img/UP1-GW-RS485.jpg?v=7ff2594a",
+      "applications": {
+        "WeatherWN90LP": {
+          "since": "0.1.0",
+          "last": "0.5.0"
+        }
+      }
     },
     "UP1-GW-UART": {
       "name": "OpenKNX UP1 UART Gateway",
+      "nr": "0x0360",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "gateway",
       "platform": "UP1",
@@ -531,7 +817,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "beta",
       "availability": [
@@ -546,11 +832,23 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-GW-UART"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-GW-UART.jpg?v=7ff2594a"
+      "image": "https://catalog.openknx.de/devices/img/UP1-GW-UART.jpg?v=7ff2594a",
+      "applications": {
+        "Aircondition": {
+          "since": "0.8.0",
+          "last": "0.10.0"
+        },
+        "NeoPixel": {
+          "since": "0.3.0",
+          "last": "0.3.0"
+        }
+      }
     },
     "UP1-PM-HF": {
       "name": "OpenKNX UP1 Präsenzmelder+",
+      "nr": "0x0330",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "sensor",
       "platform": "UP1",
@@ -564,7 +862,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "stable",
       "availability": [
@@ -579,11 +877,23 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-PM-HF"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-PM-HF.jpg?v=a9461547"
+      "image": "https://catalog.openknx.de/devices/img/UP1-PM-HF.jpg?v=a9461547",
+      "applications": {
+        "RaumController": {
+          "since": "5.1.0",
+          "last": "5.5.1"
+        },
+        "SensorModule": {
+          "since": "4.2.5",
+          "last": "4.2.5"
+        }
+      }
     },
     "UP1-SEN-8x": {
       "name": "OpenKNX UP1 8xSensor",
+      "nr": "0x0320",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "sensor",
       "platform": "UP1",
@@ -597,7 +907,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "stable",
       "availability": [
@@ -612,11 +922,35 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-SEN-8x"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-SEN-8x.jpg?v=885a8b15"
+      "image": "https://catalog.openknx.de/devices/img/UP1-SEN-8x.jpg?v=885a8b15",
+      "applications": {
+        "AccessControl": {
+          "since": "0.10.2",
+          "last": "0.15.0"
+        },
+        "Meter": {
+          "since": "0.3.0",
+          "last": "1.0.1"
+        },
+        "RaumController": {
+          "since": "5.1.0",
+          "last": "5.5.1"
+        },
+        "SensorModule": {
+          "since": "3.2.11",
+          "last": "4.2.5"
+        },
+        "UP1-8xSensor": {
+          "since": "0.2.0",
+          "last": "1.4.1"
+        }
+      }
     },
     "UP1-TAS-4x": {
       "name": "OpenKNX UP1 Taster",
+      "nr": "0x0350",
       "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
       "kind": "openknx",
       "category": "control",
       "platform": "UP1",
@@ -630,7 +964,7 @@
       ],
       "ip": false,
       "power": [
-        "bus"
+        "knx-tp"
       ],
       "status": "beta",
       "availability": [
@@ -645,7 +979,17 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-TAS-4x"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-TAS-4x.jpg?v=9cb9955d"
+      "image": "https://catalog.openknx.de/devices/img/UP1-TAS-4x.jpg?v=9cb9955d",
+      "applications": {
+        "RaumController": {
+          "since": "5.4.3",
+          "last": "5.5.1"
+        },
+        "UP1-Taster": {
+          "since": "0.1.0",
+          "last": "0.1.0"
+        }
+      }
     }
   }
 }

@@ -1,7 +1,7 @@
 {
  "OpenKnxContentType": "OpenKNX/Releases",
  "OpenKnxFormatVersion": "v0.1.0",
- "generated": "2026-12-04T20:07:41Z",
+ "generated": "2026-12-04T20:58:44Z",
  "data": {
   "AccessControl": {
    "releases": [
@@ -1551,7 +1551,7 @@
     {
      "appId": "0xA11E",
      "productName": "IP-Router",
-     "label": "release",
+     "label": "dev",
      "beta": true,
      "version": "5.2.2",
      "binaries": [
@@ -1607,7 +1607,7 @@
     {
      "appId": "0xA11E",
      "productName": "IP-Router",
-     "label": "release",
+     "label": "dev",
      "beta": true,
      "version": "5.2.0",
      "binaries": [
@@ -1635,7 +1635,7 @@
     {
      "appId": "0xA11E",
      "productName": "IP-Router",
-     "label": "release",
+     "label": "dev",
      "beta": true,
      "version": "5.0.2",
      "binaries": [
@@ -1663,7 +1663,7 @@
     {
      "appId": "0xA11E",
      "productName": "IP-Router",
-     "label": "release",
+     "label": "dev",
      "beta": true,
      "version": "5.0.1",
      "binaries": [
@@ -1718,7 +1718,7 @@
     {
      "appId": "0xA11E",
      "productName": "IP-Router",
-     "label": "release",
+     "label": "dev",
      "beta": true,
      "version": "2.12.3",
      "binaries": [
@@ -1772,7 +1772,7 @@
     {
      "appId": "0xA11E",
      "productName": "IP-Router",
-     "label": "release",
+     "label": "dev",
      "beta": true,
      "version": "2.12.2",
      "binaries": [
@@ -1799,7 +1799,7 @@
     {
      "appId": "0xA11E",
      "productName": "IP-Router",
-     "label": "release",
+     "label": "dev",
      "beta": true,
      "version": "2.12.1",
      "binaries": [
@@ -1880,7 +1880,7 @@
     {
      "appId": "0xA11E",
      "productName": "IP-Router",
-     "label": "release",
+     "label": "dev",
      "beta": true,
      "version": "2.12.0",
      "binaries": [
@@ -8136,7 +8136,7 @@
     {
      "appId": "0xA103",
      "productName": "SEN-UP1-8xTH",
-     "label": "release",
+     "label": "dev",
      "beta": true,
      "version": "1.4.1",
      "binaries": [

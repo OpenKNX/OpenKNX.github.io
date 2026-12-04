@@ -13,11 +13,12 @@ Regeln:
   - Schlüssel der Applikation: application.name der openknx-release.json, sonst der Repo-Name ohne "OAM-".
     Legacy-Einträge werden über ihre appId zugeordnet: Gibt es ein Release mit openknx-release.json, application
     und derselben AppId, gehört der Eintrag zu dessen application.name, sonst bleibt der Schlüssel der Legacy-Datei.
-  - applications.json: je Applikation aus releases.json ein Eintrag; Stammdaten aus application des neuesten
-    Release (relatives links.docs wird zur URL auf dessen Tag), repo und archived aus GitHub, variants je AppId
-    label und variant aus dem neuesten Release. Ohne application nur repo, archived, variants und productName aus
-    dem neuesten Release, das ihn trägt (openknx-release.json ohne application oder Eintrag der Legacy-Datei);
-    productName der Legacy-Einträge kommt nicht in releases.json.
+  - applications.json: je Applikation aus releases.json ein Eintrag. Maßgeblich ist ein Release: höchste Version
+    unter Label release, gibt es keins, unter allen; bei gleicher Version das spätere published, dann die kleinere
+    AppId. Daraus die Stammdaten (application, relatives links.docs wird zur URL auf dessen Tag); ohne application
+    nur repo, archived, variants und dessen productName (openknx-release.json ohne application oder Eintrag der
+    Legacy-Datei). repo und archived aus GitHub, variants je AppId label und variant aus dem maßgeblichen Release
+    dieser AppId. productName der Legacy-Einträge kommt nicht in releases.json.
   - Applikationen je Gerät: { since, last } über alle Releases mit Label release, die ein Binary mit dieser
     deviceId enthalten.
 """
@@ -116,6 +117,22 @@ def version_key(v):
         return None
 
 
+def massgeblich(liste):
+    """Das maßgebliche Release aus [(eintrag, repo, tag, application)]: höchste Version unter Label release,
+    sonst unter allen; bei gleicher Version das spätere published, dann die kleinere AppId."""
+    kandidaten = [x for x in liste if x[0].get("label") == "release"] or liste
+
+    def rang(x):
+        e = x[0]
+        try:
+            app_id = -int(e.get("appId", ""), 16)
+        except ValueError:
+            app_id = 0
+        return version_key(e.get("version")) or (), e.get("published") or "", app_id
+
+    return max(kandidaten, key=rang)
+
+
 def _entry(rj, url, digest, page, published):
     e = {k: rj[k] for k in RELEASE_FIELDS if k in rj}
     e["binaries"] = [{k: b[k] for k in BINARY_FIELDS if k in b} for b in rj.get("binaries", [])]
@@ -177,17 +194,14 @@ def build(github, legacy, read_zip=read_release_json):
     for key in sorted(nach_app, key=str.lower):
         liste = sorted(nach_app[key], key=lambda x: x[0]["published"] or "", reverse=True)
         releases[key] = {"releases": [e for e, _, _, _ in liste]}
-        mit_app = next(((e, repo, tag, app) for e, repo, tag, app in liste if app), None)
-        _, repo, tag, app = mit_app or liste[0]
+        m_e, repo, tag, app = massgeblich(liste)
         gh = github.get(repo, {})
         repo_url = gh.get("repo_url") or f"https://github.com/OpenKNX/{repo}"
         eintrag = {}
         if app:
             eintrag.update({k: v for k, v in app.items() if k not in ("name", "links")})
-        else:
-            pn = next((namen[id(e)] for e, _, _, _ in liste if id(e) in namen), None)
-            if pn:
-                eintrag["productName"] = pn
+        elif id(m_e) in namen:
+            eintrag["productName"] = namen[id(m_e)]
         eintrag["repo"] = repo_url
         if "archived" in gh:
             eintrag["archived"] = gh["archived"]
@@ -196,10 +210,14 @@ def build(github, legacy, read_zip=read_release_json):
             if "docs" in links and not re.match(r"https?://", links["docs"]):
                 links["docs"] = f"{repo_url}/blob/{tag}/{links['docs'].lstrip('/')}"
             eintrag["links"] = links
+        je_app_id = {}
+        for x in liste:
+            if "appId" in x[0]:
+                je_app_id.setdefault(x[0]["appId"], []).append(x)
         variants = {}
-        for e, _, _, _ in liste:  # neueste zuerst
-            if "appId" in e and e["appId"] not in variants:
-                variants[e["appId"]] = {k: e[k] for k in ("label", "variant") if k in e}
+        for app_id, gruppe in je_app_id.items():
+            e = massgeblich(gruppe)[0]
+            variants[app_id] = {k: e[k] for k in ("label", "variant") if k in e}
         eintrag["variants"] = dict(sorted(variants.items()))
         applications[key] = eintrag
     return releases, applications, hinweise

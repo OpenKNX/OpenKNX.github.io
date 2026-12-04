@@ -18,9 +18,9 @@ Ergänzt gegenüber den Gerätedateien:
   - applications: je Applikation { since, last } aus releases.json (Releases mit Label release, die ein Binary für
     das Gerät enthalten)
 
-Jede Datei wird nur neu geschrieben, wenn sich ihr Inhalt (data) geändert hat; sonst bleiben generated und source
-stehen, damit der zeitgesteuerte Lauf keine leeren Commits erzeugt. Unbekannte deviceIds in Releases sind Warnungen
-(Ausgabe und Job-Summary), kein Abbruch.
+generated und source ändern sich nur, wenn sich data geändert hat, damit der zeitgesteuerte Lauf keine leeren
+Commits erzeugt. Arrays und Objekte nur aus Einzelwerten stehen in einer Zeile (wie in den Gerätedateien).
+Unbekannte deviceIds in Releases sind Warnungen (Ausgabe und Job-Summary), kein Abbruch.
 
 Aufruf: python scripts/catalog/build_catalog.py --registry <OGM-HardwareConfig> [--images data/devices/img]
         [--out docs/catalog] [--base-url https://catalog.openknx.de] [--no-link-check]
@@ -31,7 +31,6 @@ import datetime
 import hashlib
 import json
 import os
-import re
 import shutil
 import subprocess
 import urllib.error
@@ -150,15 +149,36 @@ def main():
           f"{sum(len(a['releases']) for a in rels.values())} Releases, Ausgabe in {args.out}")
 
 
+LINE_WIDTH = 100
+
+
+def to_json(value, indent=0, used=0):
+    """JSON mit zwei Leerzeichen Einrückung; Arrays und Objekte nur aus Einzelwerten stehen in einer Zeile,
+    wenn diese höchstens LINE_WIDTH Zeichen lang wird (used: Zeichen davor in der Zeile)."""
+    if not isinstance(value, (dict, list)) or not value:
+        return json.dumps(value, ensure_ascii=False)
+    is_dict = isinstance(value, dict)
+    if all(not isinstance(v, (dict, list)) for v in (value.values() if is_dict else value)):
+        if is_dict:
+            line = "{ " + ", ".join(f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}"
+                                    for k, v in value.items()) + " }"
+        else:
+            line = "[" + ", ".join(json.dumps(v, ensure_ascii=False) for v in value) + "]"
+        if used + len(line) + 1 <= LINE_WIDTH:
+            return line
+    pad = " " * (indent + 2)
+    if is_dict:
+        parts = []
+        for k, v in value.items():
+            head = f"{pad}{json.dumps(k, ensure_ascii=False)}: "
+            parts.append(head + to_json(v, indent + 2, len(head)))
+    else:
+        parts = [pad + to_json(v, indent + 2, len(pad)) for v in value]
+    return ("{" if is_dict else "[") + "\n" + ",\n".join(parts) + "\n" + " " * indent + ("}" if is_dict else "]")
+
+
 def write_if_changed(path, content_type, version, data, source=None):
-    """Schreibt die Datei nur, wenn sich data geändert hat; sonst bleiben generated und source stehen."""
-    try:
-        with open(path, encoding="utf-8") as fh:
-            if json.load(fh).get("data") == data:
-                print(f"{os.path.basename(path)} unverändert")
-                return
-    except (OSError, ValueError):
-        pass
+    """Schreibt die Datei, wenn sich Inhalt oder Format geändert haben; generated und source ändern sich nur mit data."""
     doc = {
         "OpenKnxContentType": content_type,
         "OpenKnxFormatVersion": version,
@@ -166,13 +186,25 @@ def write_if_changed(path, content_type, version, data, source=None):
     }
     if source:
         doc["source"] = source
+    old_text = None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            old_text = fh.read()
+        old = json.loads(old_text)
+        if old.get("data") == data:
+            doc["generated"] = old.get("generated", doc["generated"])
+            doc.pop("source", None)
+            if "source" in old:
+                doc["source"] = old["source"]
+    except (OSError, ValueError):
+        pass
     doc["data"] = data
-    text = json.dumps(doc, indent=2, ensure_ascii=False)
-    # upload in einer Zeile: "upload": ["usb", "knx"]
-    text = re.sub(r'"upload": \[([^\]]*)\]',
-                  lambda m: '"upload": [' + ", ".join(re.findall(r'"[^"]*"', m.group(1))) + "]", text)
+    text = to_json(doc) + "\n"
+    if text == old_text:
+        print(f"{os.path.basename(path)} unverändert")
+        return
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text + "\n")
+        fh.write(text)
     print(f"{os.path.basename(path)} geschrieben")
 
 

@@ -1,7 +1,7 @@
 {
   "OpenKnxContentType": "OpenKNX/Devices",
   "OpenKnxFormatVersion": "v1.0.0",
-  "generated": "2026-12-04T18:40:30Z",
+  "generated": "2026-12-04T21:04:20Z",
   "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/aa2918317a8bcaf1d598b8b9a926fbd384827c98/devices",
   "data": {
     "PiPico-BCU-Connector": {
@@ -183,7 +183,7 @@
       "applications": {
         "Homematic": { "since": "0.3.0", "last": "0.3.0" },
         "InternetServices": { "since": "1.1.0", "last": "1.6.0" },
-        "IP-Router": { "since": "0.1.0", "last": "5.2.2" }
+        "IP-Router": { "since": "0.1.0", "last": "0.7.0" }
       }
     },
     "REG1-GW-RF868M": {
@@ -324,7 +324,7 @@
         "Homematic": { "since": "0.3.0", "last": "0.3.0" },
         "HueGateway": { "since": "1.0.0", "last": "1.0.0" },
         "InternetServices": { "since": "1.1.0", "last": "1.6.0" },
-        "IP-Router": { "since": "0.3.0", "last": "5.2.2" },
+        "IP-Router": { "since": "0.3.0", "last": "0.7.0" },
         "RaumController": { "since": "5.1.0", "last": "5.5.1" },
         "ShutterController": { "since": "1.8.1", "last": "1.8.1" },
         "SmartHomeBridge": { "since": "0.14.2", "last": "2.4.0" },
@@ -548,7 +548,7 @@
         "Meter": { "since": "0.3.0", "last": "1.0.1" },
         "RaumController": { "since": "5.1.0", "last": "5.5.1" },
         "SensorModule": { "since": "3.2.11", "last": "4.2.5" },
-        "UP1-8xSensor": { "since": "0.2.0", "last": "1.4.1" }
+        "UP1-8xSensor": { "since": "0.2.0", "last": "1.0.0" }
       }
     },
     "UP1-TAS-4x": {

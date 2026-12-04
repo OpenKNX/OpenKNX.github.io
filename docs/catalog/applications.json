@@ -1,7 +1,7 @@
 {
   "OpenKnxContentType": "OpenKNX/Applications",
   "OpenKnxFormatVersion": "v0.1.0",
-  "generated": "2026-12-04T20:42:15Z",
+  "generated": "2026-12-04T21:04:20Z",
   "data": {
     "AccessControl": {
       "productName": "Zutrittskontrolle",
@@ -129,7 +129,7 @@
       "repo": "https://github.com/OpenKNX/OAM-IP-Router",
       "archived": false,
       "variants": {
-        "0xA11E": { "label": "release" },
+        "0xA11E": { "label": "dev" },
         "0xA11F": { "label": "release" }
       }
     },

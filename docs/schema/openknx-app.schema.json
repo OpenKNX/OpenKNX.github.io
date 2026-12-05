@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openknx.github.io/schema/openknx-app.schema.json",
+  "title": "OpenKNX Applikation: openknx-app.json im Wurzelordner des OAM-Repos",
+  "description": "Einfache Form: eine Applikation, ihre Felder auf oberster Ebene. Mehrere Applikationen in einem Repo: stattdessen Liste applications. Nicht im Schema prüfbar und deshalb Aufgabe von Release-Build bzw. Prüflauf: name eindeutig und jede AppId in genau einer Applikation, Repo heißt OAM-<name> (nur bei einer Applikation), targetName/sourceName = name, Haupt-XMLs src/<name>-<Variante>.xml (Variante = BuildSuffix ohne -, leer = Release), ProductName in op:ETS aller Varianten = productName, BuildSuffix und BuildSuffixText eindeutig je Applikation, BuildSuffix endet auf -Dev genau bei type dev, AppId aus knxprod.h steht in variants. Keine CI, da kein zentrales Repo. Abweichungen sind Warnungen, nie ein Abbruch.",
+  "type": "object",
+  "required": [
+    "OpenKnxContentType",
+    "OpenKnxFormatVersion"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Optional, nur für Editoren.",
+      "type": "string"
+    },
+    "OpenKnxContentType": {
+      "description": "Inhaltstyp, Kopf aller OpenKNX-JSONs.",
+      "const": "OpenKNX/Application"
+    },
+    "OpenKnxFormatVersion": {
+      "description": "Formatversion, Kopf aller OpenKNX-JSONs.",
+      "type": "string",
+      "pattern": "^v0\\.[0-9]+\\.[0-9]+$"
+    },
+    "applications": {
+      "description": "Nur bei mehreren Applikationen in einem Repo, statt der Applikationsfelder auf oberster Ebene.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/application",
+        "unevaluatedProperties": false
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/application",
+      "not": {
+        "required": [
+          "applications"
+        ]
+      }
+    },
+    {
+      "required": [
+        "applications"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "application": {
+      "type": "object",
+      "required": [
+        "name",
+        "productName",
+        "category",
+        "status",
+        "maintainer",
+        "variants"
+      ],
+      "properties": {
+        "name": {
+          "description": "Technischer Name ohne Präfix, Schlüssel der Applikation; das GitHub-Repo heißt im Regelfall OAM-<name>.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+          "not": {
+            "pattern": "^OAM-"
+          }
+        },
+        "productName": {
+          "description": "Deutscher Anzeigename = ProductName in op:ETS (case-sensitiv), gleich für alle Varianten; ein anderer ProductName ist eine eigene Applikation.",
+          "$ref": "#/$defs/productName"
+        },
+        "description": {
+          "description": "Deutsch. Höchstens 400 Zeichen und 4 Zeilen.",
+          "$ref": "#/$defs/description"
+        },
+        "category": {
+          "description": "universal = Logik und Mehrfachfunktionen, sensor, actuator, gateway = fremde Busse und Systeme, network = KNX-IP-Router und -Schnittstellen, control = Taster und Bediengeräte, other.",
+          "enum": [
+            "universal",
+            "sensor",
+            "actuator",
+            "gateway",
+            "network",
+            "control",
+            "other"
+          ]
+        },
+        "status": {
+          "description": "Reifegrad der Applikation, nicht einer Version. archived kommt aus GitHub.",
+          "enum": [
+            "planned",
+            "alpha",
+            "beta",
+            "stable",
+            "deprecated"
+          ]
+        },
+        "maintainer": {
+          "description": "Ein GitHub-Benutzername in der Schreibweise des Kontos.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "wiki": {
+              "description": "Wiki-Seite der Applikation.",
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "forum": {
+              "description": "Projekt-Thread im knx-user-forum.",
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "docs": {
+              "description": "Applikationsbeschreibung als Pfad relativ zum Repo (Aggregator macht die GitHub-URL daraus).",
+              "type": "string",
+              "pattern": "^(?![/\\\\])(?!.*://)(?!.*\\.\\.)[^\\s]+\\.md$"
+            }
+          }
+        },
+        "translations": {
+          "description": "Übersetzungen von productName und description, Schlüssel = ISO 639-1 außer de.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z]{2}$",
+            "not": {
+              "const": "de"
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "productName": {
+                "$ref": "#/$defs/productName"
+              },
+              "description": {
+                "$ref": "#/$defs/description"
+              }
+            }
+          }
+        },
+        "variants": {
+          "description": "Je AppId (OpenKnxId << 8 | ApplicationNumber, vierstellig hex, Großbuchstaben) eine Variante mit eigener Haupt-XML. Name und Anzeigetext der Variante stehen nicht hier, sondern als BuildSuffix und BuildSuffixText in op:ETS. Beta ist keine Variante.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^0x[0-9A-F]{4}$",
+            "not": {
+              "enum": [
+                "0x0000",
+                "0xFFFF"
+              ]
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "description": "Typ der Variante: release oder dev; dev genau dann, wenn BuildSuffix der Variante auf -Dev endet.",
+                "enum": [
+                  "release",
+                  "dev"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "productName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "pattern": "^[^\\n]*(\\n[^\\n]*){0,3}$"
+    }
+  }
+}

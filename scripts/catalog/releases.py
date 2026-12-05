@@ -14,12 +14,12 @@ Regeln:
     Legacy-Einträge werden über ihre appId zugeordnet: Gibt es ein Release mit openknx-release.json, application
     und derselben AppId, gehört der Eintrag zu dessen application.name, sonst bleibt der Schlüssel der Legacy-Datei.
   - applications.json: je Applikation aus releases.json ein Eintrag. Maßgeblich ist ein Release: höchste Version
-    unter Label release, gibt es keins, unter allen; bei gleicher Version das spätere published, dann die kleinere
+    unter Typ release, gibt es keins, unter allen; bei gleicher Version das spätere published, dann die kleinere
     AppId. Daraus die Stammdaten (application, relatives links.docs wird zur URL auf dessen Tag); ohne application
     nur repo, archived, variants und dessen productName (openknx-release.json ohne application oder Eintrag der
-    Legacy-Datei). repo und archived aus GitHub, variants je AppId label, buildSuffixText und translations aus dem
+    Legacy-Datei). repo und archived aus GitHub, variants je AppId type, buildSuffixText und translations aus dem
     maßgeblichen Release dieser AppId. productName, buildSuffixText und translations kommen nicht in releases.json.
-  - Applikationen je Gerät: { since, last } über alle Releases mit Label release, die ein Binary mit dieser
+  - Applikationen je Gerät: { since, last } über alle Releases mit Typ release, die ein Binary mit dieser
     deviceId enthalten.
 """
 import io
@@ -33,7 +33,7 @@ import zlib
 
 UA = {"User-Agent": "OpenKNX-catalog"}
 BINARY_FIELDS = ["name", "deviceId", "processor", "featureSet", "upload", "firmware", "ota"]
-RELEASE_FIELDS = ["appId", "label", "beta", "version", "built"]
+RELEASE_FIELDS = ["appId", "type", "beta", "version", "built"]
 VARIANT_FIELDS = ["buildSuffixText", "translations"]  # je Variante, nur in applications.json
 RELEASE_JSON = re.compile(r"(^|/)data/openknx-release\.json$", re.I)
 REPO_IN_URL = re.compile(r"^https://github\.com/[^/]+/([^/]+)/")
@@ -119,9 +119,9 @@ def version_key(v):
 
 
 def massgeblich(liste):
-    """Das maßgebliche Release aus [(eintrag, repo, tag, application)]: höchste Version unter Label release,
+    """Das maßgebliche Release aus [(eintrag, repo, tag, application)]: höchste Version unter Typ release,
     sonst unter allen; bei gleicher Version das spätere published, dann die kleinere AppId."""
-    kandidaten = [x for x in liste if x[0].get("label") == "release"] or liste
+    kandidaten = [x for x in liste if x[0].get("type") == "release"] or liste
 
     def rang(x):
         e = x[0]
@@ -221,7 +221,7 @@ def build(github, legacy, read_zip=read_release_json):
         variants = {}
         for app_id, gruppe in je_app_id.items():
             e = massgeblich(gruppe)[0]
-            variants[app_id] = {k: e[k] for k in ("label",) if k in e}
+            variants[app_id] = {k: e[k] for k in ("type",) if k in e}
             variants[app_id].update(variante[id(e)])
         eintrag["variants"] = dict(sorted(variants.items()))
         applications[key] = eintrag
@@ -242,7 +242,7 @@ def device_applications(releases, known_ids):
                     unbekannt[did] = unbekannt.get(did, 0) + 1
                     continue
                 v = e.get("version")
-                if e.get("label") != "release" or version_key(v) is None:
+                if e.get("type") != "release" or version_key(v) is None:
                     continue
                 s = spannen.setdefault(did, {}).setdefault(key, [v, v])
                 if version_key(v) < version_key(s[0]):

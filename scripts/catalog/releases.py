@@ -17,8 +17,8 @@ Regeln:
     unter Label release, gibt es keins, unter allen; bei gleicher Version das spätere published, dann die kleinere
     AppId. Daraus die Stammdaten (application, relatives links.docs wird zur URL auf dessen Tag); ohne application
     nur repo, archived, variants und dessen productName (openknx-release.json ohne application oder Eintrag der
-    Legacy-Datei). repo und archived aus GitHub, variants je AppId label und variant aus dem maßgeblichen Release
-    dieser AppId. productName der Legacy-Einträge kommt nicht in releases.json.
+    Legacy-Datei). repo und archived aus GitHub, variants je AppId label, buildSuffixText und translations aus dem
+    maßgeblichen Release dieser AppId. productName, buildSuffixText und translations kommen nicht in releases.json.
   - Applikationen je Gerät: { since, last } über alle Releases mit Label release, die ein Binary mit dieser
     deviceId enthalten.
 """
@@ -33,7 +33,8 @@ import zlib
 
 UA = {"User-Agent": "OpenKNX-catalog"}
 BINARY_FIELDS = ["name", "deviceId", "processor", "featureSet", "upload", "firmware", "ota"]
-RELEASE_FIELDS = ["appId", "label", "variant", "beta", "version", "built"]
+RELEASE_FIELDS = ["appId", "label", "beta", "version", "built"]
+VARIANT_FIELDS = ["buildSuffixText", "translations"]  # je Variante, nur in applications.json
 RELEASE_JSON = re.compile(r"(^|/)data/openknx-release\.json$", re.I)
 REPO_IN_URL = re.compile(r"^https://github\.com/[^/]+/([^/]+)/")
 
@@ -151,7 +152,7 @@ def build(github, legacy, read_zip=read_release_json):
     read_zip(url) -> openknx-release.json oder None (None für alle: Zips nicht lesen)."""
     hinweise = []
     legacy_urls = {e["url"] for a in legacy.values() for e in a["releases"]}
-    neu = []  # (schlüssel, eintrag, repo, tag, application, productName)
+    neu = []  # (schlüssel, eintrag, repo, tag, application, productName, Variantenfelder)
     for repo, info in github.items():
         for rel in info.get("releases", []):
             for asset in rel.get("assets", []):
@@ -168,27 +169,30 @@ def build(github, legacy, read_zip=read_release_json):
                 app = rj.get("application")
                 key = app["name"] if app and app.get("name") else repo_key(repo)
                 e = _entry(rj, url, asset.get("digest"), rel.get("html_url"), rel.get("published_at"))
-                neu.append((key, e, repo, rel.get("tag_name"), app, None if app else rj.get("productName")))
+                neu.append((key, e, repo, rel.get("tag_name"), app, None if app else rj.get("productName"),
+                            {k: rj[k] for k in VARIANT_FIELDS if k in rj}))
 
     # Zuordnung der Legacy-Einträge über die AppId
     app_of_id = {}
-    for key, e, _, _, app, _ in sorted(neu, key=lambda x: x[1]["published"] or ""):
+    for key, e, _, _, app, _, _ in sorted(neu, key=lambda x: x[1]["published"] or ""):
         if app and "appId" in e:
             app_of_id[e["appId"]] = key
     alle = list(neu)
     for lkey, a in legacy.items():
         for le in a["releases"]:
             m = REPO_IN_URL.match(le["url"])
-            e = {k: v for k, v in le.items() if k != "productName"}
+            e = {k: v for k, v in le.items() if k != "productName" and k not in VARIANT_FIELDS}
             alle.append((app_of_id.get(le.get("appId"), lkey), e, m.group(1) if m else None, None, None,
-                         le.get("productName")))
+                         le.get("productName"), {k: le[k] for k in VARIANT_FIELDS if k in le}))
 
     nach_app = {}
     namen = {}  # id(Eintrag) -> productName aus openknx-release.json ohne application oder aus der Legacy-Datei
-    for key, e, repo, tag, app, pn in alle:
+    variante = {}  # id(Eintrag) -> buildSuffixText und translations
+    for key, e, repo, tag, app, pn, vf in alle:
         nach_app.setdefault(key, []).append((e, repo, tag, app))
         if pn:
             namen[id(e)] = pn
+        variante[id(e)] = vf
     releases = {}
     applications = {}
     for key in sorted(nach_app, key=str.lower):
@@ -217,7 +221,8 @@ def build(github, legacy, read_zip=read_release_json):
         variants = {}
         for app_id, gruppe in je_app_id.items():
             e = massgeblich(gruppe)[0]
-            variants[app_id] = {k: e[k] for k in ("label", "variant") if k in e}
+            variants[app_id] = {k: e[k] for k in ("label",) if k in e}
+            variants[app_id].update(variante[id(e)])
         eintrag["variants"] = dict(sorted(variants.items()))
         applications[key] = eintrag
     return releases, applications, hinweise

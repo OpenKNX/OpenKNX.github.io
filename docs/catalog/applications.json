@@ -1,14 +1,14 @@
 {
   "OpenKnxContentType": "OpenKNX/Applications",
   "OpenKnxFormatVersion": "v0.1.0",
-  "generated": "2026-12-04T21:04:20Z",
+  "generated": "2026-12-05T08:25:58Z",
   "data": {
     "AccessControl": {
       "productName": "Zutrittskontrolle",
       "repo": "https://github.com/OpenKNX/OAM-AccessControl",
       "archived": false,
       "variants": {
-        "0xA600": { "label": "release" }
+        "0xA600": { "label": "release", "buildSuffixText": " (R503)" }
       }
     },
     "Aircondition": {
@@ -16,7 +16,7 @@
       "repo": "https://github.com/OpenKNX/OAM-Aircondition",
       "archived": false,
       "variants": {
-        "0xAE36": { "label": "release" }
+        "0xAE36": { "label": "release", "buildSuffixText": "" }
       }
     },
     "BEM-GardenControl": {
@@ -24,7 +24,7 @@
       "repo": "https://github.com/OpenKNX/BEM-GardenControl",
       "archived": false,
       "variants": {
-        "0xA210": { "label": "release" }
+        "0xA210": { "label": "release", "buildSuffixText": "" }
       }
     },
     "BinaryInput": {
@@ -32,7 +32,7 @@
       "repo": "https://github.com/OpenKNX/OAM-BinaryInput",
       "archived": false,
       "variants": {
-        "0xA605": { "label": "release" }
+        "0xA605": { "label": "release", "buildSuffixText": "" }
       }
     },
     "ClimateControl": {
@@ -40,7 +40,7 @@
       "repo": "https://github.com/OpenKNX/OAM-ClimateControl",
       "archived": false,
       "variants": {
-        "0xAE3A": { "label": "release" }
+        "0xAE3A": { "label": "release", "buildSuffixText": "" }
       }
     },
     "Dummy": {
@@ -48,8 +48,8 @@
       "repo": "https://github.com/OpenKNX/OAM-Dummy",
       "archived": false,
       "variants": {
-        "0xA005": { "label": "release" },
-        "0xA006": { "label": "release" }
+        "0xA005": { "label": "release", "buildSuffixText": " (klein)" },
+        "0xA006": { "label": "release", "buildSuffixText": " (groß)" }
       }
     },
     "EnoceanGateway": {
@@ -57,7 +57,7 @@
       "repo": "https://github.com/OpenKNX/OAM-EnoceanGateway",
       "archived": false,
       "variants": {
-        "0xA200": { "label": "release" }
+        "0xA200": { "label": "release", "buildSuffixText": "" }
       }
     },
     "EnoceanGateway_V2": {
@@ -65,7 +65,7 @@
       "repo": "https://github.com/OpenKNX/OAM-EnoceanGateway_V2",
       "archived": false,
       "variants": {
-        "0xA201": { "label": "dev" }
+        "0xA201": { "label": "dev", "buildSuffixText": " (dev)" }
       }
     },
     "GuideLight": {
@@ -73,7 +73,7 @@
       "repo": "https://github.com/OpenKNX/OAM-GuideLight",
       "archived": false,
       "variants": {
-        "0xA609": { "label": "release" }
+        "0xA609": { "label": "release", "buildSuffixText": "" }
       }
     },
     "GW-REG1-Dali": {
@@ -81,7 +81,7 @@
       "repo": "https://github.com/OpenKNX/GW-REG1-Dali",
       "archived": false,
       "variants": {
-        "0xA401": { "label": "release" }
+        "0xA401": { "label": "release", "buildSuffixText": "" }
       }
     },
     "HeatingActuator": {
@@ -89,7 +89,7 @@
       "repo": "https://github.com/OpenKNX/OAM-HeatingActuator",
       "archived": false,
       "variants": {
-        "0xA606": { "label": "release" }
+        "0xA606": { "label": "release", "buildSuffixText": "" }
       }
     },
     "Homematic": {
@@ -97,7 +97,7 @@
       "repo": "https://github.com/OpenKNX/OAM-Homematic",
       "archived": false,
       "variants": {
-        "0xAC50": { "label": "release" }
+        "0xAC50": { "label": "release", "buildSuffixText": "" }
       }
     },
     "HueGateway": {
@@ -105,7 +105,7 @@
       "repo": "https://github.com/OpenKNX/OAM-HueGateway",
       "archived": false,
       "variants": {
-        "0xAD02": { "label": "release" }
+        "0xAD02": { "label": "release", "buildSuffixText": " (Beta)" }
       }
     },
     "InfraredGateway": {
@@ -113,7 +113,7 @@
       "repo": "https://github.com/OpenKNX/OAM-InfraredGateway",
       "archived": false,
       "variants": {
-        "0xA400": { "label": "release" }
+        "0xA400": { "label": "release", "buildSuffixText": "" }
       }
     },
     "InternetServices": {
@@ -121,7 +121,7 @@
       "repo": "https://github.com/OpenKNX/OAM-InternetServices",
       "archived": false,
       "variants": {
-        "0xAE2E": { "label": "release" }
+        "0xAE2E": { "label": "release", "buildSuffixText": "" }
       }
     },
     "IP-Router": {
@@ -129,8 +129,8 @@
       "repo": "https://github.com/OpenKNX/OAM-IP-Router",
       "archived": false,
       "variants": {
-        "0xA11E": { "label": "dev" },
-        "0xA11F": { "label": "release" }
+        "0xA11E": { "label": "dev", "buildSuffixText": " (Beta)" },
+        "0xA11F": { "label": "release", "buildSuffixText": "" }
       }
     },
     "LeakageSensor": {
@@ -138,7 +138,7 @@
       "repo": "https://github.com/OpenKNX/OAM-LeakageSensor",
       "archived": false,
       "variants": {
-        "0xA60A": { "label": "release" }
+        "0xA60A": { "label": "release", "buildSuffixText": "" }
       }
     },
     "LedDimmer-AB": {
@@ -146,7 +146,7 @@
       "repo": "https://github.com/OpenKNX/OAM-LedDimmer-AB",
       "archived": false,
       "variants": {
-        "0xA607": { "label": "release" }
+        "0xA607": { "label": "release", "buildSuffixText": "" }
       }
     },
     "LogicModule": {
@@ -154,8 +154,8 @@
       "repo": "https://github.com/OpenKNX/OAM-LogicModule",
       "archived": false,
       "variants": {
-        "0xA030": { "label": "release" },
-        "0xA032": { "label": "release" }
+        "0xA030": { "label": "release", "buildSuffixText": "" },
+        "0xA032": { "label": "release", "buildSuffixText": "" }
       }
     },
     "Meter": {
@@ -163,7 +163,7 @@
       "repo": "https://github.com/OpenKNX/OAM-Meter",
       "archived": false,
       "variants": {
-        "0xA304": { "label": "release" }
+        "0xA304": { "label": "release", "buildSuffixText": "" }
       }
     },
     "ModbusGateway": {
@@ -171,7 +171,7 @@
       "repo": "https://github.com/OpenKNX/OAM-ModbusGateway",
       "archived": false,
       "variants": {
-        "0xA230": { "label": "release" }
+        "0xA230": { "label": "release", "buildSuffixText": "" }
       }
     },
     "NeoPixel": {
@@ -179,8 +179,8 @@
       "repo": "https://github.com/OpenKNX/OAM-NeoPixel",
       "archived": false,
       "variants": {
-        "0xAD00": { "label": "release" },
-        "0xAD01": { "label": "dev" }
+        "0xAD00": { "label": "release", "buildSuffixText": "" },
+        "0xAD01": { "label": "dev", "buildSuffixText": " (Dev)" }
       }
     },
     "Nuki": {
@@ -188,7 +188,7 @@
       "repo": "https://github.com/OpenKNX/OAM-Nuki",
       "archived": false,
       "variants": {
-        "0xAE38": { "label": "release" }
+        "0xAE38": { "label": "release", "buildSuffixText": " (Beta)" }
       }
     },
     "PresenceModule": {
@@ -196,9 +196,9 @@
       "repo": "https://github.com/OpenKNX/OAM-PresenceModule",
       "archived": false,
       "variants": {
-        "0xA000": { "label": "release" },
-        "0xA002": { "label": "release" },
-        "0xA003": { "label": "release" }
+        "0xA000": { "label": "release", "buildSuffixText": "" },
+        "0xA002": { "label": "release", "buildSuffixText": " (groß)" },
+        "0xA003": { "label": "release", "buildSuffixText": " IP" }
       }
     },
     "RaumController": {
@@ -206,7 +206,7 @@
       "repo": "https://github.com/OpenKNX/OAM-RaumController",
       "archived": false,
       "variants": {
-        "0xA012": { "label": "release" }
+        "0xA012": { "label": "release", "buildSuffixText": "" }
       }
     },
     "REG1-Schaltaktor-4x": {
@@ -214,7 +214,7 @@
       "repo": "https://github.com/OpenKNX/OAM-REG1-Schaltaktor-4x",
       "archived": false,
       "variants": {
-        "0xA13C": { "label": "release" }
+        "0xA13C": { "label": "release", "buildSuffixText": "" }
       }
     },
     "SensorModule": {
@@ -222,9 +222,9 @@
       "repo": "https://github.com/OpenKNX/OAM-SensorModule",
       "archived": false,
       "variants": {
-        "0xA010": { "label": "release" },
-        "0xA012": { "label": "release" },
-        "0xA040": { "label": "release" }
+        "0xA010": { "label": "release", "buildSuffixText": "-OneWire" },
+        "0xA012": { "label": "release", "buildSuffixText": "" },
+        "0xA040": { "label": "release", "buildSuffixText": "-Vpm" }
       }
     },
     "ShutterController": {
@@ -232,7 +232,7 @@
       "repo": "https://github.com/OpenKNX/OAM-ShutterController",
       "archived": false,
       "variants": {
-        "0xAE32": { "label": "release" }
+        "0xAE32": { "label": "release", "buildSuffixText": "" }
       }
     },
     "SmartHomeBridge": {
@@ -240,7 +240,7 @@
       "repo": "https://github.com/OpenKNX/OAM-SmartHomeBridge",
       "archived": false,
       "variants": {
-        "0xAE2A": { "label": "release" }
+        "0xAE2A": { "label": "release", "buildSuffixText": "" }
       }
     },
     "SOM-UP": {
@@ -248,7 +248,7 @@
       "repo": "https://github.com/OpenKNX/SOM-UP",
       "archived": false,
       "variants": {
-        "0xA228": { "label": "release" }
+        "0xA228": { "label": "release", "buildSuffixText": "" }
       }
     },
     "Sonos": {
@@ -256,7 +256,7 @@
       "repo": "https://github.com/OpenKNX/OAM-Sonos",
       "archived": false,
       "variants": {
-        "0xAE2C": { "label": "release" }
+        "0xAE2C": { "label": "release", "buildSuffixText": "" }
       }
     },
     "SonosNFCPlayer": {
@@ -264,7 +264,7 @@
       "repo": "https://github.com/OpenKNX/OAM-SonosNFCPlayer",
       "archived": false,
       "variants": {
-        "0xAE30": { "label": "release" }
+        "0xAE30": { "label": "release", "buildSuffixText": "" }
       }
     },
     "StateEngine": {
@@ -272,7 +272,7 @@
       "repo": "https://github.com/OpenKNX/OAM-StateEngine",
       "archived": false,
       "variants": {
-        "0xAC0D": { "label": "release" }
+        "0xAC0D": { "label": "release", "buildSuffixText": "" }
       }
     },
     "SwitchActuator": {
@@ -280,7 +280,7 @@
       "repo": "https://github.com/OpenKNX/OAM-SwitchActuator",
       "archived": false,
       "variants": {
-        "0xA602": { "label": "release" }
+        "0xA602": { "label": "release", "buildSuffixText": "" }
       }
     },
     "TouchRound": {
@@ -288,7 +288,7 @@
       "repo": "https://github.com/OpenKNX/OAM-TouchRound",
       "archived": false,
       "variants": {
-        "0xA604": { "label": "release" }
+        "0xA604": { "label": "release", "buildSuffixText": "" }
       }
     },
     "UP1-8xSensor": {
@@ -296,8 +296,8 @@
       "repo": "https://github.com/OpenKNX/OAM-UP1-8xSensor",
       "archived": false,
       "variants": {
-        "0xA102": { "label": "release" },
-        "0xA103": { "label": "dev" }
+        "0xA102": { "label": "release", "buildSuffixText": "" },
+        "0xA103": { "label": "dev", "buildSuffixText": " (Dev)" }
       }
     },
     "UP1-Taster": {
@@ -305,7 +305,7 @@
       "repo": "https://github.com/OpenKNX/OAM-UP1-Taster",
       "archived": false,
       "variants": {
-        "0xA132": { "label": "release" }
+        "0xA132": { "label": "release", "buildSuffixText": "" }
       }
     },
     "VirtualButton": {
@@ -313,7 +313,7 @@
       "repo": "https://github.com/OpenKNX/OAM-VirtualButton",
       "archived": false,
       "variants": {
-        "0xA302": { "label": "release" }
+        "0xA302": { "label": "release", "buildSuffixText": "" }
       }
     },
     "WeatherWN90LP": {
@@ -321,7 +321,7 @@
       "repo": "https://github.com/OpenKNX/OAM-WeatherWN90LP",
       "archived": false,
       "variants": {
-        "0xA128": { "label": "release" }
+        "0xA128": { "label": "release", "buildSuffixText": "" }
       }
     }
   }

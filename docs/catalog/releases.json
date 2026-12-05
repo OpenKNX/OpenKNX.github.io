@@ -1,13 +1,13 @@
 {
   "OpenKnxContentType": "OpenKNX/Releases",
   "OpenKnxFormatVersion": "v0.1.0",
-  "generated": "2026-12-04T21:04:20Z",
+  "generated": "2026-12-05T09:27:16Z",
   "data": {
     "AccessControl": {
       "releases": [
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.15.0",
           "binaries": [
@@ -32,7 +32,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.10.2",
           "binaries": [
@@ -57,7 +57,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.10.0",
           "binaries": [
@@ -75,7 +75,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.10.1",
           "binaries": [
@@ -93,7 +93,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.9.0",
           "binaries": [
@@ -111,7 +111,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.8.0",
           "binaries": [
@@ -129,7 +129,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.6.13",
           "binaries": [
@@ -147,7 +147,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.6.7",
           "binaries": [
@@ -165,7 +165,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.6.6",
           "binaries": [
@@ -183,7 +183,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.6.3",
           "binaries": [
@@ -201,7 +201,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.6.2",
           "binaries": [
@@ -219,7 +219,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.6.1",
           "binaries": [
@@ -237,7 +237,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.6.0",
           "binaries": [
@@ -255,7 +255,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.2.1",
           "binaries": [
@@ -273,7 +273,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.2.0",
           "binaries": [
@@ -291,7 +291,7 @@
         },
         {
           "appId": "0xA600",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -313,7 +313,7 @@
       "releases": [
         {
           "appId": "0xAE36",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.10.0",
           "binaries": [
@@ -370,7 +370,7 @@
         },
         {
           "appId": "0xAE36",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.8.0",
           "binaries": [
@@ -427,7 +427,7 @@
         },
         {
           "appId": "0xAE36",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.5.0",
           "binaries": [
@@ -469,7 +469,7 @@
         },
         {
           "appId": "0xAE36",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.4.0",
           "binaries": [
@@ -515,7 +515,7 @@
       "releases": [
         {
           "appId": "0xA210",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.2.0",
           "binaries": [
@@ -534,7 +534,7 @@
         },
         {
           "appId": "0xA210",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.1.0",
           "binaries": [
@@ -553,7 +553,7 @@
         },
         {
           "appId": "0xA210",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.9.1",
           "binaries": [
@@ -572,7 +572,7 @@
         },
         {
           "appId": "0xA210",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.9.0",
           "binaries": [
@@ -591,7 +591,7 @@
         },
         {
           "appId": "0xA210",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.7.0",
           "binaries": [
@@ -610,7 +610,7 @@
         },
         {
           "appId": "0xA210",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.4.0",
           "binaries": [
@@ -628,7 +628,7 @@
         },
         {
           "appId": "0xA210",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.2.0",
           "binaries": [
@@ -650,7 +650,7 @@
       "releases": [
         {
           "appId": "0xA605",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.3.0",
           "binaries": [
@@ -669,7 +669,7 @@
         },
         {
           "appId": "0xA605",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.2.0",
           "binaries": [
@@ -688,7 +688,7 @@
         },
         {
           "appId": "0xA605",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -711,7 +711,7 @@
       "releases": [
         {
           "appId": "0xAE3A",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.7.0",
           "binaries": [
@@ -762,7 +762,7 @@
       "releases": [
         {
           "appId": "0xA006",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.1.0",
           "binaries": [],
@@ -773,7 +773,7 @@
         },
         {
           "appId": "0xA005",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.1.0",
           "binaries": [],
@@ -784,7 +784,7 @@
         },
         {
           "appId": "0xA006",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.0",
           "binaries": [],
@@ -795,7 +795,7 @@
         },
         {
           "appId": "0xA005",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.0",
           "binaries": [],
@@ -810,7 +810,7 @@
       "releases": [
         {
           "appId": "0xA200",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.9.0",
           "binaries": [
@@ -828,7 +828,7 @@
         },
         {
           "appId": "0xA200",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.6.5",
           "binaries": [
@@ -846,7 +846,7 @@
         },
         {
           "appId": "0xA200",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.4.0",
           "binaries": [
@@ -864,7 +864,7 @@
         },
         {
           "appId": "0xA200",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.2.0",
           "binaries": [
@@ -882,7 +882,7 @@
         },
         {
           "appId": "0xA200",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.1.0",
           "binaries": [
@@ -904,7 +904,7 @@
       "releases": [
         {
           "appId": "0xA201",
-          "label": "dev",
+          "type": "dev",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -926,7 +926,7 @@
       "releases": [
         {
           "appId": "0xA609",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -949,7 +949,7 @@
       "releases": [
         {
           "appId": "0xA401",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.13.0",
           "binaries": [
@@ -976,7 +976,7 @@
         },
         {
           "appId": "0xA401",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.12.0",
           "binaries": [
@@ -1003,7 +1003,7 @@
         },
         {
           "appId": "0xA401",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.11.0",
           "binaries": [
@@ -1030,7 +1030,7 @@
         },
         {
           "appId": "0xA401",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.10.0",
           "binaries": [
@@ -1061,7 +1061,7 @@
       "releases": [
         {
           "appId": "0xA606",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -1091,7 +1091,7 @@
       "releases": [
         {
           "appId": "0xAC50",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.3.0",
           "binaries": [
@@ -1122,7 +1122,7 @@
       "releases": [
         {
           "appId": "0xAD02",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "1.0.0",
           "binaries": [
@@ -1146,7 +1146,7 @@
       "releases": [
         {
           "appId": "0xA400",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.3.2",
           "binaries": [
@@ -1165,7 +1165,7 @@
         },
         {
           "appId": "0xA400",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.2.1",
           "binaries": [
@@ -1188,7 +1188,7 @@
       "releases": [
         {
           "appId": "0xAE2E",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.6.0",
           "binaries": [
@@ -1223,7 +1223,7 @@
         },
         {
           "appId": "0xAE2E",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.2.1",
           "binaries": [
@@ -1274,7 +1274,7 @@
         },
         {
           "appId": "0xAE2E",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.2.0",
           "binaries": [
@@ -1325,7 +1325,7 @@
         },
         {
           "appId": "0xAE2E",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.1.0",
           "binaries": [
@@ -1380,7 +1380,7 @@
       "releases": [
         {
           "appId": "0xA11F",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.7.0",
           "binaries": [
@@ -1408,7 +1408,7 @@
         },
         {
           "appId": "0xA11F",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.6.1",
           "binaries": [
@@ -1436,7 +1436,7 @@
         },
         {
           "appId": "0xA11F",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.6.0",
           "binaries": [
@@ -1464,7 +1464,7 @@
         },
         {
           "appId": "0xA11F",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.4.0",
           "binaries": [
@@ -1491,7 +1491,7 @@
         },
         {
           "appId": "0xA11E",
-          "label": "dev",
+          "type": "dev",
           "beta": true,
           "version": "5.2.2",
           "binaries": [
@@ -1518,7 +1518,7 @@
         },
         {
           "appId": "0xA11F",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.3.0",
           "binaries": [
@@ -1545,7 +1545,7 @@
         },
         {
           "appId": "0xA11E",
-          "label": "dev",
+          "type": "dev",
           "beta": true,
           "version": "5.2.0",
           "binaries": [
@@ -1572,7 +1572,7 @@
         },
         {
           "appId": "0xA11E",
-          "label": "dev",
+          "type": "dev",
           "beta": true,
           "version": "5.0.2",
           "binaries": [
@@ -1599,7 +1599,7 @@
         },
         {
           "appId": "0xA11E",
-          "label": "dev",
+          "type": "dev",
           "beta": true,
           "version": "5.0.1",
           "binaries": [
@@ -1626,7 +1626,7 @@
         },
         {
           "appId": "0xA11F",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.3",
           "binaries": [
@@ -1652,7 +1652,7 @@
         },
         {
           "appId": "0xA11E",
-          "label": "dev",
+          "type": "dev",
           "beta": true,
           "version": "2.12.3",
           "binaries": [
@@ -1678,7 +1678,7 @@
         },
         {
           "appId": "0xA11F",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.2",
           "binaries": [
@@ -1704,7 +1704,7 @@
         },
         {
           "appId": "0xA11E",
-          "label": "dev",
+          "type": "dev",
           "beta": true,
           "version": "2.12.2",
           "binaries": [
@@ -1730,7 +1730,7 @@
         },
         {
           "appId": "0xA11E",
-          "label": "dev",
+          "type": "dev",
           "beta": true,
           "version": "2.12.1",
           "binaries": [
@@ -1756,7 +1756,7 @@
         },
         {
           "appId": "0xA11F",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.1",
           "binaries": [
@@ -1782,7 +1782,7 @@
         },
         {
           "appId": "0xA11F",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -1808,7 +1808,7 @@
         },
         {
           "appId": "0xA11E",
-          "label": "dev",
+          "type": "dev",
           "beta": true,
           "version": "2.12.0",
           "binaries": [
@@ -1838,7 +1838,7 @@
       "releases": [
         {
           "appId": "0xA60A",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -1861,7 +1861,7 @@
       "releases": [
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.13.2",
           "binaries": [
@@ -1922,7 +1922,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.13.1",
           "binaries": [
@@ -1983,7 +1983,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.13.0",
           "binaries": [
@@ -2044,7 +2044,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.12.1",
           "binaries": [
@@ -2105,7 +2105,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.12.0",
           "binaries": [
@@ -2166,7 +2166,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.11.0",
           "binaries": [
@@ -2213,7 +2213,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.10.1",
           "binaries": [
@@ -2260,7 +2260,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.2.0",
           "binaries": [
@@ -2307,7 +2307,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.9.0",
           "binaries": [
@@ -2354,7 +2354,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.8.0",
           "binaries": [
@@ -2401,7 +2401,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.7.0",
           "binaries": [
@@ -2448,7 +2448,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.6.0",
           "binaries": [
@@ -2495,7 +2495,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.5.0",
           "binaries": [
@@ -2542,7 +2542,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.4.0",
           "binaries": [
@@ -2589,7 +2589,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.3.0",
           "binaries": [
@@ -2636,7 +2636,7 @@
         },
         {
           "appId": "0xA607",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -2687,7 +2687,7 @@
       "releases": [
         {
           "appId": "0xA030",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.5.2",
           "binaries": [
@@ -2746,7 +2746,7 @@
         },
         {
           "appId": "0xA032",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.3.1",
           "binaries": [
@@ -2765,7 +2765,7 @@
         },
         {
           "appId": "0xA030",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.3.1",
           "binaries": [
@@ -2830,7 +2830,7 @@
         },
         {
           "appId": "0xA032",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.3.0",
           "binaries": [
@@ -2849,7 +2849,7 @@
         },
         {
           "appId": "0xA030",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.3.0",
           "binaries": [
@@ -2914,7 +2914,7 @@
         },
         {
           "appId": "0xA032",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.1.4",
           "binaries": [
@@ -2933,7 +2933,7 @@
         },
         {
           "appId": "0xA030",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.1.4",
           "binaries": [
@@ -2998,7 +2998,7 @@
         },
         {
           "appId": "0xA030",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.5.3",
           "binaries": [
@@ -3062,7 +3062,7 @@
         },
         {
           "appId": "0xA030",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.4.2",
           "binaries": [
@@ -3120,7 +3120,7 @@
         },
         {
           "appId": "0xA030",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.3",
           "binaries": [
@@ -3176,7 +3176,7 @@
       "releases": [
         {
           "appId": "0xA304",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.1",
           "binaries": [
@@ -3275,7 +3275,7 @@
         },
         {
           "appId": "0xA304",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.0",
           "binaries": [
@@ -3374,7 +3374,7 @@
         },
         {
           "appId": "0xA304",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.6.0",
           "binaries": [
@@ -3449,7 +3449,7 @@
         },
         {
           "appId": "0xA304",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.5.0",
           "binaries": [
@@ -3524,7 +3524,7 @@
         },
         {
           "appId": "0xA304",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.3.0",
           "binaries": [
@@ -3589,7 +3589,7 @@
       "releases": [
         {
           "appId": "0xA230",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.5.0",
           "binaries": [
@@ -3622,7 +3622,7 @@
         },
         {
           "appId": "0xA230",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.4.1",
           "binaries": [
@@ -3652,7 +3652,7 @@
         },
         {
           "appId": "0xA230",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.3.0",
           "binaries": [
@@ -3682,7 +3682,7 @@
         },
         {
           "appId": "0xA230",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.2",
           "binaries": [
@@ -3700,7 +3700,7 @@
         },
         {
           "appId": "0xA230",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.1",
           "binaries": [
@@ -3722,7 +3722,7 @@
       "releases": [
         {
           "appId": "0xAD00",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.3.0",
           "binaries": [
@@ -3978,7 +3978,7 @@
         },
         {
           "appId": "0xAD01",
-          "label": "dev",
+          "type": "dev",
           "beta": false,
           "version": "0.2.0",
           "binaries": [
@@ -4155,7 +4155,7 @@
         },
         {
           "appId": "0xAD01",
-          "label": "dev",
+          "type": "dev",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -4248,7 +4248,7 @@
       "releases": [
         {
           "appId": "0xAE38",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.12.0",
           "binaries": [
@@ -4267,7 +4267,7 @@
         },
         {
           "appId": "0xAE38",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.9.0",
           "binaries": [
@@ -4287,7 +4287,7 @@
         },
         {
           "appId": "0xAE38",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.8.4",
           "binaries": [
@@ -4319,7 +4319,7 @@
       "releases": [
         {
           "appId": "0xA002",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.6.2",
           "binaries": [
@@ -4384,7 +4384,7 @@
         },
         {
           "appId": "0xA002",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.2.0",
           "binaries": [
@@ -4449,7 +4449,7 @@
         },
         {
           "appId": "0xA003",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.2.0",
           "binaries": [
@@ -4468,7 +4468,7 @@
         },
         {
           "appId": "0xA000",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.12.3",
           "binaries": [],
@@ -4479,7 +4479,7 @@
         },
         {
           "appId": "0xA002",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.1.0",
           "binaries": [
@@ -4544,7 +4544,7 @@
         },
         {
           "appId": "0xA003",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.1.0",
           "binaries": [
@@ -4563,7 +4563,7 @@
         },
         {
           "appId": "0xA002",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "2.15.0",
           "binaries": [],
@@ -4574,7 +4574,7 @@
         },
         {
           "appId": "0xA002",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.11.3",
           "binaries": [
@@ -4626,7 +4626,7 @@
         },
         {
           "appId": "0xA000",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.11.3",
           "binaries": [
@@ -4690,7 +4690,7 @@
         },
         {
           "appId": "0xA002",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.7.6",
           "binaries": [
@@ -4742,7 +4742,7 @@
         },
         {
           "appId": "0xA000",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.7.6",
           "binaries": [
@@ -4806,7 +4806,7 @@
         },
         {
           "appId": "0xA002",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.5.3",
           "binaries": [
@@ -4858,7 +4858,7 @@
         },
         {
           "appId": "0xA000",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.5.3",
           "binaries": [
@@ -4922,7 +4922,7 @@
         },
         {
           "appId": "0xA002",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.4.0",
           "binaries": [
@@ -4973,7 +4973,7 @@
         },
         {
           "appId": "0xA000",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.4.0",
           "binaries": [
@@ -5040,7 +5040,7 @@
       "releases": [
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "5.5.1",
           "binaries": [
@@ -5172,7 +5172,7 @@
         },
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "5.4.3",
           "binaries": [
@@ -5296,7 +5296,7 @@
         },
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "5.1.13",
           "binaries": [
@@ -5406,7 +5406,7 @@
         },
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "5.1.5",
           "binaries": [
@@ -5510,7 +5510,7 @@
         },
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "5.1.0",
           "binaries": [
@@ -5625,7 +5625,7 @@
       "releases": [
         {
           "appId": "0xA13C",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.4.1",
           "binaries": [
@@ -5644,7 +5644,7 @@
         },
         {
           "appId": "0xA13C",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.4.0",
           "binaries": [
@@ -5663,7 +5663,7 @@
         },
         {
           "appId": "0xA13C",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.2.0",
           "binaries": [
@@ -5686,7 +5686,7 @@
       "releases": [
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "4.2.5",
           "binaries": [
@@ -5774,7 +5774,7 @@
         },
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "4.0.2",
           "binaries": [
@@ -5848,7 +5848,7 @@
         },
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.2.11",
           "binaries": [
@@ -5888,7 +5888,7 @@
         },
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.2.10",
           "binaries": [
@@ -5921,7 +5921,7 @@
         },
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "3.1.1",
           "binaries": [
@@ -5954,7 +5954,7 @@
         },
         {
           "appId": "0xA010",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.6.2",
           "binaries": [],
@@ -5965,7 +5965,7 @@
         },
         {
           "appId": "0xA040",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.6.2",
           "binaries": [],
@@ -5976,7 +5976,7 @@
         },
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.5.2",
           "binaries": [
@@ -6014,7 +6014,7 @@
         },
         {
           "appId": "0xA010",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.5.2",
           "binaries": [
@@ -6052,7 +6052,7 @@
         },
         {
           "appId": "0xA040",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.5.2",
           "binaries": [
@@ -6096,7 +6096,7 @@
         },
         {
           "appId": "0xA012",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.1.3",
           "binaries": [
@@ -6128,7 +6128,7 @@
         },
         {
           "appId": "0xA010",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.1.3",
           "binaries": [
@@ -6166,7 +6166,7 @@
         },
         {
           "appId": "0xA040",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.1.3",
           "binaries": [
@@ -6208,7 +6208,7 @@
       "releases": [
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.8.1",
           "binaries": [
@@ -6264,7 +6264,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.7.0",
           "binaries": [
@@ -6304,7 +6304,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "1.6.1",
           "binaries": [
@@ -6344,7 +6344,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "1.6.0",
           "binaries": [
@@ -6384,7 +6384,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.5.1",
           "binaries": [
@@ -6424,7 +6424,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.5.0",
           "binaries": [
@@ -6464,7 +6464,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.4.0",
           "binaries": [
@@ -6511,7 +6511,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.3.0",
           "binaries": [
@@ -6558,7 +6558,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.2.0",
           "binaries": [
@@ -6605,7 +6605,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.0",
           "binaries": [
@@ -6652,7 +6652,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.4.1",
           "binaries": [
@@ -6692,7 +6692,7 @@
         },
         {
           "appId": "0xAE32",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.1.1",
           "binaries": [
@@ -6736,7 +6736,7 @@
       "releases": [
         {
           "appId": "0xAE2A",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "2.4.0",
           "binaries": [
@@ -6780,7 +6780,7 @@
         },
         {
           "appId": "0xAE2A",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "2.1.1",
           "binaries": [
@@ -6824,7 +6824,7 @@
         },
         {
           "appId": "0xAE2A",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "2.1.0",
           "binaries": [
@@ -6868,7 +6868,7 @@
         },
         {
           "appId": "0xAE2A",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.15.0",
           "binaries": [
@@ -6912,7 +6912,7 @@
         },
         {
           "appId": "0xAE2A",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.14.3",
           "binaries": [
@@ -6956,7 +6956,7 @@
         },
         {
           "appId": "0xAE2A",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.14.2",
           "binaries": [
@@ -7004,7 +7004,7 @@
       "releases": [
         {
           "appId": "0xA228",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.2.3",
           "binaries": [
@@ -7037,7 +7037,7 @@
         },
         {
           "appId": "0xA228",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.1.0",
           "binaries": [
@@ -7056,7 +7056,7 @@
         },
         {
           "appId": "0xA228",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.0",
           "binaries": [
@@ -7075,7 +7075,7 @@
         },
         {
           "appId": "0xA228",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.12.0",
           "binaries": [],
@@ -7090,7 +7090,7 @@
       "releases": [
         {
           "appId": "0xAE2C",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.9.1",
           "binaries": [
@@ -7134,7 +7134,7 @@
         },
         {
           "appId": "0xAE2C",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.7.1",
           "binaries": [
@@ -7178,7 +7178,7 @@
         },
         {
           "appId": "0xAE2C",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.7.0",
           "binaries": [
@@ -7222,7 +7222,7 @@
         },
         {
           "appId": "0xAE2C",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.6.0",
           "binaries": [
@@ -7270,7 +7270,7 @@
       "releases": [
         {
           "appId": "0xAE30",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.6.0",
           "binaries": [
@@ -7289,7 +7289,7 @@
         },
         {
           "appId": "0xAE30",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.4.0",
           "binaries": [
@@ -7308,7 +7308,7 @@
         },
         {
           "appId": "0xAE30",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.2.0",
           "binaries": [
@@ -7327,7 +7327,7 @@
         },
         {
           "appId": "0xAE30",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.1.2",
           "binaries": [
@@ -7346,7 +7346,7 @@
         },
         {
           "appId": "0xAE30",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.1.0",
           "binaries": [
@@ -7369,7 +7369,7 @@
       "releases": [
         {
           "appId": "0xAC0D",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.8.2",
           "binaries": [
@@ -7431,7 +7431,7 @@
         },
         {
           "appId": "0xAC0D",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.8.0",
           "binaries": [
@@ -7493,7 +7493,7 @@
         },
         {
           "appId": "0xAC0D",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.7.1",
           "binaries": [
@@ -7562,7 +7562,7 @@
         },
         {
           "appId": "0xAC0D",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.6.0",
           "binaries": [
@@ -7630,7 +7630,7 @@
         },
         {
           "appId": "0xAC0D",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -7680,7 +7680,7 @@
       "releases": [
         {
           "appId": "0xA602",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.3.0",
           "binaries": [
@@ -7706,7 +7706,7 @@
         },
         {
           "appId": "0xA602",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.2.0",
           "binaries": [
@@ -7725,7 +7725,7 @@
         },
         {
           "appId": "0xA602",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.1.0",
           "binaries": [
@@ -7748,7 +7748,7 @@
       "releases": [
         {
           "appId": "0xA604",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.6.0",
           "binaries": [
@@ -7766,7 +7766,7 @@
         },
         {
           "appId": "0xA604",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.5.0",
           "binaries": [
@@ -7784,7 +7784,7 @@
         },
         {
           "appId": "0xA604",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.4.1",
           "binaries": [
@@ -7802,7 +7802,7 @@
         },
         {
           "appId": "0xA604",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.4.0",
           "binaries": [
@@ -7820,7 +7820,7 @@
         },
         {
           "appId": "0xA604",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.2.2",
           "binaries": [
@@ -7838,7 +7838,7 @@
         },
         {
           "appId": "0xA604",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.2.1",
           "binaries": [
@@ -7856,7 +7856,7 @@
         },
         {
           "appId": "0xA604",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.0",
           "binaries": [
@@ -7878,7 +7878,7 @@
       "releases": [
         {
           "appId": "0xA102",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "1.0.0",
           "binaries": [
@@ -7897,7 +7897,7 @@
         },
         {
           "appId": "0xA103",
-          "label": "dev",
+          "type": "dev",
           "beta": false,
           "version": "1.10.0",
           "binaries": [
@@ -7916,7 +7916,7 @@
         },
         {
           "appId": "0xA103",
-          "label": "dev",
+          "type": "dev",
           "beta": false,
           "version": "1.5.0",
           "binaries": [
@@ -7935,7 +7935,7 @@
         },
         {
           "appId": "0xA103",
-          "label": "dev",
+          "type": "dev",
           "beta": true,
           "version": "1.4.1",
           "binaries": [
@@ -7954,7 +7954,7 @@
         },
         {
           "appId": "0xA102",
-          "label": "release",
+          "type": "release",
           "beta": false,
           "version": "0.2.0",
           "binaries": [
@@ -7977,7 +7977,7 @@
       "releases": [
         {
           "appId": "0xA132",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.1.0",
           "binaries": [
@@ -8000,7 +8000,7 @@
       "releases": [
         {
           "appId": "0xA302",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.2.0",
           "binaries": [
@@ -8033,7 +8033,7 @@
         },
         {
           "appId": "0xA302",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.1.1",
           "binaries": [
@@ -8066,7 +8066,7 @@
         },
         {
           "appId": "0xA302",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.1.0",
           "binaries": [
@@ -8103,7 +8103,7 @@
       "releases": [
         {
           "appId": "0xA128",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.5.0",
           "binaries": [
@@ -8129,7 +8129,7 @@
         },
         {
           "appId": "0xA128",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.4.0",
           "binaries": [
@@ -8155,7 +8155,7 @@
         },
         {
           "appId": "0xA128",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.3.0",
           "binaries": [
@@ -8181,7 +8181,7 @@
         },
         {
           "appId": "0xA128",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.2.0",
           "binaries": [
@@ -8207,7 +8207,7 @@
         },
         {
           "appId": "0xA128",
-          "label": "release",
+          "type": "release",
           "beta": true,
           "version": "0.1.0",
           "binaries": [

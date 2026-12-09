@@ -1,8 +1,8 @@
 {
   "OpenKnxContentType": "OpenKNX/Applications",
   "OpenKnxFormatVersion": "v0.1.0",
-  "generated": "2026-12-09T11:36:39Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/50d5bf9350724dfc4970475581baddcc205d6351/applications",
+  "generated": "2026-12-09T11:47:20Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/565998224093c5d0beb840f0e95ad9834d278aeb/applications",
   "data": {
     "AccessControl": {
       "productName": "Zutrittskontrolle",
@@ -51,7 +51,7 @@
       "kind": "openknx",
       "category": "sensor",
       "status": "beta",
-      "maintainer": "Ing-Dom",
+      "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-BinaryInput",
       "archived": false,
       "variants": {
@@ -64,7 +64,7 @@
       "kind": "openknx",
       "category": "other",
       "status": "beta",
-      "maintainer": "Ing-Dom",
+      "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-BusPowerSupply",
       "archived": false,
       "variants": {
@@ -134,7 +134,7 @@
       "kind": "openknx",
       "category": "actuator",
       "status": "beta",
-      "maintainer": "Ing-Dom",
+      "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-GuideLight",
       "archived": false,
       "variants": {
@@ -162,7 +162,7 @@
       "kind": "openknx",
       "category": "actuator",
       "status": "beta",
-      "maintainer": "mumpf",
+      "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-HeatingActuator",
       "archived": false,
       "variants": {
@@ -245,7 +245,7 @@
       "kind": "openknx",
       "category": "sensor",
       "status": "beta",
-      "maintainer": "Ing-Dom",
+      "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-LeakageSensor",
       "archived": false,
       "variants": {
@@ -258,7 +258,7 @@
       "kind": "openknx",
       "category": "actuator",
       "status": "beta",
-      "maintainer": "Ing-Dom",
+      "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-LedDimmer-AB",
       "archived": false,
       "variants": {
@@ -295,12 +295,6 @@
       "category": "sensor",
       "status": "stable",
       "maintainer": "traxanos",
-      "translations": {
-        "en": {
-          "productName": "Meter module",
-          "description": "Meter functions: pulse counter, operating hours, intermediate and tariff meters, electricity meter via SML, wireless M-Bus."
-        }
-      },
       "repo": "https://github.com/OpenKNX/OAM-Meter",
       "archived": false,
       "links": {
@@ -378,12 +372,6 @@
       "category": "universal",
       "status": "stable",
       "maintainer": "mumpf",
-      "translations": {
-        "en": {
-          "productName": "Room controller",
-          "description": "All modules to automate a room: sensors, presence, logic, virtual buttons, heating control."
-        }
-      },
       "repo": "https://github.com/OpenKNX/OAM-RaumController",
       "archived": false,
       "links": {
@@ -508,12 +496,6 @@
       "category": "universal",
       "status": "beta",
       "maintainer": "cornelius-koepp",
-      "translations": {
-        "en": {
-          "productName": "State engine",
-          "description": "State-dependent behaviour in KNX, configurable via ETS."
-        }
-      },
       "repo": "https://github.com/OpenKNX/OAM-StateEngine",
       "archived": false,
       "links": {
@@ -531,7 +513,7 @@
       "kind": "openknx",
       "category": "actuator",
       "status": "beta",
-      "maintainer": "Ing-Dom",
+      "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-SwitchActuator",
       "archived": false,
       "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/458766" },

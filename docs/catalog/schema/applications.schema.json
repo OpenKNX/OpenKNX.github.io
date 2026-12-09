@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OpenKNX/OpenKNX.github.io/blob/v1/docs/catalog/schema/applications.schema.json",
+  "title": "OpenKNX Katalog: applications.json",
+  "description": "Erzeugt vom Aggregator aus applications/ der Registry in OGM-HardwareConfig und den Releases, veröffentlicht unter https://catalog.openknx.de/applications.json. Wertelisten der Registry prüft deren CI, nicht dieses Schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "OpenKnxContentType",
+    "OpenKnxFormatVersion",
+    "generated",
+    "data",
+    "source"
+  ],
+  "properties": {
+    "OpenKnxContentType": {
+      "description": "Inhaltstyp, Kopf aller OpenKNX-JSONs.",
+      "const": "OpenKNX/Applications"
+    },
+    "OpenKnxFormatVersion": {
+      "description": "Formatversion; die Hauptversion ändert sich nur bei inkompatiblen Änderungen.",
+      "type": "string",
+      "pattern": "^v0\\.[0-9]+\\.[0-9]+$"
+    },
+    "generated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "Zeitpunkt der letzten Änderung von data, UTC."
+    },
+    "source": {
+      "description": "Commit der Registry in OGM-HardwareConfig, aus dem die Datei erzeugt wurde.",
+      "type": "string",
+      "pattern": "^https://github\\.com/"
+    },
+    "data": {
+      "description": "Je Applikation ein Eintrag, Schlüssel = name.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/application"
+      }
+    }
+  },
+  "$defs": {
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "productName",
+        "vendor",
+        "kind",
+        "maintainer",
+        "repo"
+      ],
+      "properties": {
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Deutscher Anzeigename = ProductName in op:ETS."
+        },
+        "vendor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Anbieter, Werteliste in devices/schema.json der Registry."
+        },
+        "kind": {
+          "enum": [
+            "openknx",
+            "third-party"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Deutsch."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Werteliste in applications/schema.json der Registry."
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Werteliste in applications/schema.json der Registry."
+        },
+        "maintainer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersededBy": {
+          "type": "string",
+          "minLength": 1,
+          "description": "name der Applikation, die AppIds dieser übernommen hat."
+        },
+        "catalog": {
+          "description": "Basismodus: nur Grunddaten, keine Varianten und Releases.",
+          "const": "basic"
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z]{2}$",
+            "not": {
+              "const": "de"
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "productName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[^/]+/[^/]+$"
+        },
+        "archived": {
+          "description": "aus GitHub; fehlt, wenn das Repo im Lauf nicht erreichbar war.",
+          "type": "boolean"
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "wiki": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "forum": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "docs": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          }
+        },
+        "variants": {
+          "description": "Je AppId die Variante.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^0x[0-9A-F]{4}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/variant"
+          }
+        }
+      },
+      "if": {
+        "required": [
+          "catalog"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": false,
+          "status": false,
+          "variants": false,
+          "supersededBy": false
+        }
+      },
+      "else": {
+        "required": [
+          "category",
+          "status",
+          "variants"
+        ]
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "release",
+            "dev"
+          ]
+        },
+        "buildSuffixText": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Anzeigetext hinter productName aus dem maßgeblichen Release; fehlt ohne Zusatz."
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z]{2}$",
+            "not": {
+              "const": "de"
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "buildSuffixText"
+            ],
+            "properties": {
+              "buildSuffixText": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

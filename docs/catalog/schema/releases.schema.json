@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OpenKNX/OpenKNX.github.io/blob/v1/docs/catalog/schema/releases.schema.json",
+  "title": "OpenKNX Katalog: releases.json",
+  "description": "Erzeugt vom Aggregator aus den Release-Zips (data/openknx-release.json) und data/legacy-releases.json, veröffentlicht unter https://catalog.openknx.de/releases.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "OpenKnxContentType",
+    "OpenKnxFormatVersion",
+    "generated",
+    "data"
+  ],
+  "properties": {
+    "OpenKnxContentType": {
+      "description": "Inhaltstyp, Kopf aller OpenKNX-JSONs.",
+      "const": "OpenKNX/Releases"
+    },
+    "OpenKnxFormatVersion": {
+      "description": "Formatversion; die Hauptversion ändert sich nur bei inkompatiblen Änderungen.",
+      "type": "string",
+      "pattern": "^v0\\.[0-9]+\\.[0-9]+$"
+    },
+    "generated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "Zeitpunkt der letzten Änderung von data, UTC."
+    },
+    "data": {
+      "description": "Je Applikation mit vollem Eintrag (Schlüssel = name) ihre Releases, neueste zuerst.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "releases"
+        ],
+        "properties": {
+          "releases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/release",
+              "unevaluatedProperties": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "release": {
+      "description": "Ein Release-Zip. Ohne additionalProperties, damit legacy-releases.schema.json es erweitern kann; die Verwender setzen unevaluatedProperties.",
+      "type": "object",
+      "required": [
+        "appId",
+        "type",
+        "version",
+        "binaries",
+        "url",
+        "page",
+        "published"
+      ],
+      "properties": {
+        "appId": {
+          "type": "string",
+          "pattern": "^0x[0-9A-F]{4}$"
+        },
+        "type": {
+          "enum": [
+            "release",
+            "dev"
+          ]
+        },
+        "beta": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "built": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "Zeitpunkt des Build, UTC; fehlt bei Releases ohne openknx-release.json."
+        },
+        "binaries": {
+          "description": "Leer bei einem Release nur mit ETS-Applikation.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/binary"
+          }
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "Download des Zips."
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "page": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "GitHub-Release-Seite."
+        },
+        "published": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      }
+    },
+    "binary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "processor",
+        "upload",
+        "firmware"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Schlüssel des Binarys über die Versionen."
+        },
+        "deviceId": {
+          "description": "DEVICE_ID; Gerät in devices.json.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "processor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "featureSet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upload": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "usb",
+              "ota",
+              "knx"
+            ]
+          }
+        },
+        "firmware": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pfad der Firmware im Zip."
+        },
+        "ota": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pfad der OTA-Firmware im Zip, nur bei IP."
+        }
+      }
+    }
+  }
+}

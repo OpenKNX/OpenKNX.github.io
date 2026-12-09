@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OpenKNX/OpenKNX.github.io/blob/v1/docs/catalog/schema/devices.schema.json",
+  "title": "OpenKNX Katalog: devices.json",
+  "description": "Erzeugt vom Aggregator (scripts/catalog/build_catalog.py) aus devices/ der Registry in OGM-HardwareConfig, veröffentlicht unter https://catalog.openknx.de/devices.json. Wertelisten der Registry prüft deren CI, nicht dieses Schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "OpenKnxContentType",
+    "OpenKnxFormatVersion",
+    "generated",
+    "data",
+    "source"
+  ],
+  "properties": {
+    "OpenKnxContentType": {
+      "description": "Inhaltstyp, Kopf aller OpenKNX-JSONs.",
+      "const": "OpenKNX/Devices"
+    },
+    "OpenKnxFormatVersion": {
+      "description": "Formatversion; die Hauptversion ändert sich nur bei inkompatiblen Änderungen.",
+      "type": "string",
+      "pattern": "^v0\\.[0-9]+\\.[0-9]+$"
+    },
+    "generated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "Zeitpunkt der letzten Änderung von data, UTC."
+    },
+    "source": {
+      "description": "Commit der Registry in OGM-HardwareConfig, aus dem die Datei erzeugt wurde.",
+      "type": "string",
+      "pattern": "^https://github\\.com/"
+    },
+    "data": {
+      "description": "Je Gerät ein Eintrag, Schlüssel = DEVICE_ID.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/device"
+      }
+    }
+  },
+  "$defs": {
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "nr",
+        "vendor",
+        "maintainer",
+        "kind",
+        "category",
+        "formFactor",
+        "mcu",
+        "network",
+        "ip",
+        "power",
+        "status",
+        "availability"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "DEVICE_NAME."
+        },
+        "nr": {
+          "description": "DEVICE_NR, vierstellig hex.",
+          "type": "string",
+          "pattern": "^0x[0-9A-F]{4}$"
+        },
+        "vendor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hersteller, Werteliste in devices/schema.json der Registry."
+        },
+        "maintainer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "GitHub-Konto des Verantwortlichen."
+        },
+        "kind": {
+          "description": "openknx, wenn vendor = OpenKNX, sonst third-party.",
+          "enum": [
+            "openknx",
+            "third-party"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Werteliste in devices/schema.json der Registry."
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "description": "REG1, REG2, UP1; fehlt bei Drittanbietern."
+        },
+        "formFactor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "units": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "frame": {
+              "type": "boolean"
+            }
+          }
+        },
+        "mcu": {
+          "type": "string",
+          "minLength": 1
+        },
+        "network": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ip": {
+          "description": "true, wenn network lan, wlan oder spe enthält.",
+          "type": "boolean"
+        },
+        "power": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reifegrad der Hardware, Werteliste in devices/schema.json der Registry."
+        },
+        "availability": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Deutsch."
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z]{2}$",
+            "not": {
+              "const": "de"
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "forum": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "hardware": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "wiki": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          }
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "URL des Bildes mit ?v= und 8 Zeichen SHA-256."
+        },
+        "applications": {
+          "description": "Je Applikation (name) kleinste und größte Version mit einem Binary für das Gerät, nur Releases mit Typ release.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "since",
+              "last"
+            ],
+            "properties": {
+              "since": {
+                "type": "string",
+                "minLength": 1
+              },
+              "last": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -10,7 +10,8 @@ Quellen:
 
 Regeln:
   - Ein Eintrag je Zip. Ein Zip, das in legacy-releases.json steht (gleiche url), kommt nur von dort. Ein Zip ohne
-    openknx-release.json, das nicht in legacy-releases.json steht, wird weggelassen.
+    openknx-release.json, das nicht in legacy-releases.json steht, wird weggelassen, ebenso eines, dessen
+    openknx-release.json nach release/schema.json der Registry ungültig ist (Hinweis).
   - Zuordnung: Ein Zip gehört zu der Applikation seines Repos (bei Legacy-Einträgen das Repo aus der url), in deren
     variants seine appId steht; gibt es keine, wird es mit Hinweis weggelassen. application im Zip zählt nicht.
   - applications.json: je Applikation der Liste ein Eintrag mit name als Schlüssel: der Eintrag ohne Kopf, dazu kind
@@ -174,11 +175,12 @@ def _entry(rj, url, digest, page, published):
     return e
 
 
-def build(apps, github, legacy, read_zip=read_release_json):
+def build(apps, github, legacy, read_zip=read_release_json, check=None):
     """Liefert (releases_data, applications_data, hinweise).
 
     apps: load_registry(); github: fetch_github(); legacy: data der legacy-releases.json;
-    read_zip(url) -> openknx-release.json oder None (None für alle: Zips nicht lesen)."""
+    read_zip(url) -> openknx-release.json oder None (None für alle: Zips nicht lesen);
+    check(openknx-release.json) -> Liste der Schemafehler (None: keine Prüfung)."""
     hinweise = []
     voll = [(name, repo, a) for name, repo, a in apps if "catalog" not in a]
 
@@ -205,6 +207,10 @@ def build(apps, github, legacy, read_zip=read_release_json):
                     continue
                 if rj is None:
                     continue  # ohne openknx-release.json und nicht in legacy-releases.json
+                fehler = check(rj) if check else []
+                if fehler:
+                    hinweise.append(f"{ort}: openknx-release.json ungültig nach release/schema.json ({fehler[0]}), ausgelassen")
+                    continue
                 name = zuordnen(repo, rj.get("appId"))
                 if not name:
                     hinweise.append(f"{ort}: AppId {rj.get('appId')} steht bei keiner Applikation des Repos, ausgelassen")

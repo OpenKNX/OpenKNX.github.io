@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OpenKNX/OpenKNX.github.io/blob/v1/data/legacy-releases.schema.json",
+  "title": "OpenKNX: data/legacy-releases.json",
+  "description": "Releases ohne openknx-release.json, einmalig aus den heutigen Zips erzeugt und von Hand nachgezogen. Einträge wie in releases.json, dazu productName und buildSuffixText (leer = kein Zusatz).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "OpenKnxContentType",
+    "OpenKnxFormatVersion",
+    "generated",
+    "data"
+  ],
+  "properties": {
+    "OpenKnxContentType": {
+      "description": "Inhaltstyp, Kopf aller OpenKNX-JSONs.",
+      "const": "OpenKNX/Releases"
+    },
+    "OpenKnxFormatVersion": {
+      "description": "Formatversion; die Hauptversion ändert sich nur bei inkompatiblen Änderungen.",
+      "type": "string",
+      "pattern": "^v0\\.[0-9]+\\.[0-9]+$"
+    },
+    "generated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "Zeitpunkt der letzten Änderung von data, UTC."
+    },
+    "data": {
+      "description": "Je Repo (ohne OAM-) die Releases.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "releases"
+        ],
+        "properties": {
+          "releases": {
+            "type": "array",
+            "items": {
+              "$ref": "../docs/catalog/schema/releases.schema.json#/$defs/release",
+              "properties": {
+                "productName": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "buildSuffixText": {
+                  "type": "string"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

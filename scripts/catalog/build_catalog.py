@@ -22,6 +22,9 @@ Ergänzt gegenüber den Gerätedateien:
 generated und source ändern sich nur, wenn sich data geändert hat, damit der zeitgesteuerte Lauf keine leeren
 Commits erzeugt. Arrays und Objekte nur aus Einzelwerten stehen in einer Zeile (wie in den Gerätedateien).
 Unbekannte deviceIds in Releases und nicht erreichbare Repos sind Warnungen (Ausgabe und Job-Summary), kein Abbruch.
+Schemas: Eine nach release/schema.json der Registry ungültige openknx-release.json ist ein Hinweis, das Zip fehlt.
+Ist legacy-releases.json nach data/legacy-releases.schema.json oder eine der drei Ausgabedateien nach ihrem Schema
+in docs/catalog/schema/ ungültig, bricht der Lauf ab, bevor er eine der drei Dateien schreibt.
 
 Aufruf: python scripts/catalog/build_catalog.py --registry <OGM-HardwareConfig> [--images data/devices/img]
         [--out docs/catalog] [--base-url https://catalog.openknx.de] [--no-link-check]
@@ -42,6 +45,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import releases as rel  # noqa: E402
 
 IP_NETWORKS = {"lan", "wlan", "spe"}
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ORDER = ["name", "nr", "vendor", "maintainer", "kind", "category", "platform", "formFactor", "mcu", "network",
          "ip", "power", "status", "availability", "description", "translations", "links", "image", "applications"]
 
@@ -56,6 +60,29 @@ def link_ok(url):
         return False
     except (urllib.error.URLError, OSError):
         return None
+
+
+def load_validators(registry):
+    """Prüfer je Schema: devices, applications, releases (docs/catalog/schema/), legacy
+    (data/legacy-releases.schema.json) und release (release/schema.json der Registry, fehlt bei älterem Stand)."""
+    from jsonschema import Draft202012Validator
+    from referencing import Registry, Resource
+    paths = {name: os.path.join(ROOT, "docs", "catalog", "schema", f"{name}.schema.json")
+             for name in ("devices", "applications", "releases")}
+    paths["legacy"] = os.path.join(ROOT, "data", "legacy-releases.schema.json")
+    paths["release"] = os.path.join(registry, "release", "schema.json")
+    schemas = {}
+    for name, path in paths.items():
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as fh:
+                schemas[name] = json.load(fh)
+    reg = Registry().with_resources((s["$id"], Resource.from_contents(s)) for s in schemas.values())
+    return {name: Draft202012Validator(s, registry=reg) for name, s in schemas.items()}
+
+
+def schema_errors(validator, doc):
+    """Schemafehler als Texte mit Pfad, sortiert."""
+    return sorted(f"{'/'.join(map(str, e.absolute_path)) or '(Wurzel)'}: {e.message}" for e in validator.iter_errors(doc))
 
 
 def registry_sha(path):
@@ -126,9 +153,20 @@ def main():
         sys.exit(f"{appdir} fehlt: OGM-HardwareConfig ohne Applikationsliste")
     registry_apps = rel.load_registry(appdir)
     github, warnungen = ({}, []) if args.no_github else rel.fetch_github(registry_apps, os.environ.get("GITHUB_TOKEN"))
-    legacy = rel.load_json(args.legacy)["data"] if os.path.isfile(args.legacy) else {}
+    validators = load_validators(args.registry)
+    legacy = {}
+    if os.path.isfile(args.legacy):
+        legacy_doc = rel.load_json(args.legacy)
+        fehler = schema_errors(validators["legacy"], legacy_doc)
+        if fehler:
+            sys.exit(f"{args.legacy} ungültig nach data/legacy-releases.schema.json, nichts geschrieben:\n  "
+                     + "\n  ".join(fehler[:20]))
+        legacy = legacy_doc["data"]
+    check = (lambda rj: schema_errors(validators["release"], rj)) if "release" in validators else None
+    if check is None:
+        print(f"Hinweis: {args.registry}/release/schema.json fehlt, openknx-release.json wird nicht geprüft")
     read_zip = (lambda url: None) if args.no_zips else rel.read_release_json
-    rels, apps, hinweise = rel.build(registry_apps, github, legacy, read_zip)
+    rels, apps, hinweise = rel.build(registry_apps, github, legacy, read_zip, check)
     per_device, unbekannt = rel.device_applications(rels, set(data))
     for dev_id, a in per_device.items():
         data[dev_id]["applications"] = a
@@ -145,10 +183,15 @@ def main():
                      + "".join(f"- Hinweis: {h}\n" for h in hinweise))
 
     src = f"https://github.com/OpenKNX/OGM-HardwareConfig/tree/{registry_sha(args.registry)}"
-    write_if_changed(os.path.join(args.out, "devices.json"), "OpenKNX/Devices", "v0.1.0", data, source=src + "/devices")
-    write_if_changed(os.path.join(args.out, "applications.json"), "OpenKNX/Applications", "v0.1.0", apps,
-                     source=src + "/applications")
-    write_if_changed(os.path.join(args.out, "releases.json"), "OpenKNX/Releases", "v0.1.0", rels)
+    files = [("devices", "OpenKNX/Devices", data, src + "/devices"),
+             ("applications", "OpenKNX/Applications", apps, src + "/applications"),
+             ("releases", "OpenKNX/Releases", rels, None)]
+    fehler = [f"{name}.json: {f}" for name, content_type, content, source in files
+              for f in schema_errors(validators[name], new_doc(content_type, "v0.1.0", content, source))]
+    if fehler:
+        sys.exit("Ausgabe ungültig nach docs/catalog/schema/, nichts geschrieben:\n  " + "\n  ".join(fehler[:20]))
+    for name, content_type, content, source in files:
+        write_if_changed(os.path.join(args.out, f"{name}.json"), content_type, "v0.1.0", content, source=source)
     print(f"{len(data)} Geräte ({sum(1 for d in data.values() if 'image' in d)} mit Bild, "
           f"{len(per_device)} mit Applikationen), {len(apps)} Applikationen, "
           f"{sum(len(a['releases']) for a in rels.values())} Releases, Ausgabe in {args.out}")
@@ -182,8 +225,8 @@ def to_json(value, indent=0, used=0):
     return ("{" if is_dict else "[") + "\n" + ",\n".join(parts) + "\n" + " " * indent + ("}" if is_dict else "]")
 
 
-def write_if_changed(path, content_type, version, data, source=None):
-    """Schreibt die Datei, wenn sich Inhalt oder Format geändert haben; generated und source ändern sich nur mit data."""
+def new_doc(content_type, version, data, source=None):
+    """Datei mit Kopf, generated = jetzt."""
     doc = {
         "OpenKnxContentType": content_type,
         "OpenKnxFormatVersion": version,
@@ -191,6 +234,14 @@ def write_if_changed(path, content_type, version, data, source=None):
     }
     if source:
         doc["source"] = source
+    doc["data"] = data
+    return doc
+
+
+def write_if_changed(path, content_type, version, data, source=None):
+    """Schreibt die Datei, wenn sich Inhalt oder Format geändert haben; generated und source ändern sich nur mit data."""
+    doc = new_doc(content_type, version, data, source)
+    del doc["data"]
     old_text = None
     try:
         with open(path, encoding="utf-8") as fh:

@@ -1,6 +1,6 @@
 {
   "OpenKnxContentType": "OpenKNX/Devices",
-  "OpenKnxFormatVersion": "v1.0.0",
+  "OpenKnxFormatVersion": "v0.1.0",
   "generated": "2026-12-04T21:04:20Z",
   "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/aa2918317a8bcaf1d598b8b9a926fbd384827c98/devices",
   "data": {

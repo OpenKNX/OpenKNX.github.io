@@ -1,7 +1,7 @@
 {
   "OpenKnxContentType": "OpenKNX/Releases",
   "OpenKnxFormatVersion": "v0.1.0",
-  "generated": "2026-12-05T09:27:16Z",
+  "generated": "2026-12-09T11:36:39Z",
   "data": {
     "AccessControl": {
       "releases": [
@@ -706,6 +706,9 @@
           "published": "2025-01-07T11:19:59Z"
         }
       ]
+    },
+    "BusPowerSupply": {
+      "releases": []
     },
     "ClimateControl": {
       "releases": [

@@ -1,7 +1,7 @@
 {
   "OpenKnxContentType": "OpenKNX/Applications",
   "OpenKnxFormatVersion": "v0.1.0",
-  "generated": "2026-12-09T11:47:20Z",
+  "generated": "2026-12-09T11:57:49Z",
   "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/565998224093c5d0beb840f0e95ad9834d278aeb/applications",
   "data": {
     "AccessControl": {
@@ -29,7 +29,7 @@
       "archived": false,
       "variants": {
         "0xAE35": { "type": "dev" },
-        "0xAE36": { "type": "release", "buildSuffixText": "" }
+        "0xAE36": { "type": "release" }
       }
     },
     "BEM-GardenControl": {
@@ -42,7 +42,7 @@
       "repo": "https://github.com/OpenKNX/BEM-GardenControl",
       "archived": false,
       "variants": {
-        "0xA210": { "type": "release", "buildSuffixText": "" }
+        "0xA210": { "type": "release" }
       }
     },
     "BinaryInput": {
@@ -55,7 +55,7 @@
       "repo": "https://github.com/OpenKNX/OAM-BinaryInput",
       "archived": false,
       "variants": {
-        "0xA605": { "type": "release", "buildSuffixText": "" }
+        "0xA605": { "type": "release" }
       }
     },
     "BusPowerSupply": {
@@ -82,7 +82,7 @@
       "archived": false,
       "variants": {
         "0xAE39": { "type": "dev" },
-        "0xAE3A": { "type": "release", "buildSuffixText": "" }
+        "0xAE3A": { "type": "release" }
       }
     },
     "Dummy": {
@@ -112,7 +112,7 @@
       "archived": false,
       "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/131113" },
       "variants": {
-        "0xA200": { "type": "release", "buildSuffixText": "" }
+        "0xA200": { "type": "release" }
       }
     },
     "EnoceanGateway_V2": {
@@ -138,7 +138,7 @@
       "repo": "https://github.com/OpenKNX/OAM-GuideLight",
       "archived": false,
       "variants": {
-        "0xA609": { "type": "release", "buildSuffixText": "" }
+        "0xA609": { "type": "release" }
       }
     },
     "GW-REG1-Dali": {
@@ -153,7 +153,7 @@
       "archived": false,
       "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/66229" },
       "variants": {
-        "0xA401": { "type": "release", "buildSuffixText": "" }
+        "0xA401": { "type": "release" }
       }
     },
     "HeatingActuator": {
@@ -166,7 +166,7 @@
       "repo": "https://github.com/OpenKNX/OAM-HeatingActuator",
       "archived": false,
       "variants": {
-        "0xA606": { "type": "release", "buildSuffixText": "" }
+        "0xA606": { "type": "release" }
       }
     },
     "Homematic": {
@@ -179,7 +179,7 @@
       "repo": "https://github.com/OpenKNX/OAM-Homematic",
       "archived": false,
       "variants": {
-        "0xAC50": { "type": "release", "buildSuffixText": "" }
+        "0xAC50": { "type": "release" }
       }
     },
     "HueGateway": {
@@ -206,7 +206,7 @@
       "repo": "https://github.com/OpenKNX/OAM-InfraredGateway",
       "archived": false,
       "variants": {
-        "0xA400": { "type": "release", "buildSuffixText": "" }
+        "0xA400": { "type": "release" }
       }
     },
     "InternetServices": {
@@ -220,7 +220,7 @@
       "archived": false,
       "variants": {
         "0xAE2D": { "type": "dev" },
-        "0xAE2E": { "type": "release", "buildSuffixText": "" }
+        "0xAE2E": { "type": "release" }
       }
     },
     "IP-Router": {
@@ -236,7 +236,7 @@
       "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/524357" },
       "variants": {
         "0xA11E": { "type": "dev", "buildSuffixText": " (Beta)" },
-        "0xA11F": { "type": "release", "buildSuffixText": "" }
+        "0xA11F": { "type": "release" }
       }
     },
     "LeakageSensor": {
@@ -249,7 +249,7 @@
       "repo": "https://github.com/OpenKNX/OAM-LeakageSensor",
       "archived": false,
       "variants": {
-        "0xA60A": { "type": "release", "buildSuffixText": "" }
+        "0xA60A": { "type": "release" }
       }
     },
     "LedDimmer-AB": {
@@ -262,7 +262,7 @@
       "repo": "https://github.com/OpenKNX/OAM-LedDimmer-AB",
       "archived": false,
       "variants": {
-        "0xA607": { "type": "release", "buildSuffixText": "" }
+        "0xA607": { "type": "release" }
       }
     },
     "LogicModule": {
@@ -281,9 +281,9 @@
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1765082-openknx-logikmodul-release"
       },
       "variants": {
-        "0xA030": { "type": "release", "buildSuffixText": "" },
+        "0xA030": { "type": "release" },
         "0xA031": { "type": "dev" },
-        "0xA032": { "type": "release", "buildSuffixText": "" },
+        "0xA032": { "type": "release" },
         "0xA033": { "type": "dev" }
       }
     },
@@ -302,7 +302,7 @@
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1988477-openknx-z%C3%A4hlermodul-sml"
       },
       "variants": {
-        "0xA304": { "type": "release", "buildSuffixText": "" }
+        "0xA304": { "type": "release" }
       }
     },
     "ModbusGateway": {
@@ -315,7 +315,7 @@
       "repo": "https://github.com/OpenKNX/OAM-ModbusGateway",
       "archived": false,
       "variants": {
-        "0xA230": { "type": "release", "buildSuffixText": "" }
+        "0xA230": { "type": "release" }
       }
     },
     "NeoPixel": {
@@ -328,7 +328,7 @@
       "repo": "https://github.com/OpenKNX/OAM-NeoPixel",
       "archived": false,
       "variants": {
-        "0xAD00": { "type": "release", "buildSuffixText": "" },
+        "0xAD00": { "type": "release" },
         "0xAD01": { "type": "dev", "buildSuffixText": " (Dev)" }
       }
     },
@@ -358,7 +358,7 @@
       "archived": false,
       "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/98530" },
       "variants": {
-        "0xA000": { "type": "release", "buildSuffixText": "" },
+        "0xA000": { "type": "release" },
         "0xA001": { "type": "dev" },
         "0xA002": { "type": "release", "buildSuffixText": " (groß)" },
         "0xA003": { "type": "release", "buildSuffixText": " IP" }
@@ -381,7 +381,7 @@
       },
       "variants": {
         "0xA011": { "type": "dev" },
-        "0xA012": { "type": "release", "buildSuffixText": "" }
+        "0xA012": { "type": "release" }
       }
     },
     "REG1-Schaltaktor-4x": {
@@ -394,7 +394,7 @@
       "repo": "https://github.com/OpenKNX/OAM-REG1-Schaltaktor-4x",
       "archived": false,
       "variants": {
-        "0xA13C": { "type": "release", "buildSuffixText": "" },
+        "0xA13C": { "type": "release" },
         "0xA13D": { "type": "dev" }
       }
     },
@@ -411,7 +411,7 @@
       "variants": {
         "0xA010": { "type": "release", "buildSuffixText": "-OneWire" },
         "0xA011": { "type": "dev" },
-        "0xA012": { "type": "release", "buildSuffixText": "" },
+        "0xA012": { "type": "release" },
         "0xA040": { "type": "release", "buildSuffixText": "-Vpm" }
       }
     },
@@ -427,7 +427,7 @@
       "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/164088" },
       "variants": {
         "0xAE31": { "type": "dev" },
-        "0xAE32": { "type": "release", "buildSuffixText": "" }
+        "0xAE32": { "type": "release" }
       }
     },
     "SmartHomeBridge": {
@@ -441,7 +441,7 @@
       "archived": false,
       "variants": {
         "0xAE29": { "type": "dev" },
-        "0xAE2A": { "type": "release", "buildSuffixText": "" }
+        "0xAE2A": { "type": "release" }
       }
     },
     "SOM-UP": {
@@ -456,7 +456,7 @@
       "archived": false,
       "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/131103" },
       "variants": {
-        "0xA228": { "type": "release", "buildSuffixText": "" },
+        "0xA228": { "type": "release" },
         "0xA229": { "type": "dev" }
       }
     },
@@ -471,7 +471,7 @@
       "archived": false,
       "variants": {
         "0xAE2B": { "type": "dev" },
-        "0xAE2C": { "type": "release", "buildSuffixText": "" }
+        "0xAE2C": { "type": "release" }
       }
     },
     "SonosNFCPlayer": {
@@ -485,7 +485,7 @@
       "archived": false,
       "variants": {
         "0xAE2F": { "type": "dev" },
-        "0xAE30": { "type": "release", "buildSuffixText": "" }
+        "0xAE30": { "type": "release" }
       }
     },
     "StateEngine": {
@@ -503,7 +503,7 @@
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2024474-openknx-stateengine-universelle-zustandsautomaten-in-knx"
       },
       "variants": {
-        "0xAC0D": { "type": "release", "buildSuffixText": "" },
+        "0xAC0D": { "type": "release" },
         "0xAC0E": { "type": "dev" }
       }
     },
@@ -518,7 +518,7 @@
       "archived": false,
       "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/458766" },
       "variants": {
-        "0xA602": { "type": "release", "buildSuffixText": "" }
+        "0xA602": { "type": "release" }
       }
     },
     "TouchRound": {
@@ -531,7 +531,7 @@
       "repo": "https://github.com/OpenKNX/OAM-TouchRound",
       "archived": false,
       "variants": {
-        "0xA604": { "type": "release", "buildSuffixText": "" }
+        "0xA604": { "type": "release" }
       }
     },
     "UP1-8xSensor": {
@@ -544,7 +544,7 @@
       "repo": "https://github.com/OpenKNX/OAM-UP1-8xSensor",
       "archived": false,
       "variants": {
-        "0xA102": { "type": "release", "buildSuffixText": "" },
+        "0xA102": { "type": "release" },
         "0xA103": { "type": "dev", "buildSuffixText": " (Dev)" }
       }
     },
@@ -558,7 +558,7 @@
       "repo": "https://github.com/OpenKNX/OAM-UP1-Taster",
       "archived": false,
       "variants": {
-        "0xA132": { "type": "release", "buildSuffixText": "" },
+        "0xA132": { "type": "release" },
         "0xA133": { "type": "dev" }
       }
     },
@@ -573,7 +573,7 @@
       "repo": "https://github.com/OpenKNX/OAM-VirtualButton",
       "archived": false,
       "variants": {
-        "0xA302": { "type": "release", "buildSuffixText": "" }
+        "0xA302": { "type": "release" }
       }
     },
     "WeatherWN90LP": {
@@ -586,7 +586,7 @@
       "repo": "https://github.com/OpenKNX/OAM-WeatherWN90LP",
       "archived": false,
       "variants": {
-        "0xA128": { "type": "release", "buildSuffixText": "" },
+        "0xA128": { "type": "release" },
         "0xA129": { "type": "dev" }
       }
     }

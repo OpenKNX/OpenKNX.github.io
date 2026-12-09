@@ -117,8 +117,7 @@ def load_registry(appdir):
             continue
         with open(os.path.join(appdir, f), encoding="utf-8-sig") as fh:
             data = json.load(fh)
-        for app in data.get("applications", [data]):
-            apps.append((app["name"], data["repo"], {k: v for k, v in app.items() if k not in HEAD}))
+        apps.append((data["name"], data["repo"], {k: v for k, v in data.items() if k not in HEAD}))
     return apps
 
 

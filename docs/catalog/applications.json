@@ -1,8 +1,8 @@
 {
   "OpenKnxContentType": "OpenKNX/Applications",
   "OpenKnxFormatVersion": "v0.1.0",
-  "generated": "2026-12-09T11:57:49Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/565998224093c5d0beb840f0e95ad9834d278aeb/applications",
+  "generated": "2026-12-09T13:14:17Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/9c2b82285ff17dd080c2b34b5da66a95442c114c/applications",
   "data": {
     "AccessControl": {
       "productName": "Zutrittskontrolle",
@@ -107,7 +107,6 @@
       "category": "gateway",
       "status": "deprecated",
       "maintainer": "Smart-MF",
-      "supersededBy": "EnoceanGateway_V2",
       "repo": "https://github.com/OpenKNX/OAM-EnoceanGateway",
       "archived": false,
       "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/131113" },
@@ -273,7 +272,6 @@
       "category": "universal",
       "status": "deprecated",
       "maintainer": "mumpf",
-      "supersededBy": "RaumController",
       "repo": "https://github.com/OpenKNX/OAM-LogicModule",
       "archived": false,
       "links": {
@@ -353,7 +351,6 @@
       "category": "sensor",
       "status": "deprecated",
       "maintainer": "mumpf",
-      "supersededBy": "RaumController",
       "repo": "https://github.com/OpenKNX/OAM-PresenceModule",
       "archived": false,
       "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/98530" },
@@ -569,7 +566,6 @@
       "category": "universal",
       "status": "deprecated",
       "maintainer": "traxanos",
-      "supersededBy": "RaumController",
       "repo": "https://github.com/OpenKNX/OAM-VirtualButton",
       "archived": false,
       "variants": {

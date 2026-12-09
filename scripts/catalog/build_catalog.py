@@ -145,7 +145,7 @@ def main():
                      + "".join(f"- Hinweis: {h}\n" for h in hinweise))
 
     src = f"https://github.com/OpenKNX/OGM-HardwareConfig/tree/{registry_sha(args.registry)}"
-    write_if_changed(os.path.join(args.out, "devices.json"), "OpenKNX/Devices", "v1.0.0", data, source=src + "/devices")
+    write_if_changed(os.path.join(args.out, "devices.json"), "OpenKNX/Devices", "v0.1.0", data, source=src + "/devices")
     write_if_changed(os.path.join(args.out, "applications.json"), "OpenKNX/Applications", "v0.1.0", apps,
                      source=src + "/applications")
     write_if_changed(os.path.join(args.out, "releases.json"), "OpenKNX/Releases", "v0.1.0", rels)

@@ -1,9 +1,10 @@
 # Katalog: Gerätebilder prüfen und docs/catalog/ (devices.json, applications.json, releases.json, Bilder) erzeugen
-# Gerätedateien: OpenKNX/OGM-HardwareConfig (Branch v1, devices/*.json); Bilder: data/devices/img/
-# Releases: GitHub-Daten aus https://openknx.github.io/releases.json (update_releases.py), data/openknx-release.json
-# in den Release-Zips, data/legacy-releases.json für Zips ohne diese Datei
+# Gerätedateien und Applikationsliste: OpenKNX/OGM-HardwareConfig (Branch v1, devices/*.json, applications/*.json);
+# Bilder: data/devices/img/
+# Releases: GitHub-API für die Repos der Applikationsliste (GITHUB_TOKEN), data/openknx-release.json in den
+# Release-Zips, data/legacy-releases.json für Zips ohne diese Datei
 # catalog.openknx.de holt docs/catalog/ selbst (scripts/catalog/webspace/update.php, Cronjob); nach einer Änderung
-# stößt diese Action den Abgleich an. Keine Zugangsdaten nötig.
+# stößt diese Action den Abgleich an. Keine Zugangsdaten außer dem GITHUB_TOKEN der Action.
 
 name: Update Catalog
 
@@ -24,7 +25,7 @@ on:
       - "scripts/catalog/**"
       - ".github/workflows/update_device_catalog.yml"
   repository_dispatch:
-    types: [device-registry]  # von OGM-HardwareConfig nach einem Merge in v1
+    types: [device-registry]  # von OGM-HardwareConfig nach einer Änderung an devices/ oder applications/ in v1
   schedule:
     - cron: '47 */2 * * *'
   workflow_dispatch:
@@ -60,10 +61,14 @@ jobs:
 
       - name: Katalog probeweise erzeugen
         if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/catalog/build_catalog.py --registry _registry --out "$RUNNER_TEMP/catalog"
 
       - name: Katalog erzeugen
         if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/catalog/build_catalog.py --registry _registry
 
       - name: Commit and push changes

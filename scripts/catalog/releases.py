@@ -1,8 +1,9 @@
-"""Release-Teil des Aggregators: erzeugt releases.json und applications.json und je Gerät die Applikationen.
+"""Release-Teil des Aggregators: erzeugt applications.json, releases.json und je Gerät die Applikationen.
 
 Quellen:
-  - GitHub-Daten der Applikations-Repos aus der releases.json von update_releases.py (Repos nach app_config.py,
-    je Release tag_name, html_url, published_at und die Assets mit browser_download_url und digest)
+  - Applikationsliste applications/*.json aus OGM-HardwareConfig (dort geprüft): Stammdaten, Varianten und die Repos,
+    die eingesammelt werden
+  - GitHub-API je Repo der Liste: archived, bei vollen Einträgen alle Releases (ohne Entwürfe) mit den Zip-Assets
   - data/openknx-release.json in den Release-Zips; gelesen werden nur Inhaltsverzeichnis und diese eine Datei
     (HTTP-Range), nicht das ganze Zip
   - data/legacy-releases.json für Zips ohne openknx-release.json (eingefroren, von Hand nachgezogen)
@@ -10,33 +11,33 @@ Quellen:
 Regeln:
   - Ein Eintrag je Zip. Ein Zip, das in legacy-releases.json steht (gleiche url), kommt nur von dort. Ein Zip ohne
     openknx-release.json, das nicht in legacy-releases.json steht, wird weggelassen.
-  - Schlüssel der Applikation: application.name der openknx-release.json, sonst der Repo-Name ohne "OAM-".
-    Legacy-Einträge werden über ihre appId zugeordnet: Gibt es ein Release mit openknx-release.json, application
-    und derselben AppId, gehört der Eintrag zu dessen application.name, sonst bleibt der Schlüssel der Legacy-Datei.
-  - applications.json: je Applikation aus releases.json ein Eintrag. Maßgeblich ist ein Release: höchste Version
-    unter Typ release, gibt es keins, unter allen; bei gleicher Version das spätere published, dann die kleinere
-    AppId. Daraus die Stammdaten (application, relatives links.docs wird zur URL auf dessen Tag); ohne application
-    nur repo, archived, variants und dessen productName (openknx-release.json ohne application oder Eintrag der
-    Legacy-Datei). repo und archived aus GitHub, variants je AppId type, buildSuffixText und translations aus dem
-    maßgeblichen Release dieser AppId. productName, buildSuffixText und translations kommen nicht in releases.json.
+  - Zuordnung: Ein Zip gehört zu der Applikation seines Repos (bei Legacy-Einträgen das Repo aus der url), in deren
+    variants seine appId steht; gibt es keine, wird es mit Hinweis weggelassen. application im Zip zählt nicht.
+  - applications.json: je Applikation der Liste ein Eintrag mit name als Schlüssel: der Eintrag ohne Kopf, dazu kind
+    aus vendor, repo der Datei, archived aus GitHub; ein relatives links.docs wird zur URL auf den Default-Branch.
+    variants: alle AppIds der Liste mit type, dazu buildSuffixText und translations aus dem maßgeblichen Release der
+    AppId (höchste Version, dann das spätere published). Basismodus (catalog basic): ohne variants und Releases.
+  - releases.json: je Applikation mit vollem Eintrag ihre Releases, neueste zuerst.
   - Applikationen je Gerät: { since, last } über alle Releases mit Typ release, die ein Binary mit dieser
     deviceId enthalten.
 """
 import io
 import json
+import os
 import re
 import struct
-import urllib.error
 import urllib.request
 import zipfile
 import zlib
 
 UA = {"User-Agent": "OpenKNX-catalog"}
+API = "https://api.github.com"
+HEAD = ("$schema", "OpenKnxContentType", "OpenKnxFormatVersion")
 BINARY_FIELDS = ["name", "deviceId", "processor", "featureSet", "upload", "firmware", "ota"]
 RELEASE_FIELDS = ["appId", "type", "beta", "version", "built"]
 VARIANT_FIELDS = ["buildSuffixText", "translations"]  # je Variante, nur in applications.json
 RELEASE_JSON = re.compile(r"(^|/)data/openknx-release\.json$", re.I)
-REPO_IN_URL = re.compile(r"^https://github\.com/[^/]+/([^/]+)/")
+REPO_IN_URL = re.compile(r"^(https://github\.com/[^/]+/[^/]+)/")
 
 
 # ---------- Zip per HTTP-Range ----------
@@ -105,33 +106,61 @@ def read_release_json(url, fetch=_range):
     return json.loads(raw.decode("utf-8-sig")) if raw is not None else None
 
 
+# ---------- Liste und GitHub ----------
+
+def load_registry(appdir):
+    """Applikationen aus applications/*.json als [(name, repo, eintrag)], eintrag ohne Kopf."""
+    apps = []
+    for f in sorted(os.listdir(appdir), key=str.lower):
+        if not f.endswith(".json") or f == "schema.json":
+            continue
+        with open(os.path.join(appdir, f), encoding="utf-8-sig") as fh:
+            data = json.load(fh)
+        for app in data.get("applications", [data]):
+            apps.append((app["name"], data["repo"], {k: v for k, v in app.items() if k not in HEAD}))
+    return apps
+
+
+def _api(path, token):
+    headers = {**UA, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    with urllib.request.urlopen(urllib.request.Request(API + path, headers=headers), timeout=60) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def fetch_github(apps, token=None, api=_api):
+    """{repo: {archived, releases}} für die Repos der Liste, releases nur bei vollen Einträgen, ohne Entwürfe;
+    dazu die Warnungen für nicht erreichbare Repos (die fehlen im Ergebnis)."""
+    voll = {repo for _, repo, a in apps if "catalog" not in a}
+    github, warnungen = {}, []
+    for repo in sorted({repo for _, repo, _ in apps}, key=str.lower):
+        path = "/repos/" + repo.split("github.com/", 1)[-1].strip("/")
+        try:
+            info = {"archived": api(path, token)["archived"]}
+            if repo in voll:
+                info["releases"] = []
+                page = 1
+                while True:
+                    batch = api(f"{path}/releases?per_page=100&page={page}", token)
+                    info["releases"] += [r for r in batch if not r.get("draft")]
+                    if len(batch) < 100:
+                        break
+                    page += 1
+        except (OSError, ValueError, KeyError) as ex:  # URLError und HTTPError sind OSError
+            warnungen.append(f"{repo} nicht erreichbar ({ex}): ohne archived und ohne Releases von GitHub")
+            continue
+        github[repo] = info
+    return github, warnungen
+
+
 # ---------- Aufbau ----------
-
-def repo_key(repo):
-    return repo[4:] if repo.startswith("OAM-") else repo
-
 
 def version_key(v):
     try:
         return tuple(int(x) for x in v.split("."))
     except (AttributeError, ValueError):
         return None
-
-
-def massgeblich(liste):
-    """Das maßgebliche Release aus [(eintrag, repo, tag, application)]: höchste Version unter Typ release,
-    sonst unter allen; bei gleicher Version das spätere published, dann die kleinere AppId."""
-    kandidaten = [x for x in liste if x[0].get("type") == "release"] or liste
-
-    def rang(x):
-        e = x[0]
-        try:
-            app_id = -int(e.get("appId", ""), 16)
-        except ValueError:
-            app_id = 0
-        return version_key(e.get("version")) or (), e.get("published") or "", app_id
-
-    return max(kandidaten, key=rang)
 
 
 def _entry(rj, url, digest, page, published):
@@ -145,86 +174,92 @@ def _entry(rj, url, digest, page, published):
     return e
 
 
-def build(github, legacy, read_zip=read_release_json):
+def build(apps, github, legacy, read_zip=read_release_json):
     """Liefert (releases_data, applications_data, hinweise).
 
-    github: data der releases.json von update_releases.py; legacy: data der legacy-releases.json;
+    apps: load_registry(); github: fetch_github(); legacy: data der legacy-releases.json;
     read_zip(url) -> openknx-release.json oder None (None für alle: Zips nicht lesen)."""
     hinweise = []
+    voll = [(name, repo, a) for name, repo, a in apps if "catalog" not in a]
+
+    def zuordnen(repo, app_id):
+        """name der Applikation des Repos mit app_id in variants (bei mehreren die ohne supersededBy) oder None."""
+        treffer = [(name, a) for name, r, a in voll if r.lower() == repo.lower() and app_id in a["variants"]]
+        treffer.sort(key=lambda x: "supersededBy" in x[1])
+        return treffer[0][0] if treffer else None
+
+    nach_app = {name: [] for name, _, _ in voll}
+    variante = {}  # id(Eintrag) -> buildSuffixText und translations
     legacy_urls = {e["url"] for a in legacy.values() for e in a["releases"]}
-    neu = []  # (schlüssel, eintrag, repo, tag, application, productName, Variantenfelder)
-    for repo, info in github.items():
-        for rel in info.get("releases", []):
+    for repo in sorted({repo for _, repo, _ in voll}, key=str.lower):
+        for rel in github.get(repo, {}).get("releases", []):
             for asset in rel.get("assets", []):
                 url = asset.get("browser_download_url", "")
                 if not asset.get("name", "").lower().endswith(".zip") or url in legacy_urls:
                     continue
+                ort = f"{repo} {rel.get('tag_name')} {asset['name']}"
                 try:
                     rj = read_zip(url)
-                except (OSError, ValueError, zipfile.BadZipFile, urllib.error.URLError) as ex:
-                    hinweise.append(f"{repo} {rel.get('tag_name')} {asset['name']}: nicht lesbar ({ex}), ausgelassen")
+                except (OSError, ValueError, zipfile.BadZipFile) as ex:
+                    hinweise.append(f"{ort}: nicht lesbar ({ex}), ausgelassen")
                     continue
                 if rj is None:
                     continue  # ohne openknx-release.json und nicht in legacy-releases.json
-                app = rj.get("application")
-                key = app["name"] if app and app.get("name") else repo_key(repo)
+                name = zuordnen(repo, rj.get("appId"))
+                if not name:
+                    hinweise.append(f"{ort}: AppId {rj.get('appId')} steht bei keiner Applikation des Repos, ausgelassen")
+                    continue
                 e = _entry(rj, url, asset.get("digest"), rel.get("html_url"), rel.get("published_at"))
-                neu.append((key, e, repo, rel.get("tag_name"), app, None if app else rj.get("productName"),
-                            {k: rj[k] for k in VARIANT_FIELDS if k in rj}))
+                nach_app[name].append(e)
+                variante[id(e)] = {k: rj[k] for k in VARIANT_FIELDS if k in rj}
 
-    # Zuordnung der Legacy-Einträge über die AppId
-    app_of_id = {}
-    for key, e, _, _, app, _, _ in sorted(neu, key=lambda x: x[1]["published"] or ""):
-        if app and "appId" in e:
-            app_of_id[e["appId"]] = key
-    alle = list(neu)
-    for lkey, a in legacy.items():
+    ohne = {}  # (repo, appId) -> Anzahl Legacy-Einträge ohne Applikation
+    for a in legacy.values():
         for le in a["releases"]:
             m = REPO_IN_URL.match(le["url"])
+            repo = m.group(1) if m else ""
+            name = zuordnen(repo, le.get("appId"))
+            if not name:
+                ohne[(repo, le.get("appId"))] = ohne.get((repo, le.get("appId")), 0) + 1
+                continue
             e = {k: v for k, v in le.items() if k != "productName" and k not in VARIANT_FIELDS}
-            alle.append((app_of_id.get(le.get("appId"), lkey), e, m.group(1) if m else None, None, None,
-                         le.get("productName"), {k: le[k] for k in VARIANT_FIELDS if k in le}))
+            nach_app[name].append(e)
+            variante[id(e)] = {k: le[k] for k in VARIANT_FIELDS if k in le}
+    for (repo, app_id), n in sorted(ohne.items(), key=lambda x: (x[0][0].lower(), str(x[0][1]))):
+        hinweise.append(f"legacy-releases.json: {n} Einträge von {repo or '?'} mit AppId {app_id} "
+                        "stehen bei keiner Applikation des Repos, ausgelassen")
 
-    nach_app = {}
-    namen = {}  # id(Eintrag) -> productName aus openknx-release.json ohne application oder aus der Legacy-Datei
-    variante = {}  # id(Eintrag) -> buildSuffixText und translations
-    for key, e, repo, tag, app, pn, vf in alle:
-        nach_app.setdefault(key, []).append((e, repo, tag, app))
-        if pn:
-            namen[id(e)] = pn
-        variante[id(e)] = vf
     releases = {}
     applications = {}
-    for key in sorted(nach_app, key=str.lower):
-        liste = sorted(nach_app[key], key=lambda x: x[0]["published"] or "", reverse=True)
-        releases[key] = {"releases": [e for e, _, _, _ in liste]}
-        m_e, repo, tag, app = massgeblich(liste)
+    for name, repo, a in sorted(apps, key=lambda x: x[0].lower()):
         gh = github.get(repo, {})
-        repo_url = gh.get("repo_url") or f"https://github.com/OpenKNX/{repo}"
         eintrag = {}
-        if app:
-            eintrag.update({k: v for k, v in app.items() if k not in ("name", "links")})
-        elif id(m_e) in namen:
-            eintrag["productName"] = namen[id(m_e)]
-        eintrag["repo"] = repo_url
+        for k, v in a.items():
+            if k in ("name", "repo", "links", "variants"):
+                continue
+            eintrag[k] = v
+            if k == "vendor":
+                eintrag["kind"] = "openknx" if v == "OpenKNX" else "third-party"
+        eintrag["repo"] = repo
         if "archived" in gh:
             eintrag["archived"] = gh["archived"]
-        if app and app.get("links"):
-            links = dict(app["links"])
+        if a.get("links"):
+            links = dict(a["links"])
             if "docs" in links and not re.match(r"https?://", links["docs"]):
-                links["docs"] = f"{repo_url}/blob/{tag}/{links['docs'].lstrip('/')}"
+                links["docs"] = f"{repo}/blob/HEAD/{links['docs'].lstrip('/')}"
             eintrag["links"] = links
-        je_app_id = {}
-        for x in liste:
-            if "appId" in x[0]:
-                je_app_id.setdefault(x[0]["appId"], []).append(x)
-        variants = {}
-        for app_id, gruppe in je_app_id.items():
-            e = massgeblich(gruppe)[0]
-            variants[app_id] = {k: e[k] for k in ("type",) if k in e}
-            variants[app_id].update(variante[id(e)])
-        eintrag["variants"] = dict(sorted(variants.items()))
-        applications[key] = eintrag
+        if "catalog" not in a:
+            liste = sorted(nach_app[name], key=lambda e: e["published"] or "", reverse=True)
+            releases[name] = {"releases": liste}
+            variants = {}
+            for app_id, v in sorted(a["variants"].items()):
+                variants[app_id] = {"type": v["type"]}
+                gruppe = [e for e in liste if e.get("appId") == app_id]
+                if gruppe:
+                    m = max(gruppe, key=lambda e: (version_key(e.get("version")) or (), e.get("published") or ""))
+                    variants[app_id].update(variante[id(m)])
+            eintrag["variants"] = variants
+        applications[name] = eintrag
     return releases, applications, hinweise
 
 

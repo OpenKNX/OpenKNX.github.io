@@ -1,13 +1,14 @@
 """Aggregator: erzeugt devices.json, applications.json, releases.json und die Bilder für catalog.openknx.de.
 
-Liest die Gerätedateien aus OGM-HardwareConfig (devices/*.json, dort geprüft) und die Bilder aus
-data/devices/img/ (mit check_images.py geprüft) und schreibt
+Liest die Gerätedateien und die Applikationsliste aus OGM-HardwareConfig (devices/*.json, applications/*.json, dort
+geprüft), die Bilder aus data/devices/img/ (mit check_images.py geprüft), für die Repos der Liste die GitHub-API
+(Token aus GITHUB_TOKEN) und die Release-Zips, und schreibt
   <out>/devices.json
   <out>/devices/img/<DEVICE_ID>.jpg      (unverändert kopiert; nicht mehr vorhandene werden entfernt)
   <out>/applications.json, <out>/releases.json   (Release-Teil, siehe releases.py)
 
 Ergänzt gegenüber den Gerätedateien:
-  - Dateikopf OpenKnxContentType, OpenKnxFormatVersion, generated, source
+  - Dateikopf OpenKnxContentType, OpenKnxFormatVersion, generated, source (auch in applications.json)
   - id als Schlüssel unter data
   - kind: openknx, wenn vendor = OpenKNX, sonst third-party
   - ip: true, wenn network lan, wlan oder spe enthält
@@ -15,16 +16,16 @@ Ergänzt gegenüber den Gerätedateien:
     ist (dort ist eine Weiterleitung eingetragen); explizite wiki-Links werden ebenfalls geprüft, aber nur gemeldet
   - image: URL des Bildes, wenn data/devices/img/<id>.jpg existiert, mit ?v=<8 Zeichen SHA-256 des Bildes>; so ändert
     ein neues Bild devices.json, und catalog.openknx.de (update.php) sowie Clients erkennen es
-  - applications: je Applikation { since, last } aus releases.json (Releases mit Label release, die ein Binary für
+  - applications: je Applikation { since, last } aus releases.json (Releases mit Typ release, die ein Binary für
     das Gerät enthalten)
 
 generated und source ändern sich nur, wenn sich data geändert hat, damit der zeitgesteuerte Lauf keine leeren
 Commits erzeugt. Arrays und Objekte nur aus Einzelwerten stehen in einer Zeile (wie in den Gerätedateien).
-Unbekannte deviceIds in Releases sind Warnungen (Ausgabe und Job-Summary), kein Abbruch.
+Unbekannte deviceIds in Releases und nicht erreichbare Repos sind Warnungen (Ausgabe und Job-Summary), kein Abbruch.
 
 Aufruf: python scripts/catalog/build_catalog.py --registry <OGM-HardwareConfig> [--images data/devices/img]
         [--out docs/catalog] [--base-url https://catalog.openknx.de] [--no-link-check]
-        [--legacy data/legacy-releases.json] [--github-releases https://openknx.github.io/releases.json] [--no-zips]
+        [--legacy data/legacy-releases.json] [--no-github] [--no-zips]
 """
 import argparse
 import datetime
@@ -73,8 +74,7 @@ def main():
     ap.add_argument("--base-url", default="https://catalog.openknx.de")
     ap.add_argument("--no-link-check", action="store_true", help="wiki-Links nicht prüfen (offline)")
     ap.add_argument("--legacy", default=os.path.join("data", "legacy-releases.json"))
-    ap.add_argument("--github-releases", default="https://openknx.github.io/releases.json",
-                    help="releases.json von update_releases.py (Datei oder URL)")
+    ap.add_argument("--no-github", action="store_true", help="GitHub-API nicht abfragen (offline, nur Legacy)")
     ap.add_argument("--no-zips", action="store_true", help="Release-Zips nicht lesen (offline, nur Legacy)")
     args = ap.parse_args()
 
@@ -121,15 +121,19 @@ def main():
             os.remove(os.path.join(outimg, f))
 
     # Release-Teil
-    github = rel.load_json(args.github_releases)["data"]
+    appdir = os.path.join(args.registry, "applications")
+    if not os.path.isdir(appdir):
+        sys.exit(f"{appdir} fehlt: OGM-HardwareConfig ohne Applikationsliste")
+    registry_apps = rel.load_registry(appdir)
+    github, warnungen = ({}, []) if args.no_github else rel.fetch_github(registry_apps, os.environ.get("GITHUB_TOKEN"))
     legacy = rel.load_json(args.legacy)["data"] if os.path.isfile(args.legacy) else {}
     read_zip = (lambda url: None) if args.no_zips else rel.read_release_json
-    rels, apps, hinweise = rel.build(github, legacy, read_zip)
+    rels, apps, hinweise = rel.build(registry_apps, github, legacy, read_zip)
     per_device, unbekannt = rel.device_applications(rels, set(data))
     for dev_id, a in per_device.items():
         data[dev_id]["applications"] = a
 
-    warnungen = [f"deviceId {d} nicht in der Registry ({n} Binaries)" for d, n in unbekannt.items()]
+    warnungen += [f"deviceId {d} nicht in der Registry ({n} Binaries)" for d, n in unbekannt.items()]
     for w in warnungen:
         print(f"Warnung: {w}")
     for h in hinweise:
@@ -140,9 +144,10 @@ def main():
             fh.write("### Katalog\n\n" + "".join(f"- Warnung: {w}\n" for w in warnungen)
                      + "".join(f"- Hinweis: {h}\n" for h in hinweise))
 
-    src = f"https://github.com/OpenKNX/OGM-HardwareConfig/tree/{registry_sha(args.registry)}/devices"
-    write_if_changed(os.path.join(args.out, "devices.json"), "OpenKNX/Devices", "v1.0.0", data, source=src)
-    write_if_changed(os.path.join(args.out, "applications.json"), "OpenKNX/Applications", "v0.1.0", apps)
+    src = f"https://github.com/OpenKNX/OGM-HardwareConfig/tree/{registry_sha(args.registry)}"
+    write_if_changed(os.path.join(args.out, "devices.json"), "OpenKNX/Devices", "v1.0.0", data, source=src + "/devices")
+    write_if_changed(os.path.join(args.out, "applications.json"), "OpenKNX/Applications", "v0.1.0", apps,
+                     source=src + "/applications")
     write_if_changed(os.path.join(args.out, "releases.json"), "OpenKNX/Releases", "v0.1.0", rels)
     print(f"{len(data)} Geräte ({sum(1 for d in data.values() if 'image' in d)} mit Bild, "
           f"{len(per_device)} mit Applikationen), {len(apps)} Applikationen, "

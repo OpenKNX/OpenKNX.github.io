@@ -1,6 +1,6 @@
 {
   "OpenKnxContentType": "OpenKNX/Releases",
-  "OpenKnxFormatVersion": "v0.1.0",
+  "OpenKnxFormatVersion": "v1",
   "generated": "2026-12-09T11:36:39Z",
   "data": {
     "AccessControl": {

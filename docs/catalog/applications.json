@@ -1,6 +1,6 @@
 {
   "OpenKnxContentType": "OpenKNX/Applications",
-  "OpenKnxFormatVersion": "v0.1.0",
+  "OpenKnxFormatVersion": "v1",
   "generated": "2026-12-09T13:14:17Z",
   "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/9c2b82285ff17dd080c2b34b5da66a95442c114c/applications",
   "data": {

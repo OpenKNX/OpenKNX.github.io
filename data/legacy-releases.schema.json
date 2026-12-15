@@ -17,9 +17,9 @@
       "const": "OpenKNX/Releases"
     },
     "OpenKnxFormatVersion": {
-      "description": "Formatversion; die Hauptversion ändert sich nur bei inkompatiblen Änderungen.",
+      "description": "Formatversion: v und eine ganze Zahl ab 1, steigt bei jeder Formatänderung.",
       "type": "string",
-      "pattern": "^v0\\.[0-9]+\\.[0-9]+$"
+      "pattern": "^v[1-9][0-9]*$"
     },
     "generated": {
       "type": "string",

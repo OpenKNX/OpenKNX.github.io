@@ -1,8 +1,8 @@
 {
   "OpenKnxContentType": "OpenKNX/Applications",
   "OpenKnxFormatVersion": "v1",
-  "generated": "2026-12-09T13:14:17Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/9c2b82285ff17dd080c2b34b5da66a95442c114c/applications",
+  "generated": "2026-12-18T22:52:31Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/73cdfa7406f3c17e8eee911ae483ce34c2c740fd/applications",
   "data": {
     "AccessControl": {
       "productName": "Zutrittskontrolle",
@@ -557,19 +557,6 @@
       "variants": {
         "0xA132": { "type": "release" },
         "0xA133": { "type": "dev" }
-      }
-    },
-    "VirtualButton": {
-      "productName": "VirtualButtonModul",
-      "vendor": "OpenKNX",
-      "kind": "openknx",
-      "category": "universal",
-      "status": "deprecated",
-      "maintainer": "traxanos",
-      "repo": "https://github.com/OpenKNX/OAM-VirtualButton",
-      "archived": false,
-      "variants": {
-        "0xA302": { "type": "release" }
       }
     },
     "WeatherWN90LP": {

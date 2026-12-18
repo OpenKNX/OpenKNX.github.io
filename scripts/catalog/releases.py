@@ -35,7 +35,7 @@ import zlib
 UA = {"User-Agent": "OpenKNX-catalog"}
 API = "https://api.github.com"
 HEAD = ("$schema", "OpenKnxContentType", "OpenKnxFormatVersion")
-BINARY_FIELDS = ["name", "deviceId", "processor", "featureSet", "upload", "firmware", "ota"]
+FIRMWARE_FIELDS = ["name", "deviceId", "processor", "featureSet", "upload", "firmware", "ota"]
 RELEASE_FIELDS = ["appId", "type", "beta", "version", "built"]
 VARIANT_FIELDS = ["buildSuffixText", "translations"]  # je Variante, nur in applications.json
 RELEASE_JSON = re.compile(r"(^|/)data/openknx-release\.json$", re.I)
@@ -172,7 +172,7 @@ def _notes(body):
 
 def _entry(rj, url, digest, page, published, notes=None):
     e = {k: rj[k] for k in RELEASE_FIELDS if k in rj}
-    e["binaries"] = [{k: b[k] for k in BINARY_FIELDS if k in b} for b in rj.get("binaries", [])]
+    e["firmwares"] = [{k: b[k] for k in FIRMWARE_FIELDS if k in b} for b in rj.get("firmwares", [])]
     e["url"] = url
     if digest:
         e["digest"] = digest
@@ -287,7 +287,7 @@ def device_applications(releases, known_ids):
     unbekannt = {}
     for key, a in releases.items():
         for e in a["releases"]:
-            for b in e.get("binaries", []):
+            for b in e.get("firmwares", []):
                 did = b.get("deviceId")
                 if not did:
                     continue

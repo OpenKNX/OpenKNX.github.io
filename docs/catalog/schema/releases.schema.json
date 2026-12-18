@@ -55,7 +55,7 @@
         "appId",
         "type",
         "version",
-        "binaries",
+        "firmwares",
         "url",
         "page",
         "published"
@@ -83,11 +83,11 @@
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
           "description": "Zeitpunkt des Build, UTC; fehlt bei Releases ohne openknx-release.json."
         },
-        "binaries": {
+        "firmwares": {
           "description": "Leer bei einem Release nur mit ETS-Applikation.",
           "type": "array",
           "items": {
-            "$ref": "#/$defs/binary"
+            "$ref": "#/$defs/firmware"
           }
         },
         "url": {
@@ -115,7 +115,7 @@
         }
       }
     },
-    "binary": {
+    "firmware": {
       "type": "object",
       "additionalProperties": false,
       "required": [

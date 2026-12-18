@@ -12,7 +12,7 @@
      "type": "release",
      "beta": false,
      "version": "0.15.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse-AccessControl",
        "processor": "RP2040",
@@ -39,7 +39,7 @@
      "type": "release",
      "beta": false,
      "version": "0.10.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AccessControl",
        "processor": "RP2040",
@@ -66,7 +66,7 @@
      "type": "release",
      "beta": false,
      "version": "0.10.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AccessControl",
        "processor": "RP2040",
@@ -86,7 +86,7 @@
      "type": "release",
      "beta": false,
      "version": "0.10.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AccessControl",
        "processor": "RP2040",
@@ -106,7 +106,7 @@
      "type": "release",
      "beta": false,
      "version": "0.9.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AccessControl",
        "processor": "RP2040",
@@ -126,7 +126,7 @@
      "type": "release",
      "beta": false,
      "version": "0.8.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AccessControl",
        "processor": "RP2040",
@@ -146,7 +146,7 @@
      "type": "release",
      "beta": false,
      "version": "0.6.13",
-     "binaries": [
+     "firmwares": [
       {
        "name": "fingerprint",
        "processor": "RP2040",
@@ -166,7 +166,7 @@
      "type": "release",
      "beta": false,
      "version": "0.6.7",
-     "binaries": [
+     "firmwares": [
       {
        "name": "fingerprint",
        "processor": "RP2040",
@@ -186,7 +186,7 @@
      "type": "release",
      "beta": false,
      "version": "0.6.6",
-     "binaries": [
+     "firmwares": [
       {
        "name": "fingerprint",
        "processor": "RP2040",
@@ -206,7 +206,7 @@
      "type": "release",
      "beta": false,
      "version": "0.6.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "fingerprint",
        "processor": "RP2040",
@@ -226,7 +226,7 @@
      "type": "release",
      "beta": false,
      "version": "0.6.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "fingerprint",
        "processor": "RP2040",
@@ -246,7 +246,7 @@
      "type": "release",
      "beta": false,
      "version": "0.6.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "fingerprint",
        "processor": "RP2040",
@@ -266,7 +266,7 @@
      "type": "release",
      "beta": false,
      "version": "0.6.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "fingerprint",
        "processor": "RP2040",
@@ -286,7 +286,7 @@
      "type": "release",
      "beta": false,
      "version": "0.2.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "fingerprint",
        "processor": "RP2040",
@@ -306,7 +306,7 @@
      "type": "release",
      "beta": false,
      "version": "0.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "fingerprint",
        "processor": "RP2040",
@@ -326,7 +326,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "fingerprint",
        "processor": "RP2040",
@@ -350,7 +350,7 @@
      "type": "release",
      "beta": false,
      "version": "0.10.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Aircondition-OpenKNX-UP1-GW-UART",
        "deviceId": "UP1-GW-UART",
@@ -409,7 +409,7 @@
      "type": "release",
      "beta": true,
      "version": "0.8.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Aircondition-OpenKNX-UP1-GW-UART",
        "deviceId": "UP1-GW-UART",
@@ -468,7 +468,7 @@
      "type": "release",
      "beta": false,
      "version": "0.5.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Aircondition-Adafruit_Feather_ESP32_V2_TP",
        "deviceId": "ADF-ESP32-FEATHER-V2",
@@ -512,7 +512,7 @@
      "type": "release",
      "beta": false,
      "version": "0.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Aircondition-Adafruit_Feather_ESP32_V2_TP",
        "deviceId": "ADF-ESP32-FEATHER-V2",
@@ -560,7 +560,7 @@
      "type": "release",
      "beta": false,
      "version": "1.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "GardenControl",
        "deviceId": "SMARTMF-GC",
@@ -581,7 +581,7 @@
      "type": "release",
      "beta": false,
      "version": "1.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "GardenControl",
        "deviceId": "SMARTMF-GC",
@@ -602,7 +602,7 @@
      "type": "release",
      "beta": false,
      "version": "0.9.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "GardenControl",
        "deviceId": "SMARTMF-GC",
@@ -623,7 +623,7 @@
      "type": "release",
      "beta": false,
      "version": "0.9.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "GardenControl",
        "deviceId": "SMARTMF-GC",
@@ -644,7 +644,7 @@
      "type": "release",
      "beta": false,
      "version": "0.7.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "GardenControl",
        "deviceId": "SMARTMF-GC",
@@ -665,7 +665,7 @@
      "type": "release",
      "beta": false,
      "version": "0.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "processor": "RP2040",
@@ -685,7 +685,7 @@
      "type": "release",
      "beta": false,
      "version": "0.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "processor": "RP2040",
@@ -709,7 +709,7 @@
      "type": "release",
      "beta": false,
      "version": "0.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "ABSmartHouse-BinaryInput",
        "deviceId": "AB-BIN-16CH",
@@ -730,7 +730,7 @@
      "type": "release",
      "beta": false,
      "version": "0.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "ABSmartHouse-BinaryInput",
        "deviceId": "AB-BIN-16CH",
@@ -751,7 +751,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "ABSmartHouse-BinaryInput",
        "deviceId": "AB-BIN-16CH",
@@ -776,7 +776,7 @@
      "type": "release",
      "beta": false,
      "version": "0.7.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SMARTMF_SENSORMODUL",
        "deviceId": "SMARTMF-SEN-V4",
@@ -829,7 +829,7 @@
      "type": "release",
      "beta": false,
      "version": "1.1.0",
-     "binaries": [],
+     "firmwares": [],
      "url": "https://github.com/OpenKNX/OAM-Dummy/releases/download/1.1-Release/Dummy-Big-1.1.0.zip",
      "digest": "sha256:9664ebcf4151ae56771ff1056084cc0911d7e1cd0b6d79d5a1e32a29370c88f6",
      "page": "https://github.com/OpenKNX/OAM-Dummy/releases/tag/1.1-Release",
@@ -842,7 +842,7 @@
      "type": "release",
      "beta": false,
      "version": "1.1.0",
-     "binaries": [],
+     "firmwares": [],
      "url": "https://github.com/OpenKNX/OAM-Dummy/releases/download/1.1-Release/Dummy-Small-1.1.0.zip",
      "digest": "sha256:5ba9334d65ed1b075ba3ec5f43307ddcf7009e6002b68d9b92d1c71c91fda4e6",
      "page": "https://github.com/OpenKNX/OAM-Dummy/releases/tag/1.1-Release",
@@ -855,7 +855,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.0",
-     "binaries": [],
+     "firmwares": [],
      "url": "https://github.com/OpenKNX/OAM-Dummy/releases/download/1.0-Release/Dummy-Big-1.0.zip",
      "digest": "sha256:d5453d2cfa0f79c4238212cc2fdad7f49f7ed5b459c33093099cad7e6442bae3",
      "page": "https://github.com/OpenKNX/OAM-Dummy/releases/tag/1.0-Release",
@@ -868,7 +868,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.0",
-     "binaries": [],
+     "firmwares": [],
      "url": "https://github.com/OpenKNX/OAM-Dummy/releases/download/1.0-Release/Dummy-Small-1.0.zip",
      "digest": "sha256:d49573151855f0f3ee87fb3ee3374d12390f2fb469bee6a1fb6d44f6b6ce41c8",
      "page": "https://github.com/OpenKNX/OAM-Dummy/releases/tag/1.0-Release",
@@ -885,7 +885,7 @@
      "type": "release",
      "beta": false,
      "version": "1.9.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "processor": "SAMD",
@@ -905,7 +905,7 @@
      "type": "release",
      "beta": false,
      "version": "1.6.5",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "processor": "SAMD",
@@ -925,7 +925,7 @@
      "type": "release",
      "beta": false,
      "version": "1.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "processor": "SAMD",
@@ -945,7 +945,7 @@
      "type": "release",
      "beta": false,
      "version": "1.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "processor": "SAMD",
@@ -965,7 +965,7 @@
      "type": "release",
      "beta": false,
      "version": "1.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "processor": "SAMD",
@@ -989,7 +989,7 @@
      "type": "dev",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "EnoceanGateway_RP2040",
        "processor": "RP2040",
@@ -1013,7 +1013,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_GuideLight",
        "deviceId": "AB-DIM-GL",
@@ -1038,7 +1038,7 @@
      "type": "release",
      "beta": false,
      "version": "0.13.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "REG1-Dali",
        "deviceId": "REG1-Dali",
@@ -1067,7 +1067,7 @@
      "type": "release",
      "beta": false,
      "version": "0.12.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "REG1-Dali",
        "deviceId": "REG1-Dali",
@@ -1096,7 +1096,7 @@
      "type": "release",
      "beta": false,
      "version": "0.11.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "REG1-Dali",
        "deviceId": "REG1-Dali",
@@ -1125,7 +1125,7 @@
      "type": "release",
      "beta": false,
      "version": "0.10.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "REG1-Dali",
        "deviceId": "REG1-Dali",
@@ -1158,7 +1158,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse-HeatingActuator-REG6-12CH",
        "deviceId": "AB-HTA-12CH",
@@ -1190,7 +1190,7 @@
      "type": "release",
      "beta": false,
      "version": "0.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-REG1-Eth",
        "deviceId": "REG1-Eth",
@@ -1223,7 +1223,7 @@
      "type": "release",
      "beta": true,
      "version": "1.0.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "HueGateway-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -1249,7 +1249,7 @@
      "type": "release",
      "beta": false,
      "version": "0.3.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "UP1-GW-IR",
        "deviceId": "UP1-GW-IR",
@@ -1270,7 +1270,7 @@
      "type": "release",
      "beta": false,
      "version": "0.2.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "GW-UP1-IR",
        "deviceId": "UP1-GW-IR",
@@ -1295,7 +1295,7 @@
      "type": "release",
      "beta": false,
      "version": "1.6.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "InternetServices-REG1-ETH",
        "deviceId": "REG1-Eth",
@@ -1332,7 +1332,7 @@
      "type": "release",
      "beta": false,
      "version": "1.2.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "InternetServices-REG1-ETH",
        "deviceId": "REG1-Eth",
@@ -1385,7 +1385,7 @@
      "type": "release",
      "beta": false,
      "version": "1.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "InternetServices-REG1-ETH",
        "deviceId": "REG1-Eth",
@@ -1438,7 +1438,7 @@
      "type": "release",
      "beta": false,
      "version": "1.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "InternetServices-REG1-ETH",
        "deviceId": "REG1-Eth",
@@ -1495,7 +1495,7 @@
      "type": "release",
      "beta": true,
      "version": "0.7.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth",
        "deviceId": "REG1-Eth",
@@ -1525,7 +1525,7 @@
      "type": "release",
      "beta": true,
      "version": "0.6.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth",
        "deviceId": "REG1-Eth",
@@ -1555,7 +1555,7 @@
      "type": "release",
      "beta": true,
      "version": "0.6.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth",
        "deviceId": "REG1-Eth",
@@ -1585,7 +1585,7 @@
      "type": "release",
      "beta": true,
      "version": "0.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth",
        "deviceId": "REG1-Eth",
@@ -1614,7 +1614,7 @@
      "type": "dev",
      "beta": true,
      "version": "5.2.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth",
        "deviceId": "REG1-Eth",
@@ -1643,7 +1643,7 @@
      "type": "release",
      "beta": false,
      "version": "0.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth",
        "deviceId": "REG1-Eth",
@@ -1672,7 +1672,7 @@
      "type": "dev",
      "beta": true,
      "version": "5.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth",
        "deviceId": "REG1-Eth",
@@ -1701,7 +1701,7 @@
      "type": "dev",
      "beta": true,
      "version": "5.0.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth",
        "deviceId": "REG1-Eth",
@@ -1730,7 +1730,7 @@
      "type": "dev",
      "beta": true,
      "version": "5.0.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth",
        "deviceId": "REG1-Eth",
@@ -1759,7 +1759,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth-V0",
        "deviceId": "REG1-Eth",
@@ -1787,7 +1787,7 @@
      "type": "dev",
      "beta": true,
      "version": "2.12.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth-V0",
        "deviceId": "REG1-Eth",
@@ -1815,7 +1815,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth-V0",
        "deviceId": "REG1-Eth",
@@ -1843,7 +1843,7 @@
      "type": "dev",
      "beta": true,
      "version": "2.12.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth-V0",
        "deviceId": "REG1-Eth",
@@ -1871,7 +1871,7 @@
      "type": "dev",
      "beta": true,
      "version": "2.12.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth-V0",
        "deviceId": "REG1-Eth",
@@ -1899,7 +1899,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth-V0",
        "deviceId": "REG1-Eth",
@@ -1927,7 +1927,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth-V0",
        "deviceId": "REG1-Eth",
@@ -1955,7 +1955,7 @@
      "type": "dev",
      "beta": true,
      "version": "2.12.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "IP-Router-REG1-Eth-V0",
        "deviceId": "REG1-Eth",
@@ -1987,7 +1987,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_LeakageSensor",
        "deviceId": "AB-DIM-GL",
@@ -2012,7 +2012,7 @@
      "type": "release",
      "beta": false,
      "version": "0.13.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2075,7 +2075,7 @@
      "type": "release",
      "beta": false,
      "version": "0.13.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2138,7 +2138,7 @@
      "type": "release",
      "beta": false,
      "version": "0.13.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2201,7 +2201,7 @@
      "type": "release",
      "beta": false,
      "version": "0.12.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2264,7 +2264,7 @@
      "type": "release",
      "beta": false,
      "version": "0.12.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2327,7 +2327,7 @@
      "type": "release",
      "beta": false,
      "version": "0.11.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2376,7 +2376,7 @@
      "type": "release",
      "beta": false,
      "version": "0.10.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2425,7 +2425,7 @@
      "type": "release",
      "beta": false,
      "version": "0.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2474,7 +2474,7 @@
      "type": "release",
      "beta": false,
      "version": "0.9.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2523,7 +2523,7 @@
      "type": "release",
      "beta": false,
      "version": "0.8.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2572,7 +2572,7 @@
      "type": "release",
      "beta": false,
      "version": "0.7.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2621,7 +2621,7 @@
      "type": "release",
      "beta": false,
      "version": "0.6.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2670,7 +2670,7 @@
      "type": "release",
      "beta": false,
      "version": "0.5.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2719,7 +2719,7 @@
      "type": "release",
      "beta": false,
      "version": "0.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2768,7 +2768,7 @@
      "type": "release",
      "beta": false,
      "version": "0.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2817,7 +2817,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse_CV_UP_6CH",
        "deviceId": "AB-DIM-CV-UP-6CH",
@@ -2870,7 +2870,7 @@
      "type": "release",
      "beta": false,
      "version": "3.5.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -2931,7 +2931,7 @@
      "type": "release",
      "beta": false,
      "version": "3.3.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "REG1-BASE-IP",
        "deviceId": "REG1-Base-IP",
@@ -2952,7 +2952,7 @@
      "type": "release",
      "beta": false,
      "version": "3.3.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -3019,7 +3019,7 @@
      "type": "release",
      "beta": false,
      "version": "3.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "REG1-BASE-IP",
        "deviceId": "REG1-Base-IP",
@@ -3040,7 +3040,7 @@
      "type": "release",
      "beta": false,
      "version": "3.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -3107,7 +3107,7 @@
      "type": "release",
      "beta": false,
      "version": "3.1.4",
-     "binaries": [
+     "firmwares": [
       {
        "name": "REG1-BASE-IP",
        "deviceId": "REG1-Base-IP",
@@ -3128,7 +3128,7 @@
      "type": "release",
      "beta": false,
      "version": "3.1.4",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -3195,7 +3195,7 @@
      "type": "release",
      "beta": false,
      "version": "1.5.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -3261,7 +3261,7 @@
      "type": "release",
      "beta": false,
      "version": "1.4.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -3321,7 +3321,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -3379,7 +3379,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-REG1-GW-RF868M",
        "deviceId": "REG1-GW-RF868M",
@@ -3480,7 +3480,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-REG1-GW-RF868M",
        "deviceId": "REG1-GW-RF868M",
@@ -3581,7 +3581,7 @@
      "type": "release",
      "beta": true,
      "version": "0.6.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -3658,7 +3658,7 @@
      "type": "release",
      "beta": true,
      "version": "0.5.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -3735,7 +3735,7 @@
      "type": "release",
      "beta": true,
      "version": "0.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -3802,7 +3802,7 @@
      "type": "release",
      "beta": false,
      "version": "1.5.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SMART-MF_Modbus_RTU_2TE",
        "deviceId": "SMARTMF-Modbus-RTU-3BE",
@@ -3837,7 +3837,7 @@
      "type": "release",
      "beta": false,
      "version": "1.4.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SAMD",
        "processor": "SAMD",
@@ -3869,7 +3869,7 @@
      "type": "release",
      "beta": false,
      "version": "1.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SAMD",
        "processor": "SAMD",
@@ -3901,7 +3901,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "processor": "SAMD",
@@ -3921,7 +3921,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "processor": "SAMD",
@@ -3945,7 +3945,7 @@
      "type": "release",
      "beta": false,
      "version": "0.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-XIAO-KNeoPiX-RP2350_V1",
        "deviceId": "OKNXIAO-V1-KNeoPix-2350",
@@ -4203,7 +4203,7 @@
      "type": "dev",
      "beta": false,
      "version": "0.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-XIAO-KNeoPiX-RP2350_V1",
        "deviceId": "OKNXIAO-V1-KNeoPix-2350",
@@ -4382,7 +4382,7 @@
      "type": "dev",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-XIAO-KNeoPiX-RP2350_V1",
        "deviceId": "OKNXIAO-V1-KNeoPix-2350",
@@ -4477,7 +4477,7 @@
      "type": "release",
      "beta": true,
      "version": "0.12.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OKNXHW_OPENKNXIAO_ESP32S3_MINI_V1_LOW_POWER_CONSUMPTION",
        "deviceId": "OKNXIAO-V1-Mini-ESP32S3",
@@ -4498,7 +4498,7 @@
      "type": "release",
      "beta": true,
      "version": "0.9.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OKNXHW_OPENKNXIAO_ESP32S3_MINI_V1",
        "deviceId": "OKNXIAO-V1-Mini-ESP32S3",
@@ -4520,7 +4520,7 @@
      "type": "release",
      "beta": true,
      "version": "0.8.4",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OKNXHW_OPENKNXIAO_ESP32S3_MINI_V1",
        "deviceId": "OKNXIAO-V1-Mini-ESP32S3",
@@ -4554,7 +4554,7 @@
      "type": "release",
      "beta": false,
      "version": "3.6.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "DeveloperBoard-JustForTesters",
        "processor": "RP2040",
@@ -4621,7 +4621,7 @@
      "type": "release",
      "beta": false,
      "version": "3.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "DeveloperBoard-JustForTesters",
        "processor": "RP2040",
@@ -4688,7 +4688,7 @@
      "type": "release",
      "beta": false,
      "version": "3.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "REG1-BASE-IP",
        "deviceId": "REG1-Base-IP",
@@ -4709,7 +4709,7 @@
      "type": "release",
      "beta": false,
      "version": "1.12.3",
-     "binaries": [],
+     "firmwares": [],
      "url": "https://github.com/OpenKNX/OAM-PresenceModule/releases/download/1.12.3-Release/PresenceModule-Release-1.12.3.zip",
      "digest": "sha256:87492753cf32c860e5eec2825c52b79a697d9e08171133b524ebaee1c41720f4",
      "page": "https://github.com/OpenKNX/OAM-PresenceModule/releases/tag/1.12.3-Release",
@@ -4722,7 +4722,7 @@
      "type": "release",
      "beta": false,
      "version": "3.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "DeveloperBoard-JustForTesters",
        "processor": "RP2040",
@@ -4789,7 +4789,7 @@
      "type": "release",
      "beta": false,
      "version": "3.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "REG1-BASE-IP",
        "deviceId": "REG1-Base-IP",
@@ -4810,7 +4810,7 @@
      "type": "release",
      "beta": false,
      "version": "2.15.0",
-     "binaries": [],
+     "firmwares": [],
      "url": "https://github.com/OpenKNX/OAM-PresenceModule/releases/download/2.15-Release/PresenceModule-Big-2.15.zip",
      "digest": "sha256:c5695740436da3935283d4ea245eb83a2f1b01def532f93ba58422b15872d183",
      "page": "https://github.com/OpenKNX/OAM-PresenceModule/releases/tag/2.15-Release",
@@ -4823,7 +4823,7 @@
      "type": "release",
      "beta": false,
      "version": "1.11.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "DeveloperBoard-JustForTesters",
        "processor": "RP2040",
@@ -4877,7 +4877,7 @@
      "type": "release",
      "beta": false,
      "version": "1.11.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "DeveloperBoard-JustForTesters",
        "processor": "RP2040",
@@ -4943,7 +4943,7 @@
      "type": "release",
      "beta": false,
      "version": "1.7.6",
-     "binaries": [
+     "firmwares": [
       {
        "name": "DeveloperBoard-JustForTesters",
        "processor": "RP2040",
@@ -4997,7 +4997,7 @@
      "type": "release",
      "beta": false,
      "version": "1.7.6",
-     "binaries": [
+     "firmwares": [
       {
        "name": "DeveloperBoard-JustForTesters",
        "processor": "RP2040",
@@ -5063,7 +5063,7 @@
      "type": "release",
      "beta": false,
      "version": "1.5.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "DeveloperBoard-JustForTesters",
        "processor": "RP2040",
@@ -5117,7 +5117,7 @@
      "type": "release",
      "beta": false,
      "version": "1.5.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "DeveloperBoard-JustForTesters",
        "processor": "RP2040",
@@ -5183,7 +5183,7 @@
      "type": "release",
      "beta": false,
      "version": "1.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "1TE-RP2040-SmartMF",
        "deviceId": "SMARTMF-1TE-REG",
@@ -5236,7 +5236,7 @@
      "type": "release",
      "beta": false,
      "version": "1.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "1TE-RP2040-SmartMF",
        "deviceId": "SMARTMF-1TE-REG",
@@ -5305,7 +5305,7 @@
      "type": "release",
      "beta": false,
      "version": "5.5.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-UP1-PM-HF",
        "deviceId": "UP1-PM-HF",
@@ -5439,7 +5439,7 @@
      "type": "release",
      "beta": false,
      "version": "5.4.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-UP1-PM-HF",
        "deviceId": "UP1-PM-HF",
@@ -5565,7 +5565,7 @@
      "type": "release",
      "beta": false,
      "version": "5.1.13",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-UP1-PM-HF",
        "deviceId": "UP1-PM-HF",
@@ -5677,7 +5677,7 @@
      "type": "release",
      "beta": false,
      "version": "5.1.5",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-UP1-PM-HF",
        "deviceId": "UP1-PM-HF",
@@ -5783,7 +5783,7 @@
      "type": "release",
      "beta": false,
      "version": "5.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-UP1-PM-HF",
        "deviceId": "UP1-PM-HF",
@@ -5900,7 +5900,7 @@
      "type": "release",
      "beta": true,
      "version": "0.4.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_REG1-SA-4xSELV",
        "deviceId": "REG1-SA-4xSELV",
@@ -5921,7 +5921,7 @@
      "type": "release",
      "beta": true,
      "version": "0.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_REG1-SA-4xSELV",
        "deviceId": "REG1-SA-4xSELV",
@@ -5942,7 +5942,7 @@
      "type": "release",
      "beta": true,
      "version": "0.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_REG1-SA-4xSELV",
        "deviceId": "REG1-SA-4xSELV",
@@ -5967,7 +5967,7 @@
      "type": "release",
      "beta": false,
      "version": "4.2.5",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SmartMF-Sensormodul-RP2040",
        "deviceId": "SMARTMF-SEN-V4",
@@ -6057,7 +6057,7 @@
      "type": "release",
      "beta": false,
      "version": "4.0.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sensormodul-v4x-RP2040",
        "deviceId": "SMARTMF-SEN-V4",
@@ -6133,7 +6133,7 @@
      "type": "release",
      "beta": false,
      "version": "3.2.11",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sensormodul-v4x-RP2040",
        "deviceId": "SMARTMF-SEN-V4",
@@ -6175,7 +6175,7 @@
      "type": "release",
      "beta": false,
      "version": "3.2.10",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sensormodul-v4x-RP2040",
        "deviceId": "SMARTMF-SEN-V4",
@@ -6210,7 +6210,7 @@
      "type": "release",
      "beta": false,
      "version": "3.1.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sensormodul-v4x-RP2040",
        "deviceId": "SMARTMF-SEN-V4",
@@ -6245,7 +6245,7 @@
      "type": "release",
      "beta": false,
      "version": "1.6.2",
-     "binaries": [],
+     "firmwares": [],
      "url": "https://github.com/OpenKNX/OAM-SensorModule/releases/download/v1.6.2/SensorModule-OneWire-1.6.2.zip",
      "digest": "sha256:a1004abc87bd3151118b80cd8dd43e35eaa04d173b3c9448fdc34f2d37c692a9",
      "page": "https://github.com/OpenKNX/OAM-SensorModule/releases/tag/v1.6.2",
@@ -6258,7 +6258,7 @@
      "type": "release",
      "beta": false,
      "version": "1.6.2",
-     "binaries": [],
+     "firmwares": [],
      "url": "https://github.com/OpenKNX/OAM-SensorModule/releases/download/v1.6.2/SensorModule-Vpm-1.6.2.zip",
      "digest": "sha256:b519b7e6aa902ef194ec87c585f270b1655c56929426dde1e9f6c1532bf81aed",
      "page": "https://github.com/OpenKNX/OAM-SensorModule/releases/tag/v1.6.2",
@@ -6271,7 +6271,7 @@
      "type": "release",
      "beta": false,
      "version": "1.5.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sensormodul-Breakout-Board-Just-for-testers",
        "processor": "RP2040",
@@ -6311,7 +6311,7 @@
      "type": "release",
      "beta": false,
      "version": "1.5.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sensormodul-v40-RP2040",
        "deviceId": "SMARTMF-SEN-V4",
@@ -6351,7 +6351,7 @@
      "type": "release",
      "beta": false,
      "version": "1.5.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sensormodul-v40-RP2040",
        "deviceId": "SMARTMF-SEN-V4",
@@ -6397,7 +6397,7 @@
      "type": "release",
      "beta": false,
      "version": "1.1.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sensormodul-Breakout-Board-Just-for-testers",
        "processor": "RP2040",
@@ -6431,7 +6431,7 @@
      "type": "release",
      "beta": false,
      "version": "1.1.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sensormodul-v40-RP2040",
        "deviceId": "SMARTMF-SEN-V4",
@@ -6471,7 +6471,7 @@
      "type": "release",
      "beta": false,
      "version": "1.1.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sensormodul-v40-RP2040",
        "deviceId": "SMARTMF-SEN-V4",
@@ -6515,7 +6515,7 @@
      "type": "release",
      "beta": false,
      "version": "1.8.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_SMARTMF_1TE_REG",
        "deviceId": "SMARTMF-1TE-REG",
@@ -6573,7 +6573,7 @@
      "type": "release",
      "beta": false,
      "version": "1.7.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_SMARTMF_1TE_REG",
        "deviceId": "SMARTMF-1TE-REG",
@@ -6615,7 +6615,7 @@
      "type": "release",
      "beta": true,
      "version": "1.6.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_SMARTMF_1TE_REG",
        "deviceId": "SMARTMF-1TE-REG",
@@ -6657,7 +6657,7 @@
      "type": "release",
      "beta": true,
      "version": "1.6.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_SMARTMF_1TE_REG",
        "deviceId": "SMARTMF-1TE-REG",
@@ -6699,7 +6699,7 @@
      "type": "release",
      "beta": false,
      "version": "1.5.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_SMARTMF_1TE_REG",
        "deviceId": "SMARTMF-1TE-REG",
@@ -6741,7 +6741,7 @@
      "type": "release",
      "beta": false,
      "version": "1.5.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_SMARTMF_1TE_REG",
        "deviceId": "SMARTMF-1TE-REG",
@@ -6783,7 +6783,7 @@
      "type": "release",
      "beta": false,
      "version": "1.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -6832,7 +6832,7 @@
      "type": "release",
      "beta": false,
      "version": "1.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -6881,7 +6881,7 @@
      "type": "release",
      "beta": false,
      "version": "1.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -6930,7 +6930,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -6979,7 +6979,7 @@
      "type": "release",
      "beta": true,
      "version": "0.4.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -7021,7 +7021,7 @@
      "type": "release",
      "beta": true,
      "version": "0.1.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -7067,7 +7067,7 @@
      "type": "release",
      "beta": false,
      "version": "2.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SmartHomeBridge-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -7113,7 +7113,7 @@
      "type": "release",
      "beta": false,
      "version": "2.1.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SmartHomeBridge-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -7159,7 +7159,7 @@
      "type": "release",
      "beta": false,
      "version": "2.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SmartHomeBridge-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -7205,7 +7205,7 @@
      "type": "release",
      "beta": false,
      "version": "0.15.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SmartHomeBridge-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -7251,7 +7251,7 @@
      "type": "release",
      "beta": false,
      "version": "0.14.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SmartHomeBridge-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -7297,7 +7297,7 @@
      "type": "release",
      "beta": false,
      "version": "0.14.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SmartHomeBridge-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -7347,7 +7347,7 @@
      "type": "release",
      "beta": false,
      "version": "1.2.3",
-     "binaries": [
+     "firmwares": [
       {
        "name": "SmartMF-Soundmodul-REG",
        "deviceId": "SOM-UP-REG",
@@ -7382,7 +7382,7 @@
      "type": "release",
      "beta": false,
      "version": "1.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_SOM_UP",
        "deviceId": "SOM-UP",
@@ -7403,7 +7403,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_SOM_UP",
        "deviceId": "SOM-UP",
@@ -7424,7 +7424,7 @@
      "type": "release",
      "beta": true,
      "version": "0.12.0",
-     "binaries": [],
+     "firmwares": [],
      "url": "https://github.com/OpenKNX/SOM-UP/releases/download/0.12/Upgrade-Pre-1.0.zip",
      "digest": "sha256:c1b85d7bc92bbcc899be0db967e43a3dd1803c007e687952aadf3659076d6dcc",
      "page": "https://github.com/OpenKNX/SOM-UP/releases/tag/0.12",
@@ -7441,7 +7441,7 @@
      "type": "release",
      "beta": false,
      "version": "0.9.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sonos-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -7487,7 +7487,7 @@
      "type": "release",
      "beta": false,
      "version": "0.7.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sonos-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -7533,7 +7533,7 @@
      "type": "release",
      "beta": false,
      "version": "0.7.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sonos-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -7579,7 +7579,7 @@
      "type": "release",
      "beta": true,
      "version": "0.6.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "Sonos-REG1-LAN-TP-Base",
        "deviceId": "REG1-LAN-TP-Base",
@@ -7629,7 +7629,7 @@
      "type": "release",
      "beta": false,
      "version": "0.6.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "ESP32-Sonos-NFC-Player-HSU",
        "processor": "ESP32",
@@ -7650,7 +7650,7 @@
      "type": "release",
      "beta": false,
      "version": "0.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "ESP32-Sonos-NFC-Player-HSU",
        "processor": "ESP32",
@@ -7671,7 +7671,7 @@
      "type": "release",
      "beta": true,
      "version": "0.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "ESP32-Sonos-NFC-Player-HSU",
        "processor": "ESP32",
@@ -7692,7 +7692,7 @@
      "type": "release",
      "beta": true,
      "version": "0.1.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "ESP32-Sonos-NFC-Player-HSU",
        "processor": "ESP32",
@@ -7713,7 +7713,7 @@
      "type": "release",
      "beta": true,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "ESP32-Sonos-NFC-Player-HSU",
        "processor": "ESP32",
@@ -7738,7 +7738,7 @@
      "type": "release",
      "beta": false,
      "version": "0.8.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -7802,7 +7802,7 @@
      "type": "release",
      "beta": false,
      "version": "0.8.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -7866,7 +7866,7 @@
      "type": "release",
      "beta": false,
      "version": "0.7.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -7937,7 +7937,7 @@
      "type": "release",
      "beta": false,
      "version": "0.6.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "OpenKNX-PiPico-BCU-Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -8007,7 +8007,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "PiPico_BCU_Connector",
        "deviceId": "PiPico-BCU-Connector",
@@ -8059,7 +8059,7 @@
      "type": "release",
      "beta": false,
      "version": "0.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse-SwitchActuator-REG6-8CH",
        "deviceId": "AB-SWA-8CH",
@@ -8087,7 +8087,7 @@
      "type": "release",
      "beta": false,
      "version": "0.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse-SwitchActuator-REG6-8CH",
        "deviceId": "AB-SWA-8CH",
@@ -8108,7 +8108,7 @@
      "type": "release",
      "beta": false,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "AB-SmartHouse-SwitchActuator-REG6-8CH",
        "deviceId": "AB-SWA-8CH",
@@ -8133,7 +8133,7 @@
      "type": "release",
      "beta": false,
      "version": "1.6.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "TouchRound-RP2350",
        "processor": "RP2040",
@@ -8153,7 +8153,7 @@
      "type": "release",
      "beta": false,
      "version": "1.5.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "TouchRound-RP2350",
        "processor": "RP2040",
@@ -8173,7 +8173,7 @@
      "type": "release",
      "beta": false,
      "version": "1.4.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "TouchRound-RP2350",
        "processor": "RP2040",
@@ -8193,7 +8193,7 @@
      "type": "release",
      "beta": false,
      "version": "1.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "TouchRound-RP2350",
        "processor": "RP2040",
@@ -8213,7 +8213,7 @@
      "type": "release",
      "beta": false,
      "version": "1.2.2",
-     "binaries": [
+     "firmwares": [
       {
        "name": "TouchRound-RP2350",
        "processor": "RP2040",
@@ -8233,7 +8233,7 @@
      "type": "release",
      "beta": false,
      "version": "1.2.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "TouchRound-RP2350",
        "processor": "RP2040",
@@ -8253,7 +8253,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "TouchRound-RP2350",
        "processor": "RP2040",
@@ -8277,7 +8277,7 @@
      "type": "release",
      "beta": false,
      "version": "1.0.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_UP1-SEN-8x",
        "deviceId": "UP1-SEN-8x",
@@ -8298,7 +8298,7 @@
      "type": "dev",
      "beta": false,
      "version": "1.10.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_UP1-SEN-8x",
        "deviceId": "UP1-SEN-8x",
@@ -8319,7 +8319,7 @@
      "type": "dev",
      "beta": false,
      "version": "1.5.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "deviceId": "UP1-SEN-8x",
@@ -8340,7 +8340,7 @@
      "type": "dev",
      "beta": true,
      "version": "1.4.1",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "deviceId": "UP1-SEN-8x",
@@ -8361,7 +8361,7 @@
      "type": "release",
      "beta": false,
      "version": "0.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "deviceId": "UP1-SEN-8x",
@@ -8386,7 +8386,7 @@
      "type": "release",
      "beta": true,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware",
        "deviceId": "UP1-TAS-4x",
@@ -8411,7 +8411,7 @@
      "type": "release",
      "beta": true,
      "version": "0.5.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_UP1-GW-RS485",
        "deviceId": "UP1-GW-RS485",
@@ -8439,7 +8439,7 @@
      "type": "release",
      "beta": true,
      "version": "0.4.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_UP1-GW-RS485",
        "deviceId": "UP1-GW-RS485",
@@ -8467,7 +8467,7 @@
      "type": "release",
      "beta": true,
      "version": "0.3.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_UP1-GW-RS485",
        "deviceId": "UP1-GW-RS485",
@@ -8495,7 +8495,7 @@
      "type": "release",
      "beta": true,
      "version": "0.2.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_UP1-GW-RS485",
        "deviceId": "UP1-GW-RS485",
@@ -8523,7 +8523,7 @@
      "type": "release",
      "beta": true,
      "version": "0.1.0",
-     "binaries": [
+     "firmwares": [
       {
        "name": "firmware_UP1-GW-RS485",
        "deviceId": "UP1-GW-RS485",

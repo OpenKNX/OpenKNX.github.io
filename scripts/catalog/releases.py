@@ -18,7 +18,8 @@ Regeln:
     aus vendor, repo der Datei, archived aus GitHub; ein relatives links.docs wird zur URL auf den Default-Branch.
     variants: alle AppIds der Liste mit type, dazu buildSuffixText und translations aus dem maßgeblichen Release der
     AppId (höchste Version, dann das spätere published); ein leeres buildSuffixText fehlt (kein Zusatz). Basismodus (catalog basic): ohne variants und Releases.
-  - releases.json: je Applikation mit vollem Eintrag ihre Releases, neueste zuerst.
+  - releases.json: je Applikation mit vollem Eintrag ihre Releases, neueste zuerst. notes ist die Beschreibung des
+    GitHub-Release (Zeilenenden \n, fehlt, wenn leer), bei Legacy-Einträgen die des Release mit page als html_url.
   - Applikationen je Gerät: { since, last } über alle Releases mit Typ release, die ein Binary mit dieser
     deviceId enthalten.
 """
@@ -163,7 +164,13 @@ def version_key(v):
         return None
 
 
-def _entry(rj, url, digest, page, published):
+def _notes(body):
+    """Release-Notes aus der Beschreibung des GitHub-Release, Zeilenenden \\n; None, wenn leer."""
+    text = (body or "").replace("\r\n", "\n").strip()
+    return text or None
+
+
+def _entry(rj, url, digest, page, published, notes=None):
     e = {k: rj[k] for k in RELEASE_FIELDS if k in rj}
     e["binaries"] = [{k: b[k] for k in BINARY_FIELDS if k in b} for b in rj.get("binaries", [])]
     e["url"] = url
@@ -171,6 +178,8 @@ def _entry(rj, url, digest, page, published):
         e["digest"] = digest
     e["page"] = page
     e["published"] = published
+    if notes:
+        e["notes"] = notes
     return e
 
 
@@ -192,6 +201,7 @@ def build(apps, github, legacy, read_zip=read_release_json, check=None):
     nach_app = {name: [] for name, _, _ in voll}
     variante = {}  # id(Eintrag) -> buildSuffixText und translations
     legacy_urls = {e["url"] for a in legacy.values() for e in a["releases"]}
+    notes = {rel.get("html_url"): _notes(rel.get("body")) for g in github.values() for rel in g.get("releases", [])}
     for repo in sorted({repo for _, repo, _ in voll}, key=str.lower):
         for rel in github.get(repo, {}).get("releases", []):
             for asset in rel.get("assets", []):
@@ -214,7 +224,8 @@ def build(apps, github, legacy, read_zip=read_release_json, check=None):
                 if not name:
                     hinweise.append(f"{ort}: AppId {rj.get('appId')} steht bei keiner Applikation des Repos, ausgelassen")
                     continue
-                e = _entry(rj, url, asset.get("digest"), rel.get("html_url"), rel.get("published_at"))
+                e = _entry(rj, url, asset.get("digest"), rel.get("html_url"), rel.get("published_at"),
+                           notes.get(rel.get("html_url")))
                 nach_app[name].append(e)
                 variante[id(e)] = {k: rj[k] for k in VARIANT_FIELDS if k in rj}
 
@@ -228,6 +239,8 @@ def build(apps, github, legacy, read_zip=read_release_json, check=None):
                 ohne[(repo, le.get("appId"))] = ohne.get((repo, le.get("appId")), 0) + 1
                 continue
             e = {k: v for k, v in le.items() if k != "productName" and k not in VARIANT_FIELDS}
+            if notes.get(le.get("page")):
+                e["notes"] = notes[le["page"]]
             nach_app[name].append(e)
             variante[id(e)] = {k: le[k] for k in VARIANT_FIELDS if k in le}
     for (repo, app_id), n in sorted(ohne.items(), key=lambda x: (x[0][0].lower(), str(x[0][1]))):

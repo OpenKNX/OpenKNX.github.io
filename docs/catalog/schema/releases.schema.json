@@ -107,6 +107,11 @@
         "published": {
           "type": "string",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Release-Notes: Beschreibung des GitHub-Release (Markdown, Zeilenenden \\n); fehlt, wenn sie leer ist."
         }
       }
     },

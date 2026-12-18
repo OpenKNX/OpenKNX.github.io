@@ -46,7 +46,7 @@ import releases as rel  # noqa: E402
 
 IP_NETWORKS = {"lan", "wlan", "spe"}
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ORDER = ["name", "nr", "vendor", "maintainer", "kind", "category", "platform", "formFactor", "mcu", "network",
+ORDER = ["name", "no", "vendor", "maintainer", "kind", "category", "platform", "formFactor", "mcu", "network",
          "ip", "power", "status", "availability", "description", "translations", "links", "image", "applications"]
 
 

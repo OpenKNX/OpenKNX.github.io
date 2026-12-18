@@ -49,7 +49,7 @@
       "additionalProperties": false,
       "required": [
         "name",
-        "nr",
+        "no",
         "vendor",
         "maintainer",
         "kind",
@@ -68,8 +68,8 @@
           "minLength": 1,
           "description": "DEVICE_NAME."
         },
-        "nr": {
-          "description": "DEVICE_NR, vierstellig hex.",
+        "no": {
+          "description": "DEVICE_NO, vierstellig hex.",
           "type": "string",
           "pattern": "^0x[0-9A-F]{4}$"
         },

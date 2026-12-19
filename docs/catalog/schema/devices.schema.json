@@ -76,7 +76,7 @@
         "vendor": {
           "type": "string",
           "minLength": 1,
-          "description": "Hersteller, Werteliste in devices/schema.json der Registry."
+          "description": "Hersteller, freier Text (devices/schema.json der Registry)."
         },
         "maintainer": {
           "type": "string",

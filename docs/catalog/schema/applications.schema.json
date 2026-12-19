@@ -60,7 +60,7 @@
         "vendor": {
           "type": "string",
           "minLength": 1,
-          "description": "Anbieter, Werteliste in devices/schema.json der Registry."
+          "description": "Anbieter, freier Text (devices/schema.json der Registry)."
         },
         "kind": {
           "enum": [

@@ -15,7 +15,7 @@ Regeln:
   - Zuordnung: Ein Zip gehört zu der Applikation seines Repos (bei Legacy-Einträgen das Repo aus der url), in deren
     variants seine appId steht; gibt es keine, wird es mit Hinweis weggelassen. application im Zip zählt nicht.
   - applications.json: je Applikation der Liste ein Eintrag mit name als Schlüssel: der Eintrag ohne Kopf, dazu kind
-    aus vendor, repo der Datei, archived aus GitHub; ein relatives links.docs wird zur URL auf den Default-Branch.
+    aus publisher, repo der Datei, archived aus GitHub; ein relatives links.docs wird zur URL auf den Default-Branch.
     variants: alle AppIds der Liste mit type, dazu buildSuffixText und translations aus dem maßgeblichen Release der
     AppId (höchste Version, dann das spätere published); ein leeres buildSuffixText fehlt (kein Zusatz). Basismodus (catalog basic): ohne variants und Releases.
   - releases.json: je Applikation mit vollem Eintrag ihre Releases, neueste zuerst. notes ist die Beschreibung des
@@ -256,7 +256,7 @@ def build(apps, github, legacy, read_zip=read_release_json, check=None):
             if k in ("name", "repo", "links", "variants"):
                 continue
             eintrag[k] = v
-            if k == "vendor":
+            if k == "publisher":
                 eintrag["kind"] = "openknx" if v == "OpenKNX" else "third-party"
         eintrag["repo"] = repo
         if "archived" in gh:

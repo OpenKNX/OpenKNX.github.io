@@ -46,7 +46,7 @@
       "additionalProperties": false,
       "required": [
         "productName",
-        "vendor",
+        "publisher",
         "kind",
         "maintainer",
         "repo"
@@ -57,10 +57,10 @@
           "minLength": 1,
           "description": "Deutscher Anzeigename = ProductName in op:ETS."
         },
-        "vendor": {
+        "publisher": {
           "type": "string",
           "minLength": 1,
-          "description": "Anbieter, freier Text (devices/schema.json der Registry)."
+          "description": "Herausgeber, freier Text (applications/schema.json der Registry)."
         },
         "kind": {
           "enum": [

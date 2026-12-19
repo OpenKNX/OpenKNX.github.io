@@ -1,18 +1,22 @@
 {
   "OpenKnxContentType": "OpenKNX/Applications",
   "OpenKnxFormatVersion": "v1",
-  "generated": "2026-12-18T22:52:31Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/73cdfa7406f3c17e8eee911ae483ce34c2c740fd/applications",
+  "generated": "2026-12-19T15:19:37Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/41268ab0ea941452d32d4cef3dea84928b6fab89/applications",
   "data": {
     "AccessControl": {
       "productName": "Zutrittskontrolle",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "control",
-      "status": "beta",
+      "status": "stable",
       "maintainer": "mumpf",
       "repo": "https://github.com/OpenKNX/OAM-AccessControl",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/6553602",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1954741-openknx-fingerprint"
+      },
       "variants": {
         "0xA600": { "type": "release", "buildSuffixText": " (R503)" },
         "0xA601": { "type": "dev" }
@@ -20,13 +24,17 @@
     },
     "Aircondition": {
       "productName": "Klimaanlagen KNX Adapter",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "beta",
       "maintainer": "mgeramb",
       "repo": "https://github.com/OpenKNX/OAM-Aircondition",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/203653129",
+        "docs": "https://github.com/OpenKNX/OAM-Aircondition/blob/HEAD/doc/Applikationsbeschreibung.md"
+      },
       "variants": {
         "0xAE35": { "type": "dev" },
         "0xAE36": { "type": "release" }
@@ -34,9 +42,9 @@
     },
     "BEM-GardenControl": {
       "productName": "GardenControl",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
-      "category": "actuator",
+      "category": "other",
       "status": "stable",
       "maintainer": "Smart-MF",
       "repo": "https://github.com/OpenKNX/BEM-GardenControl",
@@ -47,7 +55,7 @@
     },
     "BinaryInput": {
       "productName": "Binäreingänge",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "sensor",
       "status": "beta",
@@ -58,28 +66,19 @@
         "0xA605": { "type": "release" }
       }
     },
-    "BusPowerSupply": {
-      "productName": "Busspannungsversorgung",
-      "vendor": "OpenKNX",
-      "kind": "openknx",
-      "category": "other",
-      "status": "beta",
-      "maintainer": "OpenKNXTestuser",
-      "repo": "https://github.com/OpenKNX/OAM-BusPowerSupply",
-      "archived": false,
-      "variants": {
-        "0xA608": { "type": "release" }
-      }
-    },
     "ClimateControl": {
       "productName": "Klimasteuerung (HVAC)",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "universal",
       "status": "beta",
       "maintainer": "mgeramb",
       "repo": "https://github.com/OpenKNX/OAM-ClimateControl",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/702251010",
+        "docs": "https://github.com/OpenKNX/OAM-ClimateControl/blob/HEAD/doc/Applikationsbeschreibung.md"
+      },
       "variants": {
         "0xAE39": { "type": "dev" },
         "0xAE3A": { "type": "release" }
@@ -87,7 +86,7 @@
     },
     "Dummy": {
       "productName": "Dummy",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "other",
       "status": "stable",
@@ -102,21 +101,25 @@
     },
     "EnoceanGateway": {
       "productName": "KNX-Enocean-Gateway CH30",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "deprecated",
       "maintainer": "Smart-MF",
       "repo": "https://github.com/OpenKNX/OAM-EnoceanGateway",
       "archived": false,
-      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/131113" },
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/131113",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1767667-openknx-enocean-gateway-release",
+        "docs": "https://github.com/OpenKNX/OAM-EnoceanGateway/blob/HEAD/doc/Applikationsbeschreibung.md"
+      },
       "variants": {
         "0xA200": { "type": "release" }
       }
     },
     "EnoceanGateway_V2": {
       "productName": "Enocean-Gateway 2.0",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "beta",
@@ -129,9 +132,9 @@
     },
     "GuideLight": {
       "productName": "Orientierungslicht",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
-      "category": "actuator",
+      "category": "other",
       "status": "beta",
       "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-GuideLight",
@@ -142,7 +145,7 @@
     },
     "GW-REG1-Dali": {
       "productName": "Dali-Gateway",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "description": "Gateway zur Realisierung von DALI-Kommunikation auf KNX Basis.",
       "category": "gateway",
@@ -150,27 +153,31 @@
       "maintainer": "thewhobox",
       "repo": "https://github.com/OpenKNX/GW-REG1-Dali",
       "archived": false,
-      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/66229" },
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/199393297",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1914525-beta-openknx-dali-gateway-powered-by-reg1"
+      },
       "variants": {
         "0xA401": { "type": "release" }
       }
     },
     "HeatingActuator": {
       "productName": "Heizungsaktor",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "actuator",
       "status": "beta",
       "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-HeatingActuator",
       "archived": false,
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/501055489" },
       "variants": {
         "0xA606": { "type": "release" }
       }
     },
     "Homematic": {
       "productName": "Homematic GW",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "beta",
@@ -183,20 +190,24 @@
     },
     "HueGateway": {
       "productName": "Hue Gateway",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "beta",
       "maintainer": "estebanri87",
       "repo": "https://github.com/OpenKNX/OAM-HueGateway",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/721616898",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2114649-beta-openknx-hue-gateway-powered-by-reg1-lan-tp-base"
+      },
       "variants": {
         "0xAD02": { "type": "release", "buildSuffixText": " (Beta)" }
       }
     },
     "InfraredGateway": {
       "productName": "Infrarot-Gateway",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "description": "Infrarot-Gateway zur Realisierung von Infrarot-Kommunikation auf KNX Basis.",
       "category": "gateway",
@@ -204,19 +215,21 @@
       "maintainer": "traxanos",
       "repo": "https://github.com/OpenKNX/OAM-InfraredGateway",
       "archived": false,
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/164108" },
       "variants": {
         "0xA400": { "type": "release" }
       }
     },
     "InternetServices": {
       "productName": "Internet Dienste",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "stable",
       "maintainer": "mgeramb",
       "repo": "https://github.com/OpenKNX/OAM-InternetServices",
       "archived": false,
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/274464772" },
       "variants": {
         "0xAE2D": { "type": "dev" },
         "0xAE2E": { "type": "release" }
@@ -224,7 +237,7 @@
     },
     "IP-Router": {
       "productName": "IP-Router",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "description": "IP-Router zur Realisierung von KNXnet/IP Kommunikation auf KNX Basis.",
       "category": "network",
@@ -232,7 +245,10 @@
       "maintainer": "Ing-Dom",
       "repo": "https://github.com/OpenKNX/OAM-IP-Router",
       "archived": false,
-      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/524357" },
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/524357",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1917749-openknx-ip-router"
+      },
       "variants": {
         "0xA11E": { "type": "dev", "buildSuffixText": " (Beta)" },
         "0xA11F": { "type": "release" }
@@ -240,33 +256,35 @@
     },
     "LeakageSensor": {
       "productName": "Leckage-Sensor",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "sensor",
       "status": "beta",
       "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-LeakageSensor",
       "archived": false,
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/836796417" },
       "variants": {
         "0xA60A": { "type": "release" }
       }
     },
     "LedDimmer-AB": {
       "productName": "LED-Dimmer (AB-SmartHouse)",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "actuator",
       "status": "beta",
       "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-LedDimmer-AB",
       "archived": false,
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/451870721" },
       "variants": {
         "0xA607": { "type": "release" }
       }
     },
     "LogicModule": {
       "productName": "Logikmodul",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "description": "LogicModule zur Realisierung von Logikfunktionen auf KNX Basis.",
       "category": "universal",
@@ -276,7 +294,8 @@
       "archived": false,
       "links": {
         "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/458756",
-        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1765082-openknx-logikmodul-release"
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1765082-openknx-logikmodul-release",
+        "docs": "https://github.com/OpenKNX/OAM-LogicModule/blob/HEAD/doc/Applikationsbeschreibung-Logik.md"
       },
       "variants": {
         "0xA030": { "type": "release" },
@@ -287,7 +306,7 @@
     },
     "Meter": {
       "productName": "Zählermodul",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "description": "Zählerfunktionen: Impulszähler, Betriebsstunden, Zwischen- und Tarifzähler, Stromzähler per SML, Wireless M-Bus.",
       "category": "sensor",
@@ -305,26 +324,35 @@
     },
     "ModbusGateway": {
       "productName": "Modbus-RTU-Gateway",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "stable",
       "maintainer": "Smart-MF",
       "repo": "https://github.com/OpenKNX/OAM-ModbusGateway",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/95223810",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1819995-openknx-modbus-rtu-gateway"
+      },
       "variants": {
         "0xA230": { "type": "release" }
       }
     },
     "NeoPixel": {
       "productName": "OpenKNX NeoPixel",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "actuator",
       "status": "beta",
       "maintainer": "GeminiServer",
       "repo": "https://github.com/OpenKNX/OAM-NeoPixel",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/518782979",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2088552-oam-neopixel-%E2%80%93-in-farben-dein-zuhause-erstrahlen-soll",
+        "docs": "https://github.com/OpenKNX/OAM-NeoPixel/blob/HEAD/doc/Applikationsbeschreibung.md"
+      },
       "variants": {
         "0xAD00": { "type": "release" },
         "0xAD01": { "type": "dev", "buildSuffixText": " (Dev)" }
@@ -332,13 +360,17 @@
     },
     "Nuki": {
       "productName": "Nuki",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "beta",
       "maintainer": "mgeramb",
       "repo": "https://github.com/OpenKNX/OAM-Nuki",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/316112917",
+        "docs": "https://github.com/OpenKNX/OAM-Nuki/blob/HEAD/doc/Applikationsbeschreibung.md"
+      },
       "variants": {
         "0xAE37": { "type": "dev" },
         "0xAE38": { "type": "release", "buildSuffixText": " (Beta)" }
@@ -346,14 +378,17 @@
     },
     "PresenceModule": {
       "productName": "Präsenzmelder",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "sensor",
       "status": "deprecated",
       "maintainer": "mumpf",
       "repo": "https://github.com/OpenKNX/OAM-PresenceModule",
       "archived": false,
-      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/98530" },
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/98530",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1808556-openknx-virtualpresence-release-vpm"
+      },
       "variants": {
         "0xA000": { "type": "release" },
         "0xA001": { "type": "dev" },
@@ -363,7 +398,7 @@
     },
     "RaumController": {
       "productName": "RaumController",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "description": "Alle Module, um einen Raum zu automatisieren: Sensorik, Präsenz, Logik, virtuelle Taster, Heizungsregelung.",
       "category": "universal",
@@ -383,13 +418,16 @@
     },
     "REG1-Schaltaktor-4x": {
       "productName": "REG1 Schaltaktor 4x",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "actuator",
       "status": "beta",
       "maintainer": "Ing-Dom",
       "repo": "https://github.com/OpenKNX/OAM-REG1-Schaltaktor-4x",
       "archived": false,
+      "links": {
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2007767-openknx-reg1-schaltaktor-4xselv-reg1-sa-4xselv"
+      },
       "variants": {
         "0xA13C": { "type": "release" },
         "0xA13D": { "type": "dev" }
@@ -397,7 +435,7 @@
     },
     "SensorModule": {
       "productName": "Sensormodul-Big",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "sensor",
       "status": "deprecated",
@@ -414,14 +452,17 @@
     },
     "ShutterController": {
       "productName": "Jalousiensteuerung",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "universal",
       "status": "stable",
       "maintainer": "mgeramb",
       "repo": "https://github.com/OpenKNX/OAM-ShutterController",
       "archived": false,
-      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/164088" },
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/164088",
+        "docs": "https://github.com/OpenKNX/OAM-ShutterController/blob/HEAD/doc/Applikationsbeschreibung.md"
+      },
       "variants": {
         "0xAE31": { "type": "dev" },
         "0xAE32": { "type": "release" }
@@ -429,13 +470,17 @@
     },
     "SmartHomeBridge": {
       "productName": "Smart Home Bridge",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "stable",
       "maintainer": "mgeramb",
       "repo": "https://github.com/OpenKNX/OAM-SmartHomeBridge",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/188088323",
+        "docs": "https://github.com/OpenKNX/OAM-SmartHomeBridge/blob/HEAD/doc/Applikationsbeschreibung.md"
+      },
       "variants": {
         "0xAE29": { "type": "dev" },
         "0xAE2A": { "type": "release" }
@@ -443,7 +488,7 @@
     },
     "SOM-UP": {
       "productName": "Soundmodul",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "description": "SoundModule zur Realisierung von Audiofunktionen auf KNX Basis.",
       "category": "actuator",
@@ -459,13 +504,17 @@
     },
     "Sonos": {
       "productName": "Sonos Steuerung",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "beta",
       "maintainer": "mgeramb",
       "repo": "https://github.com/OpenKNX/OAM-Sonos",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/274825246",
+        "docs": "https://github.com/OpenKNX/OAM-Sonos/blob/HEAD/doc/Applikationsbeschreibung.md"
+      },
       "variants": {
         "0xAE2B": { "type": "dev" },
         "0xAE2C": { "type": "release" }
@@ -473,7 +522,7 @@
     },
     "SonosNFCPlayer": {
       "productName": "Sonos NFC Player",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
       "status": "beta",
@@ -487,7 +536,7 @@
     },
     "StateEngine": {
       "productName": "StateEngineDFA16",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "description": "Abbildung von zustandsabhängigem Verhalten in KNX, konfigurierbar über die ETS.",
       "category": "universal",
@@ -506,40 +555,47 @@
     },
     "SwitchActuator": {
       "productName": "Schaltaktor",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "actuator",
       "status": "beta",
       "maintainer": "OpenKNXTestuser",
       "repo": "https://github.com/OpenKNX/OAM-SwitchActuator",
       "archived": false,
-      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/458766" },
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/72351753" },
       "variants": {
         "0xA602": { "type": "release" }
       }
     },
     "TouchRound": {
       "productName": "Rundes Touch-Display",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "control",
       "status": "stable",
       "maintainer": "mgeramb",
       "repo": "https://github.com/OpenKNX/OAM-TouchRound",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/172228615",
+        "docs": "https://github.com/OpenKNX/OAM-TouchRound/blob/HEAD/doc/Applikationsbeschreibung.md"
+      },
       "variants": {
         "0xA604": { "type": "release" }
       }
     },
     "UP1-8xSensor": {
       "productName": "UP1 8xSensor",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "sensor",
       "status": "stable",
       "maintainer": "Ing-Dom",
       "repo": "https://github.com/OpenKNX/OAM-UP1-8xSensor",
       "archived": false,
+      "links": {
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1804897-sen-up1-8xth-8fach-sensormodul-f%C3%BCr-temperatur-luftfeuchte-und-luftdrucksensoren"
+      },
       "variants": {
         "0xA102": { "type": "release" },
         "0xA103": { "type": "dev", "buildSuffixText": " (Dev)" }
@@ -547,13 +603,16 @@
     },
     "UP1-Taster": {
       "productName": "UP1 Taster",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "control",
       "status": "beta",
       "maintainer": "Ing-Dom",
       "repo": "https://github.com/OpenKNX/OAM-UP1-Taster",
       "archived": false,
+      "links": {
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2030358-openknx-4fach-taster-mit-2-rgb-statusleuchten"
+      },
       "variants": {
         "0xA132": { "type": "release" },
         "0xA133": { "type": "dev" }
@@ -561,13 +620,17 @@
     },
     "WeatherWN90LP": {
       "productName": "Wetterstation WN90LP",
-      "vendor": "OpenKNX",
+      "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "sensor",
       "status": "beta",
       "maintainer": "Ing-Dom",
       "repo": "https://github.com/OpenKNX/OAM-WeatherWN90LP",
       "archived": false,
+      "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/247365637",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2060731-openknx-applikation-wetterstation-wn90lp"
+      },
       "variants": {
         "0xA128": { "type": "release" },
         "0xA129": { "type": "dev" }

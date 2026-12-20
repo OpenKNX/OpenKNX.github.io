@@ -1,0 +1,694 @@
+{
+  "OpenKnxContentType": "OpenKNX/Devices",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "generated": "2026-12-20T20:46:15Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/efbfa361c46a532e632cfc25ec64ba751ef50d53/devices",
+  "data": {
+    "AB-ACC": {
+      "name": "AB-SmartHouse Access Control",
+      "no": "0x2407",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "control",
+      "formFactor": { "type": "up", "frame": true },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/7208973" }
+    },
+    "AB-BUT-GIR": {
+      "name": "AB-SmartHouse Push Buttons for Gira",
+      "no": "0x2400",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "control",
+      "formFactor": { "type": "up", "frame": true },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/118292482" },
+      "applications": {
+        "RaumController": { "since": "5.5.1", "last": "5.5.1" }
+      }
+    },
+    "AB-PRE-MR16": {
+      "name": "AB-SmartHouse Presence MR16",
+      "no": "0x2402",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "sensor",
+      "formFactor": { "type": "other" },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/8225047" },
+      "applications": {
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "4.0.2", "last": "4.2.5" }
+      }
+    },
+    "AB-PRE-WALL-OUT": {
+      "name": "AB-SmartHouse Presence Wall Outside",
+      "no": "0x2404",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "sensor",
+      "formFactor": { "type": "up", "frame": true },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "applications": {
+        "RaumController": { "since": "5.4.3", "last": "5.5.1" }
+      }
+    },
+    "AB-PRE-WALL": {
+      "name": "AB-SmartHouse Presence Wall",
+      "no": "0x2403",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "sensor",
+      "formFactor": { "type": "up", "frame": true },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/70582273" },
+      "applications": {
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "4.2.5", "last": "4.2.5" }
+      }
+    },
+    "AB-PRE": {
+      "name": "AB-SmartHouse Presence MultiSensor",
+      "no": "0x2401",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "sensor",
+      "formFactor": { "type": "ap" },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/8159258" },
+      "applications": {
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "3.1.1", "last": "4.2.5" }
+      }
+    },
+    "PiPico-BCU-Connector": {
+      "name": "OpenKNX PiPico BCU Connector",
+      "no": "0x0005",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "other",
+      "formFactor": { "type": "other" },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["opensource", "pcb"],
+      "description": "Der PiPico BCU Connector ist eine Adapter-Platine, die ein Raspberry Pi Pico Mikrocontroller-Board mit einer NanoBCU (oder MicroBCU) verbindet. Sie verfügt über einen KNX-Anschluss, einen Reset- und Prog-Taster sowie eine Prog-LED.",
+      "links": {
+        "source": "https://muster.ing-dom.de/Zubehoer/PiPico-BCU-Connector.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1805071-pipico-bcu-connector",
+        "hardware": "https://github.com/OpenKNX/OpenKNX/tree/main/Hardware/OpenKNX/PiPico_BCU_Connector",
+        "wiki": "https://device.openknx.de/PiPico-BCU-Connector"
+      },
+      "image": "https://catalog.openknx.de/devices/img/PiPico-BCU-Connector.jpg?v=ca6e9116",
+      "applications": {
+        "ClimateControl": { "since": "0.7.0", "last": "0.7.0" },
+        "LogicModule": { "since": "1.0.3", "last": "3.5.2" },
+        "Meter": { "since": "0.3.0", "last": "1.0.1" },
+        "NeoPixel": { "since": "0.3.0", "last": "0.3.0" },
+        "PresenceModule": { "since": "1.4.0", "last": "3.6.2" },
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "4.0.2", "last": "4.2.5" },
+        "ShutterController": { "since": "0.1.1", "last": "1.4.0" },
+        "StateEngine": { "since": "0.1.0", "last": "0.8.2" }
+      }
+    },
+    "REG1-Base-IP": {
+      "name": "OpenKNX REG1 Basismodul IP",
+      "no": "0x0420",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "universal",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "RP2040",
+      "network": ["lan"],
+      "ip": true,
+      "power": ["dc"],
+      "status": "deprecated",
+      "availability": ["opensource"],
+      "description": "KNX-IP Reiheneinbaugerät für 35mm Hutschiene. Ideale Basis für Applikationen mit hohem Datenaufkommen und ohne IO-Bedarf. Auch für Anwendung abseits KNX anwendbar.",
+      "links": { "hardware": "https://github.com/OpenKNX/OpenKNX-REG1" },
+      "image": "https://catalog.openknx.de/devices/img/REG1-Base-IP.jpg?v=d87a3424",
+      "applications": {
+        "LogicModule": { "since": "3.1.4", "last": "3.3.1" },
+        "Meter": { "since": "0.5.0", "last": "1.0.1" },
+        "PresenceModule": { "since": "3.1.0", "last": "3.2.0" }
+      }
+    },
+    "REG1-Base-V0": {
+      "name": "OpenKNX REG1 Basismodul V0",
+      "no": "0x0408",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "universal",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "deprecated",
+      "availability": ["opensource"],
+      "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene. Ideale Basis für Applikationen mit keinem oder wenig IO-Bedarf.\n1x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung auf steckbarer 3.5mm Schraubklemme",
+      "links": {
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-Base-V0"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-Base-V0.jpg?v=9f85f16b",
+      "applications": {
+        "ClimateControl": { "since": "0.7.0", "last": "0.7.0" },
+        "LogicModule": { "since": "3.1.4", "last": "3.5.2" },
+        "Meter": { "since": "0.3.0", "last": "1.0.1" },
+        "PresenceModule": { "since": "3.1.0", "last": "3.6.2" },
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "4.0.2", "last": "4.2.5" },
+        "ShutterController": { "since": "0.1.1", "last": "1.8.1" },
+        "StateEngine": { "since": "0.1.0", "last": "0.8.2" }
+      }
+    },
+    "REG1-Base": {
+      "name": "OpenKNX REG1 Basismodul",
+      "no": "0x0400",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "universal",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene. Ideale Basis für Applikationen mit keinem oder wenig IO-Bedarf.\n1x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung auf steckbarer 3.5mm Schraubklemme",
+      "links": {
+        "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-REG1-Base-Komplettbausatz.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1813112-openknx-reg1-erweiterbare-1te-hutschienenger%C3%A4te-powered-by-rp2040",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-Base"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-Base.jpg?v=06f58065",
+      "applications": {
+        "ClimateControl": { "since": "0.7.0", "last": "0.7.0" },
+        "LogicModule": { "since": "1.0.3", "last": "3.5.2" },
+        "Meter": { "since": "0.3.0", "last": "1.0.1" },
+        "PresenceModule": { "since": "1.4.0", "last": "3.6.2" },
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "4.0.2", "last": "4.2.5" },
+        "ShutterController": { "since": "0.1.1", "last": "1.8.1" },
+        "StateEngine": { "since": "0.1.0", "last": "0.8.2" }
+      }
+    },
+    "REG1-Dali": {
+      "name": "OpenKNX REG1 Dali Gateway",
+      "no": "0x0440",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "gateway",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene.\nREG1-App-Dali Erweiterung für den Einsatz als KNX / Dali Gateway.",
+      "links": {
+        "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-REG1-Dali-Komplettbausatz.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1914525-beta-openknx-dali-gateway-powered-by-reg1",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-Dali"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-Dali.jpg?v=7db46c11",
+      "applications": {
+        "GW-REG1-Dali": { "since": "0.10.0", "last": "0.13.0" }
+      }
+    },
+    "REG1-Eth": {
+      "name": "OpenKNX REG1 LAN Gateway",
+      "no": "0x0430",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "gateway",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "RP2040",
+      "network": ["knx-tp", "lan"],
+      "ip": true,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["opensource", "pcb"],
+      "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene und REG1-App-Eth Erweiterung mit 10/100Base-T Ethernet. Komplett busversorgt. Ideale Basis für Interoperabilität zwischen KNX und IP-Welt.",
+      "links": {
+        "source": "https://muster.ing-dom.de/OpenKNX-REG1/",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1917749-openknx-ip-router",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-Eth"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-Eth.jpg?v=84cbc048",
+      "applications": {
+        "Homematic": { "since": "0.3.0", "last": "0.3.0" },
+        "InternetServices": { "since": "1.1.0", "last": "1.6.0" },
+        "IP-Router": { "since": "0.1.0", "last": "0.7.0" }
+      }
+    },
+    "REG1-GW-RF868M": {
+      "name": "OpenKNX REG1 868MHz-Gateway",
+      "no": "0x0409",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "gateway",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "alpha",
+      "availability": ["opensource"],
+      "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene mit 868MHz-Funkschnittstelle.\nWireless-M-Bus-Gateway zur Anbindung von Wasser- und Wärmemengenzählern, zusätzlich zwei SML-Schnittstellen für Stromzähler des Netzbetreibers.",
+      "links": {
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1988477-openknx-z%C3%A4hlermodul-sml",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-GW-RF868M"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-GW-RF868M.jpg?v=06f58065",
+      "applications": {
+        "Meter": { "since": "1.0.0", "last": "1.0.1" }
+      }
+    },
+    "REG1-GW-RS485": {
+      "name": "OpenKNX REG1 RS485 Gateway",
+      "no": "0x0480",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "gateway",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "beta",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene mit RS485 Schnittstelle.\nRS485 / Modbus RTU Gateway - RS485 galvanisch von KNX getrennt und komplett busversorgt.\nVier isolierte Binäreingänge für potentialfreie Kontakte - z.B. S0\nI2C/UART Sensoranschluss für versch. Sensoren (u.A. SML)",
+      "links": {
+        "source": "https://muster.ing-dom.de/OpenKNX-REG1/OpenKNX-REG1-GW-RS485-Komplettbausatz.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2059817-openknx-rs485-gateway-up1-gw-rs485-und-reg1-gw-rs485",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-GW-RS485"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-GW-RS485.jpg?v=195cd796",
+      "applications": {
+        "WeatherWN90LP": { "since": "0.2.0", "last": "0.5.0" }
+      }
+    },
+    "REG1-LAN-Base": {
+      "name": "OpenKNX REG1 Basismodul LAN",
+      "no": "0x0421",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "universal",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "ESP32",
+      "network": ["lan"],
+      "ip": true,
+      "power": ["dc"],
+      "status": "beta",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-IP Reiheneinbaugerät für 35mm Hutschiene mit 10/100Base-T Ethernet.\nIdeale Basis für Interoperabilität zwischen KNX und IP-Welt.",
+      "links": {
+        "source": "https://muster.ing-dom.de/OpenKNX-REG1/OpenKNX-REG1-LAN-Base-Komplettbausatz.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2016368-openknx-reg1-goes-esp32",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-LAN-Base"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-Base.jpg?v=20cd7882",
+      "applications": {
+        "InternetServices": { "since": "1.2.0", "last": "1.2.1" },
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "ShutterController": { "since": "1.8.1", "last": "1.8.1" },
+        "SmartHomeBridge": { "since": "2.1.0", "last": "2.4.0" },
+        "Sonos": { "since": "0.7.0", "last": "0.9.1" }
+      }
+    },
+    "REG1-LAN-SEN-Multi": {
+      "name": "OpenKNX REG1 Multisensor LAN",
+      "no": "0x0455",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "sensor",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "ESP32",
+      "network": ["lan"],
+      "ip": true,
+      "power": ["dc"],
+      "status": "beta",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-IP Reiheneinbaugerät für 35mm Hutschiene mit 10/100Base-T Ethernet und Multi-Sensor Erweiterungsplatine.\n2x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung RJ10/RJ22\n3x galvanisch getrennte Binäreingänge für potentialfreie Kontakte (S0, Taster, Magnetkontakte etc..) auf steckbarer 3.5mm Schraubklemme",
+      "links": {
+        "source": "https://samples.ing-dom.de/produkt/openknx-reg1-lan-sen-multi-komplettbausatz/",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2112409-openknx-reg1-multisensor-lan-reg1-lan-sen-multi-reg-f%C3%BCr-div-sensoren-mit-bin%C3%A4reing%C3%A4ngen",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-LAN-SEN-Multi"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-SEN-Multi.jpg?v=d906dbd1",
+      "applications": {
+        "Meter": { "since": "1.0.0", "last": "1.0.1" }
+      }
+    },
+    "REG1-LAN-TP-Base": {
+      "name": "OpenKNX REG1 Basismodul LAN+TP",
+      "no": "0x0431",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "gateway",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "ESP32",
+      "network": ["knx-tp", "lan"],
+      "ip": true,
+      "power": ["knx-tp"],
+      "status": "beta",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene mit 10/100Base-T Ethernet. Komplett busversorgt. Ideale Basis für Interoperabilität zwischen KNX und IP-Welt.",
+      "links": {
+        "source": "https://samples.ing-dom.de/produkt/openknx-reg1-lan-tp-base-komplettbausatz/",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2016368-openknx-reg1-goes-esp32",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-LAN-TP-Base"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-TP-Base.jpg?v=051b13cb",
+      "applications": {
+        "Homematic": { "since": "0.3.0", "last": "0.3.0" },
+        "HueGateway": { "since": "1.0.0", "last": "1.0.0" },
+        "InternetServices": { "since": "1.1.0", "last": "1.6.0" },
+        "IP-Router": { "since": "0.3.0", "last": "0.7.0" },
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "ShutterController": { "since": "1.8.1", "last": "1.8.1" },
+        "SmartHomeBridge": { "since": "0.14.2", "last": "2.4.0" },
+        "Sonos": { "since": "0.6.0", "last": "0.9.1" }
+      }
+    },
+    "REG1-LAN-TP-Dali": {
+      "name": "OpenKNX REG1 Dali Gateway LAN+TP",
+      "no": "0x0470",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "gateway",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "ESP32",
+      "network": ["knx-tp", "lan"],
+      "ip": true,
+      "power": ["knx-tp"],
+      "status": "beta",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene mit 10/100Base-T Ethernet. Komplett busversorgt.\nMit Dali Erweiterungsplatine für den Einsatz als KNX / Dali Gateway.",
+      "links": {
+        "source": "https://muster.ing-dom.de/OpenKNX-REG1/OpenKNX-REG1-LAN-TP-Dali-Komplettbausatz.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1914525-beta-openknx-dali-gateway-powered-by-reg1",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-LAN-TP-Dali"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-TP-Dali.jpg?v=1e7e1911",
+      "applications": {
+        "GW-REG1-Dali": { "since": "0.10.0", "last": "0.13.0" }
+      }
+    },
+    "REG1-SA-4xSELV": {
+      "name": "OpenKNX REG1 Schaltaktor 4xSELV",
+      "no": "0x0460",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "actuator",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "beta",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene.\n4x bistabile Wechsler-Relais (NC, NO, COM) für SELV-Stromkreise (2A bis 30VDC, 1A bis 50VAC) auf steckbarer 3.5mm Schraubklemme\n4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung auf steckbarer 3.5mm Schraubklemme",
+      "links": {
+        "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-REG1-SA-4xSELV-Komplettbausatz.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2007767-openknx-reg1-schaltaktor-4xselv-reg1-sa-4xselv",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-SA-4xSELV"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-SA-4xSELV.jpg?v=255ddd8b",
+      "applications": {
+        "REG1-Schaltaktor-4x": { "since": "0.2.0", "last": "0.4.1" }
+      }
+    },
+    "REG1-SEN-Multi": {
+      "name": "OpenKNX REG1 Multisensor",
+      "no": "0x0450",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "sensor",
+      "platform": "REG1",
+      "formFactor": { "type": "reg", "units": 1 },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene und Multi-Sensor Erweiterungsplatine.\n1x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung auf steckbarer 3.5mm Schraubklemme\n2x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung RJ10/RJ22\n3x galvanisch getrennte Binäreingänge für potentialfreie Kontakte (S0, Taster, Magnetkontakte etc..) auf steckbarer 3.5mm Schraubklemme",
+      "links": {
+        "source": "https://muster.ing-dom.de/OpenKNX-REG1/OpenKNX-REG1-SEN-Multi-Komplettbausatz.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2016953-openknx-reg1-multisensor-reg1-sen-multi-reg-f%C3%BCr-div-sensoren-mit-bin%C3%A4reing%C3%A4ngen",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
+        "wiki": "https://device.openknx.de/REG1-SEN-Multi"
+      },
+      "image": "https://catalog.openknx.de/devices/img/REG1-SEN-Multi.jpg?v=d20e1542",
+      "applications": {
+        "Meter": { "since": "0.3.0", "last": "1.0.1" }
+      }
+    },
+    "UP1-GW-IR": {
+      "name": "OpenKNX UP1 Infrarot Gateway",
+      "no": "0x0307",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "gateway",
+      "platform": "UP1",
+      "formFactor": { "type": "up", "frame": false },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "beta",
+      "availability": ["opensource"],
+      "description": "Ein Infrarot Gateway basierend auf dem OpenKNX UP1 System, welches das Senden und Empfangen von IR-Signalen unterstützt.",
+      "links": {
+        "hardware": "https://github.com/OpenKNX/OAM-InfraredGateway/tree/v1/doc/Hardware",
+        "wiki": "https://device.openknx.de/UP1-GW-IR"
+      },
+      "image": "https://catalog.openknx.de/devices/img/UP1-GW-IR.jpg?v=295f34de",
+      "applications": {
+        "InfraredGateway": { "since": "0.2.1", "last": "0.3.2" }
+      }
+    },
+    "UP1-GW-RS485": {
+      "name": "OpenKNX UP1 RS485 Gateway",
+      "no": "0x0340",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "gateway",
+      "platform": "UP1",
+      "formFactor": { "type": "up", "frame": false },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "beta",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP1 Unterputz-Gerät mit RS485 Schnittstelle.\nRS485 / Modbus RTU Gateway - RS485 galvanisch von KNX getrennt und komplett busversorgt.\nEin isolierter Binäreingang für potentialfreie Kontakte.\nI2C Sensoranschluss für separaten Temp/Feuchtesensor.",
+      "links": {
+        "source": "https://muster.ing-dom.de/OpenKNX-UP1/OpenKNX-UP1-GW-RS485.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2059817-openknx-rs485-gateway-up1-gw-rs485-und-reg1-gw-rs485",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
+        "wiki": "https://device.openknx.de/UP1-GW-RS485"
+      },
+      "image": "https://catalog.openknx.de/devices/img/UP1-GW-RS485.jpg?v=d327ac76",
+      "applications": {
+        "WeatherWN90LP": { "since": "0.1.0", "last": "0.5.0" }
+      }
+    },
+    "UP1-GW-UART": {
+      "name": "OpenKNX UP1 UART Gateway",
+      "no": "0x0360",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "gateway",
+      "platform": "UP1",
+      "formFactor": { "type": "up", "frame": false },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "beta",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP1 Unterputz-Gerät mit isolierter UART / Universal Schnittstelle.\nIsolierte Universal-Schnittstelle mit 1 Eingang und 2 Ausgängen, geeignet für u.A. TTL UART Kommunikation oder Neopixel.\nI2C Sensoranschluss für separaten Temp/Feuchtesensor.",
+      "links": {
+        "source": "https://muster.ing-dom.de/OpenKNX-UP1/OpenKNX-UP1-GW-UART.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2085279-openknx-up1-uart-gateway-up1-gw-uart",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
+        "wiki": "https://device.openknx.de/UP1-GW-UART"
+      },
+      "image": "https://catalog.openknx.de/devices/img/UP1-GW-UART.jpg?v=d327ac76",
+      "applications": {
+        "Aircondition": { "since": "0.8.0", "last": "0.10.0" },
+        "NeoPixel": { "since": "0.3.0", "last": "0.3.0" }
+      }
+    },
+    "UP1-PM-HF": {
+      "name": "OpenKNX UP1 Präsenzmelder+",
+      "no": "0x0330",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "sensor",
+      "platform": "UP1",
+      "formFactor": { "type": "up", "frame": true },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP1 Unterputz-Präsenzmelder für die Montage auf 60mm UP-Dosen und Integration in 55mm Programme.\nFront: HLK-LD2420 HF/Radarsensor, VEML7700 Lichtsensor, TOF400 Entfernungsmesser für Lichtschrankenfunktion, Touch-Taste und Status-LED (RGB)\nRückseite: 4 Binäreingänge, Anschlussmöglichkeit für abgesetzten Temp/Feuchte-Sensor (z.B. SHT31)",
+      "links": {
+        "source": "https://muster.ing-dom.de/OpenKNX-UP1/OpenKNX-UP1-PM-HF.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2011772-openknx-up1-pr%C3%A4senzmelder-up1-pm-hf-neuer-pr%C3%A4senzmelder-u-a-f%C3%BCr-die-wandmontage",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
+        "wiki": "https://device.openknx.de/UP1-PM-HF"
+      },
+      "image": "https://catalog.openknx.de/devices/img/UP1-PM-HF.jpg?v=5e36589e",
+      "applications": {
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "4.2.5", "last": "4.2.5" }
+      }
+    },
+    "UP1-SEN-8x": {
+      "name": "OpenKNX UP1 8xSensor",
+      "no": "0x0320",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "sensor",
+      "platform": "UP1",
+      "formFactor": { "type": "up", "frame": false },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP1 Unterputz-Sensormodul mit 8 herausgeführten I2C-Kanälen, 3.3V und GND. Technisch sind 16 ESD-geschützte GPIOs mit optionalen PullUps auf den externen Klemmen verfügbar.",
+      "links": {
+        "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-UP1-SEN-8x.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1804897-sen-up1-8xth-8fach-sensormodul-f%C3%BCr-temperatur-luftfeuchte-und-luftdrucksensoren",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
+        "wiki": "https://device.openknx.de/UP1-SEN-8x"
+      },
+      "image": "https://catalog.openknx.de/devices/img/UP1-SEN-8x.jpg?v=43978d35",
+      "applications": {
+        "AccessControl": { "since": "0.10.2", "last": "0.15.0" },
+        "Meter": { "since": "0.3.0", "last": "1.0.1" },
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "3.2.11", "last": "4.2.5" },
+        "UP1-8xSensor": { "since": "0.2.0", "last": "1.0.0" }
+      }
+    },
+    "UP1-TAS-4x": {
+      "name": "OpenKNX UP1 Taster",
+      "no": "0x0350",
+      "vendor": "OpenKNX",
+      "maintainer": "Ing-Dom",
+      "kind": "openknx",
+      "category": "control",
+      "platform": "UP1",
+      "formFactor": { "type": "up", "frame": true },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "beta",
+      "availability": ["opensource", "kit", "pcb"],
+      "description": "KNX-TP1 Gerät für die Montage auf 60mm UP-Dosen und Integration in 55mm Programme mit handelsüblichen Tastwippen mit oder ohne Status-LED.\nErweiterbar mit einer Taster-Extension für ein weiteres 55mm Feld mit Tastwippen (insgesamt 8 Taster und 4 Status-LED).\n2 Binäreingänge sowie I2C Sensoranschluss für separaten Temp/Feuchtesensor (z.B. SHT31).",
+      "links": {
+        "source": "https://muster.ing-dom.de/OpenKNX-UP1/OpenKNX-UP1-TAS-4x.html",
+        "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2030358-openknx-4fach-taster-mit-2-rgb-statusleuchten",
+        "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
+        "wiki": "https://device.openknx.de/UP1-TAS-4x"
+      },
+      "image": "https://catalog.openknx.de/devices/img/UP1-TAS-4x.jpg?v=403a884e",
+      "applications": {
+        "RaumController": { "since": "5.4.3", "last": "5.5.1" },
+        "UP1-Taster": { "since": "0.1.0", "last": "0.1.0" }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+# catalog.openknx.de (zusammen mit update.php aus diesem Ordner)
+
+# nur HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Zustands- und Sperrdateien von update.php nicht ausliefern
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Abruf aus Browsern anderer Seiten (Wiki, Webseiten) erlauben
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+</IfModule>
+
+# Apache hängt bei komprimierten Antworten "-gzip" bzw. "-br" an den ETag, erkennt ihn danach
+# aber nicht wieder: Zusatz aus der Anfrage entfernen, damit Unverändertes 304 ergibt
+<IfModule mod_headers.c>
+    RequestHeader edit* If-None-Match "-(gzip|br)\"" "\""
+</IfModule>
+
+# JSON-Dateien kurz cachen; Bilder lange, ihre URL ändert sich mit dem Inhalt (?v=)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType application/json "access plus 10 minutes"
+    ExpiresByType image/jpeg "access plus 30 days"
+</IfModule>
+
+# JSON komprimiert ausliefern: Brotli, sonst gzip, je nach Accept-Encoding des Clients
+<IfModule mod_filter.c>
+    <IfModule mod_brotli.c>
+        AddOutputFilterByType BROTLI_COMPRESS application/json
+    </IfModule>
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE application/json
+    </IfModule>
+</IfModule>

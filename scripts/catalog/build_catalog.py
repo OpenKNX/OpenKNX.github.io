@@ -11,7 +11,7 @@ Ergänzt gegenüber den Gerätedateien:
   - Dateikopf OpenKnxContentType, OpenKnxFormatVersion, generated, source (auch in applications.json)
   - id als Schlüssel unter data
   - kind: openknx, wenn vendor = OpenKNX, sonst third-party
-  - ip: true, wenn network lan, wlan oder spe enthält
+  - ip: true, wenn network lan oder wlan enthält
   - links.wiki: https://device.openknx.de/<id>, wenn die Gerätedatei keinen wiki-Link hat und diese URL erreichbar
     ist (dort ist eine Weiterleitung eingetragen); explizite wiki-Links werden ebenfalls geprüft, aber nur gemeldet
   - image: URL des Bildes, wenn data/devices/img/<id>.jpg existiert, mit ?v=<8 Zeichen SHA-256 des Bildes>; so ändert
@@ -44,7 +44,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import releases as rel  # noqa: E402
 
-IP_NETWORKS = {"lan", "wlan", "spe"}
+IP_NETWORKS = {"lan", "wlan"}
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ORDER = ["name", "no", "vendor", "maintainer", "kind", "category", "platform", "formFactor", "mcu", "network",
          "ip", "power", "status", "availability", "description", "translations", "links", "image", "applications"]

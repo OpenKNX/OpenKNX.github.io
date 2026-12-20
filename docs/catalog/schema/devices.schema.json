@@ -133,7 +133,7 @@
           }
         },
         "ip": {
-          "description": "true, wenn network lan, wlan oder spe enthält.",
+          "description": "true, wenn network lan oder wlan enthält.",
           "type": "boolean"
         },
         "power": {

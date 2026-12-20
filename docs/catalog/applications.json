@@ -1,8 +1,8 @@
 {
   "OpenKnxContentType": "OpenKNX/Applications",
   "OpenKnxFormatVersion": "v1",
-  "generated": "2026-12-19T15:19:37Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/41268ab0ea941452d32d4cef3dea84928b6fab89/applications",
+  "generated": "2026-12-20T07:20:30Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/e2bbbc3e18a7f5e94454a460a2c1fbefe4e50d10/applications",
   "data": {
     "AccessControl": {
       "productName": "Zutrittskontrolle",
@@ -180,7 +180,7 @@
       "publisher": "OpenKNX",
       "kind": "openknx",
       "category": "gateway",
-      "status": "beta",
+      "status": "alpha",
       "maintainer": "cornelius-koepp",
       "repo": "https://github.com/OpenKNX/OAM-Homematic",
       "archived": false,
@@ -196,7 +196,6 @@
       "status": "beta",
       "maintainer": "estebanri87",
       "repo": "https://github.com/OpenKNX/OAM-HueGateway",
-      "archived": false,
       "links": {
         "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/721616898",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2114649-beta-openknx-hue-gateway-powered-by-reg1-lan-tp-base"
@@ -540,7 +539,7 @@
       "kind": "openknx",
       "description": "Abbildung von zustandsabhängigem Verhalten in KNX, konfigurierbar über die ETS.",
       "category": "universal",
-      "status": "beta",
+      "status": "stable",
       "maintainer": "cornelius-koepp",
       "repo": "https://github.com/OpenKNX/OAM-StateEngine",
       "archived": false,

@@ -1,9 +1,104 @@
 {
   "OpenKnxContentType": "OpenKNX/Devices",
   "OpenKnxFormatVersion": "v1",
-  "generated": "2026-12-18T23:21:13Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/9fccd2cb2e89cb88262bcb8528582a5065d4febc/devices",
+  "generated": "2026-12-20T07:20:30Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/e2bbbc3e18a7f5e94454a460a2c1fbefe4e50d10/devices",
   "data": {
+    "AB-ACC": {
+      "name": "AB-SmartHouse Access Control",
+      "no": "0x5105",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "control",
+      "formFactor": { "type": "up", "frame": true },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/7208973" }
+    },
+    "AB-BUT-GIR": {
+      "name": "AB-SmartHouse Push Buttons for Gira",
+      "no": "0x5104",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "control",
+      "formFactor": { "type": "up", "frame": true },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/118292482" },
+      "applications": {
+        "RaumController": { "since": "5.5.1", "last": "5.5.1" }
+      }
+    },
+    "AB-PRE-MR16": {
+      "name": "AB-SmartHouse Presence MR16",
+      "no": "0x5102",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "sensor",
+      "formFactor": { "type": "other" },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/8225047" },
+      "applications": {
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "4.0.2", "last": "4.2.5" }
+      }
+    },
+    "AB-PRE-WALL": {
+      "name": "AB-SmartHouse Presence Wall",
+      "no": "0x5103",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "sensor",
+      "formFactor": { "type": "up", "frame": true },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/70582273" },
+      "applications": {
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "4.2.5", "last": "4.2.5" }
+      }
+    },
+    "AB-PRE": {
+      "name": "AB-SmartHouse Presence MultiSensor",
+      "no": "0x5101",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "sensor",
+      "formFactor": { "type": "ap" },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/8159258" },
+      "applications": {
+        "RaumController": { "since": "5.1.0", "last": "5.5.1" },
+        "SensorModule": { "since": "3.1.1", "last": "4.2.5" }
+      }
+    },
     "PiPico-BCU-Connector": {
       "name": "OpenKNX PiPico BCU Connector",
       "no": "0x0005",

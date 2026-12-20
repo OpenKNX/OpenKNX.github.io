@@ -1,8 +1,8 @@
 {
   "OpenKnxContentType": "OpenKNX/Applications",
-  "OpenKnxFormatVersion": "v1",
-  "generated": "2026-12-20T07:20:30Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/e2bbbc3e18a7f5e94454a460a2c1fbefe4e50d10/applications",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "generated": "2026-12-20T12:41:43Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/12e05190f0a8ffc808a6741023ebf5778ee5bb12/applications",
   "data": {
     "AccessControl": {
       "productName": "Zutrittskontrolle",
@@ -196,6 +196,7 @@
       "status": "beta",
       "maintainer": "estebanri87",
       "repo": "https://github.com/OpenKNX/OAM-HueGateway",
+      "archived": false,
       "links": {
         "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/721616898",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2114649-beta-openknx-hue-gateway-powered-by-reg1-lan-tp-base"
@@ -425,6 +426,7 @@
       "repo": "https://github.com/OpenKNX/OAM-REG1-Schaltaktor-4x",
       "archived": false,
       "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/72351753/Schaltaktor",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2007767-openknx-reg1-schaltaktor-4xselv-reg1-sa-4xselv"
       },
       "variants": {
@@ -610,6 +612,7 @@
       "repo": "https://github.com/OpenKNX/OAM-UP1-Taster",
       "archived": false,
       "links": {
+        "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/164045/Tastermodul",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2030358-openknx-4fach-taster-mit-2-rgb-statusleuchten"
       },
       "variants": {

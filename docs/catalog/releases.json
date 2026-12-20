@@ -1,7 +1,7 @@
 {
   "OpenKnxContentType": "OpenKNX/Releases",
-  "OpenKnxFormatVersion": "v1",
-  "generated": "2026-12-20T07:20:30Z",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "generated": "2026-12-20T12:41:43Z",
   "data": {
     "AccessControl": {
       "releases": [
@@ -1186,7 +1186,8 @@
           "url": "https://github.com/OpenKNX/OAM-HueGateway/releases/download/v1.0.0-beta.1/HueGateway-Beta-1.0.0.zip",
           "digest": "sha256:7ef417e9bcb7777d18252ccb561fec73a648965d0ebf9ac247678d8c3455ac03",
           "page": "https://github.com/OpenKNX/OAM-HueGateway/releases/tag/v1.0.0-beta.1",
-          "published": "2026-11-20T11:33:56Z"
+          "published": "2026-11-20T11:33:56Z",
+          "notes": "Erste Beta des Hue Gateway für das OpenKNX REG1 Basismodul LAN+TP.\n\n20.11.2026: Firmware 1.0.0, Applikation 1.0 (Beta)\n\n* NEU: Steuerung von Philips Hue Lichtern, Räumen, Zonen, Szenen, Schaltern, Sensoren und Steckdosen über KNX\n* NEU: Bis zu 64 Hue-Kanäle\n* NEU: Inbetriebnahme direkt aus der ETS (Pairing, Hue-Geräte laden und zuordnen)\n\n* Das enthaltene HueGateway-Modul hat die Version 0.10.0\n* Der enthaltene Lichtmanager hat die Version 0.4.0"
         }
       ]
     },

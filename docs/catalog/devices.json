@@ -1,12 +1,12 @@
 {
   "OpenKnxContentType": "OpenKNX/Devices",
-  "OpenKnxFormatVersion": "v1",
-  "generated": "2026-12-20T07:20:30Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/e2bbbc3e18a7f5e94454a460a2c1fbefe4e50d10/devices",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "generated": "2026-12-20T12:41:43Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/12e05190f0a8ffc808a6741023ebf5778ee5bb12/devices",
   "data": {
     "AB-ACC": {
       "name": "AB-SmartHouse Access Control",
-      "no": "0x5105",
+      "no": "0x2407",
       "vendor": "AB-SmartHouse",
       "maintainer": "mumpf",
       "kind": "third-party",
@@ -22,7 +22,7 @@
     },
     "AB-BUT-GIR": {
       "name": "AB-SmartHouse Push Buttons for Gira",
-      "no": "0x5104",
+      "no": "0x2400",
       "vendor": "AB-SmartHouse",
       "maintainer": "mumpf",
       "kind": "third-party",
@@ -41,7 +41,7 @@
     },
     "AB-PRE-MR16": {
       "name": "AB-SmartHouse Presence MR16",
-      "no": "0x5102",
+      "no": "0x2402",
       "vendor": "AB-SmartHouse",
       "maintainer": "mumpf",
       "kind": "third-party",
@@ -61,7 +61,7 @@
     },
     "AB-PRE-WALL": {
       "name": "AB-SmartHouse Presence Wall",
-      "no": "0x5103",
+      "no": "0x2403",
       "vendor": "AB-SmartHouse",
       "maintainer": "mumpf",
       "kind": "third-party",
@@ -81,7 +81,7 @@
     },
     "AB-PRE": {
       "name": "AB-SmartHouse Presence MultiSensor",
-      "no": "0x5101",
+      "no": "0x2401",
       "vendor": "AB-SmartHouse",
       "maintainer": "mumpf",
       "kind": "third-party",

@@ -1,8 +1,8 @@
 {
   "OpenKnxContentType": "OpenKNX/Devices",
   "OpenKnxFormatVersion": "v1.0.0",
-  "generated": "2026-12-20T12:41:43Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/12e05190f0a8ffc808a6741023ebf5778ee5bb12/devices",
+  "generated": "2026-12-20T20:46:15Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/efbfa361c46a532e632cfc25ec64ba751ef50d53/devices",
   "data": {
     "AB-ACC": {
       "name": "AB-SmartHouse Access Control",
@@ -57,6 +57,24 @@
       "applications": {
         "RaumController": { "since": "5.1.0", "last": "5.5.1" },
         "SensorModule": { "since": "4.0.2", "last": "4.2.5" }
+      }
+    },
+    "AB-PRE-WALL-OUT": {
+      "name": "AB-SmartHouse Presence Wall Outside",
+      "no": "0x2404",
+      "vendor": "AB-SmartHouse",
+      "maintainer": "mumpf",
+      "kind": "third-party",
+      "category": "sensor",
+      "formFactor": { "type": "up", "frame": true },
+      "mcu": "RP2040",
+      "network": ["knx-tp"],
+      "ip": false,
+      "power": ["knx-tp"],
+      "status": "stable",
+      "availability": ["kit"],
+      "applications": {
+        "RaumController": { "since": "5.4.3", "last": "5.5.1" }
       }
     },
     "AB-PRE-WALL": {
@@ -120,7 +138,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX/tree/main/Hardware/OpenKNX/PiPico_BCU_Connector",
         "wiki": "https://device.openknx.de/PiPico-BCU-Connector"
       },
-      "image": "https://catalog.openknx.de/devices/img/PiPico-BCU-Connector.jpg?v=f9df4e11",
+      "image": "https://catalog.openknx.de/devices/img/PiPico-BCU-Connector.jpg?v=ca6e9116",
       "applications": {
         "ClimateControl": { "since": "0.7.0", "last": "0.7.0" },
         "LogicModule": { "since": "1.0.3", "last": "3.5.2" },
@@ -150,7 +168,7 @@
       "availability": ["opensource"],
       "description": "KNX-IP Reiheneinbaugerät für 35mm Hutschiene. Ideale Basis für Applikationen mit hohem Datenaufkommen und ohne IO-Bedarf. Auch für Anwendung abseits KNX anwendbar.",
       "links": { "hardware": "https://github.com/OpenKNX/OpenKNX-REG1" },
-      "image": "https://catalog.openknx.de/devices/img/REG1-Base-IP.jpg?v=8e6e3252",
+      "image": "https://catalog.openknx.de/devices/img/REG1-Base-IP.jpg?v=d87a3424",
       "applications": {
         "LogicModule": { "since": "3.1.4", "last": "3.3.1" },
         "Meter": { "since": "0.5.0", "last": "1.0.1" },
@@ -177,7 +195,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Base-V0"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-Base-V0.jpg?v=a180a55a",
+      "image": "https://catalog.openknx.de/devices/img/REG1-Base-V0.jpg?v=9f85f16b",
       "applications": {
         "ClimateControl": { "since": "0.7.0", "last": "0.7.0" },
         "LogicModule": { "since": "3.1.4", "last": "3.5.2" },
@@ -211,7 +229,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Base"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-Base.jpg?v=b567a921",
+      "image": "https://catalog.openknx.de/devices/img/REG1-Base.jpg?v=06f58065",
       "applications": {
         "ClimateControl": { "since": "0.7.0", "last": "0.7.0" },
         "LogicModule": { "since": "1.0.3", "last": "3.5.2" },
@@ -245,7 +263,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Dali"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-Dali.jpg?v=20a9a742",
+      "image": "https://catalog.openknx.de/devices/img/REG1-Dali.jpg?v=7db46c11",
       "applications": {
         "GW-REG1-Dali": { "since": "0.10.0", "last": "0.13.0" }
       }
@@ -272,7 +290,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Eth"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-Eth.jpg?v=47a7bf2d",
+      "image": "https://catalog.openknx.de/devices/img/REG1-Eth.jpg?v=84cbc048",
       "applications": {
         "Homematic": { "since": "0.3.0", "last": "0.3.0" },
         "InternetServices": { "since": "1.1.0", "last": "1.6.0" },
@@ -300,7 +318,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-GW-RF868M"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-GW-RF868M.jpg?v=2d619249",
+      "image": "https://catalog.openknx.de/devices/img/REG1-GW-RF868M.jpg?v=06f58065",
       "applications": {
         "Meter": { "since": "1.0.0", "last": "1.0.1" }
       }
@@ -327,7 +345,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-GW-RS485"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-GW-RS485.jpg?v=0d1d0e10",
+      "image": "https://catalog.openknx.de/devices/img/REG1-GW-RS485.jpg?v=195cd796",
       "applications": {
         "WeatherWN90LP": { "since": "0.2.0", "last": "0.5.0" }
       }
@@ -354,7 +372,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-LAN-Base"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-Base.jpg?v=48d83035",
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-Base.jpg?v=20cd7882",
       "applications": {
         "InternetServices": { "since": "1.2.0", "last": "1.2.1" },
         "RaumController": { "since": "5.1.0", "last": "5.5.1" },
@@ -385,7 +403,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-LAN-SEN-Multi"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-SEN-Multi.jpg?v=50af0c7b",
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-SEN-Multi.jpg?v=d906dbd1",
       "applications": {
         "Meter": { "since": "1.0.0", "last": "1.0.1" }
       }
@@ -412,7 +430,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-LAN-TP-Base"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-TP-Base.jpg?v=2c2a7662",
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-TP-Base.jpg?v=051b13cb",
       "applications": {
         "Homematic": { "since": "0.3.0", "last": "0.3.0" },
         "HueGateway": { "since": "1.0.0", "last": "1.0.0" },
@@ -446,7 +464,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-LAN-TP-Dali"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-TP-Dali.jpg?v=651d61f6",
+      "image": "https://catalog.openknx.de/devices/img/REG1-LAN-TP-Dali.jpg?v=1e7e1911",
       "applications": {
         "GW-REG1-Dali": { "since": "0.10.0", "last": "0.13.0" }
       }
@@ -473,7 +491,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-SA-4xSELV"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-SA-4xSELV.jpg?v=3905decb",
+      "image": "https://catalog.openknx.de/devices/img/REG1-SA-4xSELV.jpg?v=255ddd8b",
       "applications": {
         "REG1-Schaltaktor-4x": { "since": "0.2.0", "last": "0.4.1" }
       }
@@ -500,7 +518,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-SEN-Multi"
       },
-      "image": "https://catalog.openknx.de/devices/img/REG1-SEN-Multi.jpg?v=f5db924f",
+      "image": "https://catalog.openknx.de/devices/img/REG1-SEN-Multi.jpg?v=d20e1542",
       "applications": {
         "Meter": { "since": "0.3.0", "last": "1.0.1" }
       }
@@ -552,7 +570,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-GW-RS485"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-GW-RS485.jpg?v=7ff2594a",
+      "image": "https://catalog.openknx.de/devices/img/UP1-GW-RS485.jpg?v=d327ac76",
       "applications": {
         "WeatherWN90LP": { "since": "0.1.0", "last": "0.5.0" }
       }
@@ -579,7 +597,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-GW-UART"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-GW-UART.jpg?v=7ff2594a",
+      "image": "https://catalog.openknx.de/devices/img/UP1-GW-UART.jpg?v=d327ac76",
       "applications": {
         "Aircondition": { "since": "0.8.0", "last": "0.10.0" },
         "NeoPixel": { "since": "0.3.0", "last": "0.3.0" }
@@ -607,7 +625,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-PM-HF"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-PM-HF.jpg?v=a9461547",
+      "image": "https://catalog.openknx.de/devices/img/UP1-PM-HF.jpg?v=5e36589e",
       "applications": {
         "RaumController": { "since": "5.1.0", "last": "5.5.1" },
         "SensorModule": { "since": "4.2.5", "last": "4.2.5" }
@@ -635,7 +653,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-SEN-8x"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-SEN-8x.jpg?v=885a8b15",
+      "image": "https://catalog.openknx.de/devices/img/UP1-SEN-8x.jpg?v=43978d35",
       "applications": {
         "AccessControl": { "since": "0.10.2", "last": "0.15.0" },
         "Meter": { "since": "0.3.0", "last": "1.0.1" },
@@ -666,7 +684,7 @@
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-TAS-4x"
       },
-      "image": "https://catalog.openknx.de/devices/img/UP1-TAS-4x.jpg?v=9cb9955d",
+      "image": "https://catalog.openknx.de/devices/img/UP1-TAS-4x.jpg?v=403a884e",
       "applications": {
         "RaumController": { "since": "5.4.3", "last": "5.5.1" },
         "UP1-Taster": { "since": "0.1.0", "last": "0.1.0" }

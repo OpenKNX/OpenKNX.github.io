@@ -187,11 +187,11 @@ def main():
              ("applications", "OpenKNX/Applications", apps, src + "/applications"),
              ("releases", "OpenKNX/Releases", rels, None)]
     fehler = [f"{name}.json: {f}" for name, content_type, content, source in files
-              for f in schema_errors(validators[name], new_doc(content_type, "v1", content, source))]
+              for f in schema_errors(validators[name], new_doc(content_type, "v1.0.0", content, source))]
     if fehler:
         sys.exit("Ausgabe ungültig nach docs/catalog/schema/, nichts geschrieben:\n  " + "\n  ".join(fehler[:20]))
     for name, content_type, content, source in files:
-        write_if_changed(os.path.join(args.out, f"{name}.json"), content_type, "v1", content, source=source)
+        write_if_changed(os.path.join(args.out, f"{name}.json"), content_type, "v1.0.0", content, source=source)
     print(f"{len(data)} Geräte ({sum(1 for d in data.values() if 'image' in d)} mit Bild, "
           f"{len(per_device)} mit Applikationen), {len(apps)} Applikationen, "
           f"{sum(len(a['releases']) for a in rels.values())} Releases, Ausgabe in {args.out}")

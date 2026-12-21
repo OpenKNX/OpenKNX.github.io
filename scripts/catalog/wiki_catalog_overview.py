@@ -40,7 +40,7 @@ PAGES = {
 }
 # Reihenfolge und Überschriften wie auf den bestehenden Übersichten; leere Gruppen entfallen
 GROUPS = [("universal", "Universal- / Logikmodule"), ("gateway", "Gateways und Koppler"), ("sensor", "Sensormodule"),
-          ("actuator", "Aktormodule"), ("control", "Taster und Bediengeräte"), ("other", "Sonstige")]
+          ("actuator", "Aktormodule"), ("binary-input", "Binäreingänge"), ("control", "Taster und Bediengeräte"), ("other", "Sonstige")]
 OLD = "alte Geräte"
 STATUS = ["stable", "beta", "alpha", "deprecated"]   # Reihenfolge innerhalb einer Gruppe, danach Gerätenummer
 LOZENGE = {"opensource": ("Green", "OpenKNX"), "kit": ("Yellow", "BAUSATZ"), "pcb": ("Purple", "PCB")}

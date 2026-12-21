@@ -1,8 +1,8 @@
 {
   "OpenKnxContentType": "OpenKNX/Devices",
   "OpenKnxFormatVersion": "v1.0.0",
-  "generated": "2026-12-20T20:46:15Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/efbfa361c46a532e632cfc25ec64ba751ef50d53/devices",
+  "generated": "2026-12-21T16:22:03Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/a7dfd7744ec51c2a793e4a9bcea51ced3095eace/devices",
   "data": {
     "AB-ACC": {
       "name": "AB-SmartHouse Access Control",
@@ -133,7 +133,7 @@
       "availability": ["opensource", "pcb"],
       "description": "Der PiPico BCU Connector ist eine Adapter-Platine, die ein Raspberry Pi Pico Mikrocontroller-Board mit einer NanoBCU (oder MicroBCU) verbindet. Sie verfügt über einen KNX-Anschluss, einen Reset- und Prog-Taster sowie eine Prog-LED.",
       "links": {
-        "source": "https://muster.ing-dom.de/Zubehoer/PiPico-BCU-Connector.html",
+        "source": "https://samples.ing-dom.de/produkt/pipico-bcu-connector/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1805071-pipico-bcu-connector",
         "hardware": "https://github.com/OpenKNX/OpenKNX/tree/main/Hardware/OpenKNX/PiPico_BCU_Connector",
         "wiki": "https://device.openknx.de/PiPico-BCU-Connector"
@@ -224,7 +224,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene. Ideale Basis für Applikationen mit keinem oder wenig IO-Bedarf.\n1x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung auf steckbarer 3.5mm Schraubklemme",
       "links": {
-        "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-REG1-Base-Komplettbausatz.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-reg1-base-komplettbausatz/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1813112-openknx-reg1-erweiterbare-1te-hutschienenger%C3%A4te-powered-by-rp2040",
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Base"
@@ -254,11 +254,10 @@
       "network": ["knx-tp"],
       "ip": false,
       "power": ["knx-tp"],
-      "status": "stable",
-      "availability": ["opensource", "kit", "pcb"],
+      "status": "deprecated",
+      "availability": ["opensource"],
       "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene.\nREG1-App-Dali Erweiterung für den Einsatz als KNX / Dali Gateway.",
       "links": {
-        "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-REG1-Dali-Komplettbausatz.html",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1914525-beta-openknx-dali-gateway-powered-by-reg1",
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Dali"
@@ -285,7 +284,6 @@
       "availability": ["opensource", "pcb"],
       "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene und REG1-App-Eth Erweiterung mit 10/100Base-T Ethernet. Komplett busversorgt. Ideale Basis für Interoperabilität zwischen KNX und IP-Welt.",
       "links": {
-        "source": "https://muster.ing-dom.de/OpenKNX-REG1/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1917749-openknx-ip-router",
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-Eth"
@@ -340,7 +338,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene mit RS485 Schnittstelle.\nRS485 / Modbus RTU Gateway - RS485 galvanisch von KNX getrennt und komplett busversorgt.\nVier isolierte Binäreingänge für potentialfreie Kontakte - z.B. S0\nI2C/UART Sensoranschluss für versch. Sensoren (u.A. SML)",
       "links": {
-        "source": "https://muster.ing-dom.de/OpenKNX-REG1/OpenKNX-REG1-GW-RS485-Komplettbausatz.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-reg1-gw-rs485-komplettbausatz/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2059817-openknx-rs485-gateway-up1-gw-rs485-und-reg1-gw-rs485",
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-GW-RS485"
@@ -367,7 +365,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-IP Reiheneinbaugerät für 35mm Hutschiene mit 10/100Base-T Ethernet.\nIdeale Basis für Interoperabilität zwischen KNX und IP-Welt.",
       "links": {
-        "source": "https://muster.ing-dom.de/OpenKNX-REG1/OpenKNX-REG1-LAN-Base-Komplettbausatz.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-reg1-lan-base-komplettbausatz/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2016368-openknx-reg1-goes-esp32",
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-LAN-Base"
@@ -459,7 +457,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene mit 10/100Base-T Ethernet. Komplett busversorgt.\nMit Dali Erweiterungsplatine für den Einsatz als KNX / Dali Gateway.",
       "links": {
-        "source": "https://muster.ing-dom.de/OpenKNX-REG1/OpenKNX-REG1-LAN-TP-Dali-Komplettbausatz.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-reg1-lan-tp-dali-komplettbausatz/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1914525-beta-openknx-dali-gateway-powered-by-reg1",
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-LAN-TP-Dali"
@@ -486,7 +484,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene.\n4x bistabile Wechsler-Relais (NC, NO, COM) für SELV-Stromkreise (2A bis 30VDC, 1A bis 50VAC) auf steckbarer 3.5mm Schraubklemme\n4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung auf steckbarer 3.5mm Schraubklemme",
       "links": {
-        "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-REG1-SA-4xSELV-Komplettbausatz.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-reg1-sa-4xselv-komplettbausatz/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2007767-openknx-reg1-schaltaktor-4xselv-reg1-sa-4xselv",
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-SA-4xSELV"
@@ -513,7 +511,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene und Multi-Sensor Erweiterungsplatine.\n1x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung auf steckbarer 3.5mm Schraubklemme\n2x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung RJ10/RJ22\n3x galvanisch getrennte Binäreingänge für potentialfreie Kontakte (S0, Taster, Magnetkontakte etc..) auf steckbarer 3.5mm Schraubklemme",
       "links": {
-        "source": "https://muster.ing-dom.de/OpenKNX-REG1/OpenKNX-REG1-SEN-Multi-Komplettbausatz.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-reg1-sen-multi-komplettbausatz/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2016953-openknx-reg1-multisensor-reg1-sen-multi-reg-f%C3%BCr-div-sensoren-mit-bin%C3%A4reing%C3%A4ngen",
         "hardware": "https://github.com/OpenKNX/OpenKNX-REG1",
         "wiki": "https://device.openknx.de/REG1-SEN-Multi"
@@ -565,7 +563,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-TP1 Unterputz-Gerät mit RS485 Schnittstelle.\nRS485 / Modbus RTU Gateway - RS485 galvanisch von KNX getrennt und komplett busversorgt.\nEin isolierter Binäreingang für potentialfreie Kontakte.\nI2C Sensoranschluss für separaten Temp/Feuchtesensor.",
       "links": {
-        "source": "https://muster.ing-dom.de/OpenKNX-UP1/OpenKNX-UP1-GW-RS485.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-up1-gw-rs485/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2059817-openknx-rs485-gateway-up1-gw-rs485-und-reg1-gw-rs485",
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-GW-RS485"
@@ -592,7 +590,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-TP1 Unterputz-Gerät mit isolierter UART / Universal Schnittstelle.\nIsolierte Universal-Schnittstelle mit 1 Eingang und 2 Ausgängen, geeignet für u.A. TTL UART Kommunikation oder Neopixel.\nI2C Sensoranschluss für separaten Temp/Feuchtesensor.",
       "links": {
-        "source": "https://muster.ing-dom.de/OpenKNX-UP1/OpenKNX-UP1-GW-UART.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-up1-gw-uart/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2085279-openknx-up1-uart-gateway-up1-gw-uart",
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-GW-UART"
@@ -620,7 +618,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-TP1 Unterputz-Präsenzmelder für die Montage auf 60mm UP-Dosen und Integration in 55mm Programme.\nFront: HLK-LD2420 HF/Radarsensor, VEML7700 Lichtsensor, TOF400 Entfernungsmesser für Lichtschrankenfunktion, Touch-Taste und Status-LED (RGB)\nRückseite: 4 Binäreingänge, Anschlussmöglichkeit für abgesetzten Temp/Feuchte-Sensor (z.B. SHT31)",
       "links": {
-        "source": "https://muster.ing-dom.de/OpenKNX-UP1/OpenKNX-UP1-PM-HF.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-up1-pm-hf/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2011772-openknx-up1-pr%C3%A4senzmelder-up1-pm-hf-neuer-pr%C3%A4senzmelder-u-a-f%C3%BCr-die-wandmontage",
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-PM-HF"
@@ -648,7 +646,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-TP1 Unterputz-Sensormodul mit 8 herausgeführten I2C-Kanälen, 3.3V und GND. Technisch sind 16 ESD-geschützte GPIOs mit optionalen PullUps auf den externen Klemmen verfügbar.",
       "links": {
-        "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-UP1-SEN-8x.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-up1-sen-8x/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1804897-sen-up1-8xth-8fach-sensormodul-f%C3%BCr-temperatur-luftfeuchte-und-luftdrucksensoren",
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-SEN-8x"
@@ -679,7 +677,7 @@
       "availability": ["opensource", "kit", "pcb"],
       "description": "KNX-TP1 Gerät für die Montage auf 60mm UP-Dosen und Integration in 55mm Programme mit handelsüblichen Tastwippen mit oder ohne Status-LED.\nErweiterbar mit einer Taster-Extension für ein weiteres 55mm Feld mit Tastwippen (insgesamt 8 Taster und 4 Status-LED).\n2 Binäreingänge sowie I2C Sensoranschluss für separaten Temp/Feuchtesensor (z.B. SHT31).",
       "links": {
-        "source": "https://muster.ing-dom.de/OpenKNX-UP1/OpenKNX-UP1-TAS-4x.html",
+        "source": "https://samples.ing-dom.de/produkt/openknx-up1-tas-4x/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2030358-openknx-4fach-taster-mit-2-rgb-statusleuchten",
         "hardware": "https://github.com/OpenKNX/OpenKNX-UP1",
         "wiki": "https://device.openknx.de/UP1-TAS-4x"

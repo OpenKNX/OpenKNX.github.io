@@ -9,7 +9,7 @@ geprüft), die Bilder aus data/devices/img/ (mit check_images.py geprüft), für
 
 Ergänzt gegenüber den Gerätedateien:
   - Dateikopf OpenKnxContentType, OpenKnxFormatVersion, generated, source (auch in applications.json)
-  - id als Schlüssel unter data
+  - id als Schlüssel unter data, Geräte aufsteigend nach no
   - kind: openknx, wenn vendor = OpenKNX, sonst third-party
   - ip: true, wenn network lan oder wlan enthält
   - links.wiki: https://device.openknx.de/<id>, wenn die Gerätedatei keinen wiki-Link hat und diese URL erreichbar
@@ -142,6 +142,8 @@ def main():
                 shutil.copyfile(img, target)
             dev["image"] = f"{args.base_url}/devices/img/{dev_id}.jpg?v={hashlib.sha256(content).hexdigest()[:8]}"
         data[dev_id] = {k: dev[k] for k in ORDER if k in dev}
+
+    data = dict(sorted(data.items(), key=lambda x: int(x[1]["no"], 16)))
 
     for f in os.listdir(outimg):
         if os.path.splitext(f)[0] not in data or "image" not in data[os.path.splitext(f)[0]]:

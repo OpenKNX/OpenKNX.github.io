@@ -49,7 +49,8 @@
         "publisher",
         "kind",
         "maintainer",
-        "repo"
+        "repo",
+        "variants"
       ],
       "properties": {
         "productName": {
@@ -93,7 +94,7 @@
           "description": "name der Applikation, die AppIds dieser übernommen hat."
         },
         "catalog": {
-          "description": "Basismodus: nur Grunddaten, keine Varianten und Releases.",
+          "description": "Basismodus: nur Grunddaten und Varianten (nur type), keine Releases.",
           "const": "basic"
         },
         "translations": {
@@ -167,24 +168,34 @@
         "properties": {
           "category": false,
           "status": false,
-          "variants": false,
-          "supersededBy": false
+          "supersededBy": false,
+          "variants": {
+            "additionalProperties": {
+              "maxProperties": 0
+            }
+          }
         }
       },
       "else": {
         "required": [
           "category",
-          "status",
-          "variants"
-        ]
+          "status"
+        ],
+        "properties": {
+          "variants": {
+            "additionalProperties": {
+              "required": [
+                "type"
+              ]
+            }
+          }
+        }
       }
     },
     "variant": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "type"
-      ],
+      "description": "Im Basismodus leer.",
       "properties": {
         "type": {
           "enum": [

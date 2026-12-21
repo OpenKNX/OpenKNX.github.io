@@ -17,7 +17,8 @@ Regeln:
   - applications.json: je Applikation der Liste ein Eintrag mit name als Schlüssel: der Eintrag ohne Kopf, dazu kind
     aus publisher, repo der Datei, archived aus GitHub; ein relatives links.docs wird zur URL auf den Default-Branch.
     variants: alle AppIds der Liste mit type, dazu buildSuffixText und translations aus dem maßgeblichen Release der
-    AppId (höchste Version, dann das spätere published); ein leeres buildSuffixText fehlt (kein Zusatz). Basismodus (catalog basic): ohne variants und Releases.
+    AppId (höchste Version, dann das spätere published); ein leeres buildSuffixText fehlt (kein Zusatz). Basismodus (catalog basic): variants je AppId leer, keine Releases.
+    Reihenfolge: nach der kleinsten AppId, dann nach name.
   - releases.json: je Applikation mit vollem Eintrag ihre Releases, neueste zuerst. notes ist die Beschreibung des
     GitHub-Release (Zeilenenden \n, fehlt, wenn leer), bei Legacy-Einträgen die des Release mit page als html_url.
   - Applikationen je Gerät: { since, last } über alle Releases mit Typ release, die ein Binary mit dieser
@@ -277,7 +278,11 @@ def build(apps, github, legacy, read_zip=read_release_json, check=None):
                     m = max(gruppe, key=lambda e: (version_key(e.get("version")) or (), e.get("published") or ""))
                     variants[app_id].update({k: v for k, v in variante[id(m)].items() if v != ""})
             eintrag["variants"] = variants
+        else:
+            eintrag["variants"] = {app_id: {} for app_id in sorted(a["variants"])}
         applications[name] = eintrag
+    applications = dict(sorted(applications.items(),
+                               key=lambda x: (min((int(i, 16) for i in x[1]["variants"]), default=1 << 16), x[0].lower())))
     return releases, applications, hinweise
 
 

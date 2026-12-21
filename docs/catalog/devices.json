@@ -1,8 +1,8 @@
 {
   "OpenKnxContentType": "OpenKNX/Devices",
   "OpenKnxFormatVersion": "v1.0.0",
-  "generated": "2026-12-21T16:22:03Z",
-  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/a7dfd7744ec51c2a793e4a9bcea51ced3095eace/devices",
+  "generated": "2026-12-21T23:22:52Z",
+  "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/aed6c371ec229ca53397aef8e4fcd76594c5f08a/devices",
   "data": {
     "PiPico-BCU-Connector": {
       "name": "OpenKNX PiPico BCU Connector",
@@ -78,7 +78,7 @@
       "power": ["knx-tp"],
       "status": "stable",
       "availability": ["opensource", "kit", "pcb"],
-      "description": "KNX-TP1 Unterputz-Sensormodul mit 8 herausgeführten I2C-Kanälen, 3.3V und GND. Technisch sind 16 ESD-geschützte GPIOs mit optionalen PullUps auf den externen Klemmen verfügbar.",
+      "description": "KNX-TP1 Unterputz-Sensormodul mit 8 herausgeführten I2C-Kanälen, 3.3V und GND. Technisch sind 16 ESD-geschützte GPIOs mit optionalen PullUps auf den externen Klemmen sowie ein zusätzlicher GPIO, 3.3V, GND und Vcc2 (auch 3.3V) verfügbar.",
       "links": {
         "source": "https://samples.ing-dom.de/produkt/openknx-up1-sen-8x/",
         "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1804897-sen-up1-8xth-8fach-sensormodul-f%C3%BCr-temperatur-luftfeuchte-und-luftdrucksensoren",

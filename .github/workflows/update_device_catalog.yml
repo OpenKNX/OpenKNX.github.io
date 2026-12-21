@@ -5,7 +5,9 @@
 # Release-Zips, data/legacy-releases.json für Zips ohne diese Datei
 # Schemas: docs/catalog/schema/ (Ausgabe), data/legacy-releases.schema.json, release/schema.json der Registry
 # catalog.openknx.de holt docs/catalog/ selbst (scripts/catalog/webspace/update.php, Cronjob); nach einer Änderung
-# stößt diese Action den Abgleich an. Keine Zugangsdaten außer dem GITHUB_TOKEN der Action.
+# stößt diese Action den Abgleich an. Der Katalog-Job braucht keine Zugangsdaten außer dem GITHUB_TOKEN der Action.
+# Job wiki: hält die Geräteübersichten im OpenKNX-Wiki (Confluence) auf dem Stand von docs/catalog/
+# (scripts/catalog/wiki_catalog_overview.py). Secrets ATL_EMAIL und ATL_TOKEN = Servicekonto „OpenKNX Bot“.
 
 name: Update Catalog
 
@@ -99,3 +101,33 @@ jobs:
         run: |
           curl -fsS -m 120 https://catalog.openknx.de/update.php \
             || echo "::warning::catalog.openknx.de nicht erreicht, der Cronjob dort holt die Änderung nach"
+
+  wiki:
+    name: Wiki-Übersichten abgleichen
+    needs: catalog
+    if: github.event_name != 'pull_request' && github.ref_name == 'v1'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: v1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install Pillow
+
+      - name: Übersichten abgleichen
+        env:
+          ATL_EMAIL: ${{ secrets.ATL_EMAIL }}
+          ATL_TOKEN: ${{ secrets.ATL_TOKEN }}
+        run: |
+          if [ -z "$ATL_TOKEN" ]; then
+            echo "::warning::Secret ATL_TOKEN fehlt, Wiki-Abgleich übersprungen"
+            exit 0
+          fi
+          python scripts/catalog/wiki_catalog_overview.py --katalog docs/catalog --live --wirklich --nur reg1

@@ -2,6 +2,7 @@
 # (C) 2025-2026 Cornelius Köpp; For Usage in OpenKNX-Project only
 
 import logging
+import os
 import sys
 import time
 
@@ -17,6 +18,10 @@ class GitHubClient:
         response = None
         try:
             headers = {'X-GitHub-Api-Version': '2022-11-28'}
+            token = os.environ.get('GITHUB_TOKEN')
+            if token and url.startswith(self.base_url + '/'):
+                # authenticated: higher rate limit, not shared with other users of the same runner IP
+                headers['Authorization'] = f'Bearer {token}'
             response = requests.get(url, headers=headers)
             if response.status_code == 403 and 'X-RateLimit-Reset' in response.headers:
                 # Try again 5 seconds after rate limit end

@@ -35,6 +35,8 @@ jobs:
           pip install defusedxml
 
       - name: Run update releases script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [[ "${{ github.event_name }}" == "push" || "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             python scripts/update_releases.py --force

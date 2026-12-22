@@ -1,7 +1,7 @@
 {
  "OpenKnxContentType": "OpenKNX/Releases",
  "OpenKnxFormatVersion": "v1.0.0",
- "generated": "2026-12-05T09:25:37Z",
+ "generated": "2026-12-22T12:43:33Z",
  "data": {
   "AccessControl": {
    "releases": [
@@ -15,6 +15,7 @@
      "firmwares": [
       {
        "name": "AB-SmartHouse-AccessControl",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "Firmware/AB-SmartHouse-AccessControl/firmware-AB-SmartHouse-AccessControl.uf2",
        "upload": ["usb", "knx"]
@@ -42,6 +43,7 @@
      "firmwares": [
       {
        "name": "AccessControl",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-AccessControl.uf2",
        "upload": ["usb", "knx"]
@@ -69,6 +71,7 @@
      "firmwares": [
       {
        "name": "AccessControl",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-AccessControl.uf2",
        "upload": ["usb", "knx"]
@@ -89,6 +92,7 @@
      "firmwares": [
       {
        "name": "AccessControl",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-AccessControl.uf2",
        "upload": ["usb", "knx"]
@@ -109,6 +113,7 @@
      "firmwares": [
       {
        "name": "AccessControl",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-AccessControl.uf2",
        "upload": ["usb", "knx"]
@@ -129,6 +134,7 @@
      "firmwares": [
       {
        "name": "AccessControl",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-AccessControl.uf2",
        "upload": ["usb", "knx"]
@@ -149,6 +155,7 @@
      "firmwares": [
       {
        "name": "fingerprint",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-fingerprint.uf2",
        "upload": ["usb"]
@@ -169,6 +176,7 @@
      "firmwares": [
       {
        "name": "fingerprint",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-fingerprint.uf2",
        "upload": ["usb"]
@@ -189,6 +197,7 @@
      "firmwares": [
       {
        "name": "fingerprint",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-fingerprint.uf2",
        "upload": ["usb"]
@@ -209,6 +218,7 @@
      "firmwares": [
       {
        "name": "fingerprint",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-fingerprint.uf2",
        "upload": ["usb"]
@@ -229,6 +239,7 @@
      "firmwares": [
       {
        "name": "fingerprint",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-fingerprint.uf2",
        "upload": ["usb"]
@@ -249,6 +260,7 @@
      "firmwares": [
       {
        "name": "fingerprint",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-fingerprint.uf2",
        "upload": ["usb"]
@@ -269,6 +281,7 @@
      "firmwares": [
       {
        "name": "fingerprint",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-fingerprint.uf2",
        "upload": ["usb"]
@@ -289,6 +302,7 @@
      "firmwares": [
       {
        "name": "fingerprint",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-fingerprint.uf2",
        "upload": ["usb"]
@@ -309,6 +323,7 @@
      "firmwares": [
       {
        "name": "fingerprint",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-fingerprint.uf2",
        "upload": ["usb"]
@@ -329,6 +344,7 @@
      "firmwares": [
       {
        "name": "fingerprint",
+       "deviceId": "AB-ACC",
        "processor": "RP2040",
        "firmware": "data/firmware-fingerprint.uf2",
        "upload": ["usb"]

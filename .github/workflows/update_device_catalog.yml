@@ -130,4 +130,4 @@ jobs:
             echo "::warning::Secret ATL_TOKEN fehlt, Wiki-Abgleich übersprungen"
             exit 0
           fi
-          python scripts/catalog/wiki_catalog_overview.py --katalog docs/catalog --live --wirklich --nur reg1 up1
+          python scripts/catalog/wiki_catalog_overview.py --katalog docs/catalog --live --wirklich --nur openknx reg1 up1

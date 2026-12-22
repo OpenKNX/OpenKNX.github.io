@@ -1,7 +1,7 @@
 {
   "OpenKnxContentType": "OpenKNX/Devices",
   "OpenKnxFormatVersion": "v1.0.0",
-  "generated": "2026-12-21T23:22:52Z",
+  "generated": "2026-12-22T12:49:51Z",
   "source": "https://github.com/OpenKNX/OGM-HardwareConfig/tree/aed6c371ec229ca53397aef8e4fcd76594c5f08a/devices",
   "data": {
     "PiPico-BCU-Connector": {
@@ -686,7 +686,10 @@
       "power": ["knx-tp"],
       "status": "stable",
       "availability": ["kit"],
-      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/7208973" }
+      "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/7208973" },
+      "applications": {
+        "AccessControl": { "since": "0.1.0", "last": "0.15.0" }
+      }
     }
   }
 }
